@@ -5,7 +5,8 @@
    components → sections → reveal → responsive → preferences
 
    Rendering budget:
-   · no backdrop-filter (re-sampled on every scroll frame)
+   · backdrop-filter: one element only (the contact panel) — every extra
+     blurred surface is re-sampled on each scroll frame
    · no filter: blur() (large blurred regions are re-rasterised)
    · no mask-composite (extra composited layers per gradient ring)
    · no will-change (no permanently promoted layers)
@@ -60,6 +61,9 @@
   --t-reveal: 540ms;
   --ease:     cubic-bezier(.22, .68, .24, 1);
   --ease-out: cubic-bezier(.16, .84, .28, 1);
+
+  /* Glass — the single blurred surface in the page */
+  --glass-blur: 12px;
 
   /* Layers */
   --z-backdrop: -1;
@@ -197,7 +201,6 @@ a { color: var(--blue-soft); }
   scroll-margin-top: 92px;
   background-repeat: no-repeat;
 }
-.section--tight { padding-top: clamp(44px, 6vw, 76px); }
 
 .section__head { max-width: 720px; margin-bottom: clamp(44px, 6vw, 76px); }
 .section__head--wide { max-width: 1000px; }
@@ -208,6 +211,7 @@ a { color: var(--blue-soft); }
 #skills      { background-image: radial-gradient(900px 560px at 96% 32%,  rgba(47, 107, 255, .13), transparent 70%); }
 #stack       { background-image: radial-gradient(780px 520px at 10% 38%,  rgba(47, 107, 255, .10), transparent 70%); }
 #practices   { background-image: radial-gradient(900px 540px at 50% 18%,  rgba(124, 92, 255, .12), transparent 70%); }
+#professional { background-image: radial-gradient(880px 520px at 12% 26%, rgba(47, 107, 255, .11), transparent 72%); }
 #projects    { background-image: radial-gradient(1200px 720px at 50% 44%, rgba(47, 107, 255, .17), transparent 70%); }
 #contact     { background-image: radial-gradient(900px 620px at 50% 62%,  rgba(124, 92, 255, .16), transparent 70%); }
 #site-footer { background-image: radial-gradient(900px 440px at 50% 116%, rgba(47, 107, 255, .12), transparent 70%); }
@@ -238,6 +242,8 @@ main > section + section::before {
   position: absolute;
   inset: 0;
   background:
+    /* A wide, low band across the middle keeps the field from reading flat */
+    radial-gradient(1500px 460px at 50% 48%, rgba(76, 141, 255, .065), transparent 74%),
     radial-gradient(1100px 780px at 76% 6%,  rgba(47, 107, 255, .26), transparent 64%),
     radial-gradient(860px 640px at 6% 20%,   rgba(124, 92, 255, .13), transparent 68%),
     radial-gradient(1200px 820px at 52% 104%, rgba(47, 107, 255, .13), transparent 66%),
@@ -251,7 +257,7 @@ main > section + section::before {
   background-image: url("../img/constellation.svg");
   background-repeat: repeat;
   background-size: 1200px 1200px;
-  opacity: .30;
+  opacity: .28;
 }
 
 .backdrop__stars {
@@ -260,7 +266,7 @@ main > section + section::before {
   background-image: url("../img/stars.svg");
   background-repeat: repeat;
   background-size: 1200px 1200px;
-  opacity: .5;
+  opacity: .44;
 }
 
 .backdrop__vignette {
@@ -743,8 +749,8 @@ main > section + section::before {
 /* Signal strip — factual readouts, editorial band */
 .hero__signal {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 4vw, 56px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3.4vw, 48px);
   margin-top: clamp(46px, 7vw, 92px);
   padding-top: 26px;
   border-top: 1px solid var(--line);
@@ -926,30 +932,67 @@ main > section + section::before {
   color: var(--text-2);
 }
 
+/* Learning list — the items under study stay visually separate from
+   the capabilities above. */
+.panel__list {
+  grid-row: 3;
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 14px;
+}
+.panel__list li {
+  padding: 5px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
 /* ── 11. SKILLS — CAPABILITY MATRIX ──────────────────────────── */
-.capability-matrix { border-top: 1px solid var(--line); }
+/* Each category is a glass panel: a translucent navy surface with a hairline
+   edge and a soft shadow. The blur is deliberately not applied here — six
+   blurred panels are re-sampled on every scroll frame. */
+.capability-matrix {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 28px);
+}
 
 .capability {
   position: relative;
   display: grid;
   grid-template-columns: 116px minmax(0, 1fr);
   gap: clamp(20px, 4vw, 56px);
-  padding: clamp(30px, 4vw, 46px) 0;
-  border-bottom: 1px solid var(--line);
-  transition: background-color var(--t-base) var(--ease);
+  padding: clamp(26px, 3.2vw, 42px) clamp(24px, 3vw, 42px);
+  border: 1px solid rgba(143, 180, 255, .14);
+  border-radius: var(--radius-l);
+  background: linear-gradient(158deg, rgba(25, 41, 73, .58), rgba(9, 15, 29, .46));
+  box-shadow: 0 24px 58px rgba(2, 6, 16, .40);
+  transition: border-color var(--t-base) var(--ease),
+              box-shadow var(--t-base) var(--ease),
+              transform var(--t-base) var(--ease);
 }
-.capability:hover { background: rgba(47, 107, 255, .035); }
+.capability:hover {
+  border-color: rgba(143, 180, 255, .28);
+  box-shadow: 0 30px 70px rgba(2, 6, 16, .50);
+  transform: translateY(-2px);
+}
+.capability__main { min-width: 0; }
 
 /* Outlined ordinal — an editorial marker, not a badge.
    The stroke alpha is set so the rendered mark still clears the 3:1
-   large-text threshold against the section background. */
+   large-text threshold against the section background. The faint fill
+   keeps the numeral readable where the stroke is not painted. */
 .capability__index {
   font-family: var(--font-mono);
   font-size: clamp(32px, 3.6vw, 50px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -.03em;
-  color: transparent;
+  color: rgba(143, 180, 255, .10);
   -webkit-text-stroke: 1px rgba(143, 180, 255, .52);
   transition: -webkit-text-stroke-color var(--t-base) var(--ease);
 }
@@ -1001,7 +1044,81 @@ main > section + section::before {
 }
 .capability__list li:hover { color: var(--text-2); }
 .capability__list strong { color: var(--text-1); font-weight: 600; }
-.capability__list--split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Technology chips — one repeatable unit: an official mark and its name.
+   Concepts that have no official logo keep the same shape and carry a
+   marker instead of a badge, so both read as one system. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: var(--text-2);
+  transition: color var(--t-micro) var(--ease),
+              border-color var(--t-micro) var(--ease),
+              background-color var(--t-micro) var(--ease),
+              transform var(--t-micro) var(--ease);
+}
+.chip:hover {
+  color: var(--text-1);
+  border-color: var(--line-lit);
+  background: rgba(47, 107, 255, .12);
+  transform: translateY(-1px);
+}
+.chip img,
+.chip__icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.chip__icon { color: var(--blue-soft); }
+
+.chip--concept { padding-left: 14px; }
+.chip--concept::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, .14);
+}
+
+/* Broken remote mark: hide the torn image and drop a neutral plate in its
+   place, so the chip never collapses into an empty pill. */
+.chip img.is-broken { display: none; }
+.chip.is-icon-fallback::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  border: 1px solid rgba(143, 180, 255, .40);
+  background: linear-gradient(135deg, rgba(47, 107, 255, .34), rgba(124, 92, 255, .22));
+}
+
+/* An honest scope note under a category */
+.capability__note {
+  margin-top: 20px;
+  max-width: 74ch;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  letter-spacing: .03em;
+  color: var(--text-3);
+}
 
 /* ── 12. TECH STACK — INSTRUMENT CONSOLE ─────────────────────────
    The stack is a console, not a card grid. The primary focus is one
@@ -1191,18 +1308,6 @@ main > section + section::before {
   border-radius: 10px;
 }
 
-/* A few official marks are wordmarks, not square glyphs (SQLite) */
-.tech-tile img.tech-tile__icon--wordmark {
-  width: 74px;
-  height: 46px;
-  padding: 6px 8px;
-}
-.tech-group--compact .tech-tile img.tech-tile__icon--wordmark {
-  width: 62px;
-  height: 38px;
-  padding: 5px 6px;
-}
-
 /* Others are a wordmark drawn inside a square canvas: letting the canvas
    reach the plate keeps the mark legible instead of a near-empty box. */
 .tech-tile img.tech-tile__icon--fill { padding: 2px; }
@@ -1242,6 +1347,131 @@ main > section + section::before {
   transition: color var(--t-micro) var(--ease);
 }
 .tech-tile:hover span { color: var(--text-1); }
+
+/* A technology with no official mark (Docker Compose) keeps the tile
+   shape and carries a marker instead of a badge. */
+.tech-tile--concept {
+  gap: 9px;
+  padding: 0 14px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+}
+.tech-tile--concept::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, .14);
+}
+.tech-group--compact .tech-tile--concept { min-height: 38px; }
+
+/* ── 12b. STACK CHAINS — MERN AND MEAN ────────────────────────── */
+/* Each ecosystem is a chain of four letters. The sequence is the point:
+   M-E-R-N and M-E-A-N read differently at a glance. */
+.stack-chains {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.tech-group--chain {
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1px solid rgba(143, 180, 255, .14);
+  border-radius: var(--radius-l);
+  background: linear-gradient(158deg, rgba(22, 37, 68, .52), rgba(9, 15, 29, .44));
+  transition: border-color var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+}
+.tech-group--chain:hover {
+  border-color: rgba(143, 180, 255, .28);
+  transform: translateY(-2px);
+}
+.tech-group--chain .tech-group__head { margin-bottom: 22px; }
+.tech-group--chain .tech-group__icon { width: 42px; height: 42px; border-radius: 12px; }
+.tech-group--chain .tech-group__icon svg { width: 21px; height: 21px; }
+.tech-group--chain .tech-group__title { font-size: clamp(18px, 1.9vw, 21px); }
+.tech-group--chain .tech-group__count { margin-top: 6px; }
+
+.chain {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.chain__step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  padding: 13px 6px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: rgba(8, 14, 26, .42);
+  text-align: center;
+  transition: border-color var(--t-micro) var(--ease), background-color var(--t-micro) var(--ease);
+}
+.chain__step:hover {
+  border-color: var(--line-lit);
+  background: rgba(47, 107, 255, .10);
+}
+.chain__letter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  color: var(--blue-soft);
+}
+.chain__step img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.chain__name {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--text-2);
+  overflow-wrap: break-word;
+}
+/* The link between two steps of the chain */
+.chain__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: -9px;
+  width: 9px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(143, 180, 255, .55), rgba(143, 180, 255, .12));
+}
+
+/* ── 12c. DATABASE ROWS — RELATIONAL / NOSQL / DATA ACCESS ─────── */
+.stack-rows { display: grid; gap: 16px; }
+.stack-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px 20px;
+  align-items: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.stack-row__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding-top: 8px;
+}
+
+.tech-group__body { min-width: 0; }
+.tech-group__note {
+  margin-top: 16px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
 
 /* ── 13. PRACTICES — ARCHITECTURAL SYSTEM ────────────────────── */
 .practice-system { position: relative; }
@@ -1345,13 +1575,55 @@ main > section + section::before {
   box-shadow: 0 0 0 3px rgba(76, 141, 255, .22);
 }
 
-/* ── 14. PROJECTS — CINEMATIC SHOWCASE ───────────────────────── */
+/* ── 14. PROFESSIONAL SKILLS — WORKING HABITS ─────────────────── */
+/* Smaller than the skills and projects sections on purpose: this is a
+   supporting read, not a headline. */
+.proskills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+.proskill {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: clamp(20px, 2.3vw, 28px);
+  border: 1px solid rgba(143, 180, 255, .12);
+  border-radius: var(--radius-m);
+  background: linear-gradient(160deg, rgba(21, 35, 64, .46), rgba(9, 15, 29, .38));
+  transition: border-color var(--t-base) var(--ease),
+              transform var(--t-base) var(--ease);
+}
+.proskill:hover {
+  border-color: rgba(143, 180, 255, .28);
+  transform: translateY(-2px);
+}
+.proskill__index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--blue-soft);
+}
+.proskill__title {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.proskill__text {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--text-3);
+}
+
+/* ── 15. PROJECTS — CINEMATIC SHOWCASE ───────────────────────── */
 .project-showcase { display: grid; gap: clamp(46px, 7vw, 96px); }
 
 .project {
   --proj-a: rgba(47, 107, 255, .40);
-  --proj-b: rgba(34, 211, 238, .18);
-  --proj-line: #22D3EE;
+  --proj-b: rgba(76, 141, 255, .20);
+  --proj-line: #4C8DFF;
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
   gap: clamp(28px, 4.5vw, 64px);
@@ -1362,9 +1634,11 @@ main > section + section::before {
 .project:nth-child(even) .project__visual { order: 2; }
 .project:nth-child(even) .project__content { order: 1; }
 
-.project--citypulse  { --proj-a: rgba(47, 107, 255, .42); --proj-b: rgba(34, 211, 238, .18); --proj-line: #22D3EE; }
-.project--studentapi { --proj-a: rgba(47, 107, 255, .34); --proj-b: rgba(124, 92, 255, .24); --proj-line: #8B7CF6; }
-.project--dvld      { --proj-a: rgba(99, 102, 241, .36); --proj-b: rgba(76, 141, 255, .16); --proj-line: #6E79F5; }
+/* Each project keeps its own accent, but all three stay inside the
+   blue → violet range — no off-brand cyan anywhere in the palette. */
+.project--citypulse  { --proj-a: rgba(47, 107, 255, .42); --proj-b: rgba(76, 141, 255, .22); --proj-line: #4C8DFF; }
+.project--studentapi { --proj-a: rgba(47, 107, 255, .34); --proj-b: rgba(124, 92, 255, .24); --proj-line: #6E5BFF; }
+.project--dvld      { --proj-a: rgba(76, 141, 255, .34); --proj-b: rgba(124, 92, 255, .18); --proj-line: #7C5CFF; }
 
 .project__frame {
   position: relative;
@@ -1415,7 +1689,8 @@ main > section + section::before {
   color: rgba(255, 255, 255, .48);
 }
 
-/* An outlined monogram — unmistakably a placeholder, never a fake screenshot */
+/* An outlined monogram — unmistakably a placeholder, never a fake screenshot.
+   The faint fill keeps the letters visible where the stroke is not painted. */
 .project__glyph {
   position: relative;
   font-family: var(--font-display);
@@ -1423,7 +1698,7 @@ main > section + section::before {
   font-weight: 800;
   letter-spacing: -.04em;
   line-height: 1;
-  color: transparent;
+  color: rgba(255, 255, 255, .07);
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, .36);
   transition: transform var(--t-base) var(--ease);
 }
@@ -1462,6 +1737,54 @@ main > section + section::before {
   font-size: 16px;
   line-height: 1.68;
   color: var(--text-2);
+}
+
+/* The written half of a project sits on its own restrained glass card */
+.project__content {
+  position: relative;
+  padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid rgba(143, 180, 255, .12);
+  border-radius: var(--radius-l);
+  background: linear-gradient(160deg, rgba(20, 33, 60, .44), rgba(9, 15, 29, .36));
+  transition: border-color var(--t-base) var(--ease);
+}
+.project:hover .project__content { border-color: rgba(143, 180, 255, .24); }
+
+/* The engineering the project actually contains */
+.project__concepts { margin-top: 24px; }
+.project__concepts-label {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.concepts li {
+  position: relative;
+  padding: 5px 12px 5px 24px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.concepts li::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  transform: translateY(-50%);
 }
 
 .tags {
@@ -1521,7 +1844,7 @@ main > section + section::before {
   color: var(--text-3);
 }
 
-/* ── 15. CONTACT — CLOSING FRAME ─────────────────────────────── */
+/* ── 16. CONTACT — CLOSING FRAME ─────────────────────────────── */
 .contact {
   position: relative;
   overflow: hidden;
@@ -1533,6 +1856,9 @@ main > section + section::before {
   border-radius: var(--radius-xl);
   background: linear-gradient(158deg, rgba(21, 35, 65, .74), rgba(8, 13, 26, .64));
   border: 1px solid rgba(143, 180, 255, .14);
+  /* The one blurred surface on the page: the panel is the closing frame,
+     it is never on screen while the rest of the page scrolls. */
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.08);
 }
 
 /* Two ambient sources — no blur filter, just gradients */
@@ -1554,6 +1880,15 @@ main > section + section::before {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 30px;
+}
+
+.contact__meta {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--blue-soft);
 }
 
 /* Elegant social links */
@@ -1581,7 +1916,7 @@ main > section + section::before {
 }
 .contact__link:hover svg { color: var(--blue-soft); transform: translate(3px, -3px); }
 
-/* ── 16. FOOTER ──────────────────────────────────────────────── */
+/* ── 17. FOOTER ──────────────────────────────────────────────── */
 .site-footer {
   position: relative;
   padding: 66px 0 48px;
@@ -1663,7 +1998,7 @@ main > section + section::before {
 .footer__copy { font-size: 13.5px; line-height: 1.72; color: var(--text-2); }
 .footer__meta { margin-top: 12px; font-size: 13px; color: var(--blue-soft); }
 
-/* ── 17. REVEAL ──────────────────────────────────────────────── */
+/* ── 18. REVEAL ──────────────────────────────────────────────── */
 /* The entrance offset uses `translate`, never `transform`, so component
    transforms stay available. The transition list also carries the component
    properties, because this rule outranks the component rules. */
@@ -1702,7 +2037,7 @@ main > section + section::before {
 .project:nth-child(2) { transition-delay: 80ms; }
 .project:nth-child(3) { transition-delay: 160ms; }
 
-/* ── 18. RESPONSIVE ──────────────────────────────────────────── */
+/* ── 19. RESPONSIVE ──────────────────────────────────────────── */
 @media (max-width: 1180px) {
   .hero__stage { gap: clamp(32px, 4.5vw, 60px); }
   .capability__list,
@@ -1725,6 +2060,10 @@ main > section + section::before {
   .capability { grid-template-columns: 84px minmax(0, 1fr); }
   .practice-system::before { left: 77px; }
   .practice-node { grid-template-columns: 52px 62px minmax(0, 1fr); }
+
+  /* The two stack chains stack, and the professional skills drop to two columns */
+  .stack-chains { grid-template-columns: minmax(0, 1fr); }
+  .proskills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
@@ -1736,7 +2075,7 @@ main > section + section::before {
   .hero__figure { justify-self: center; width: min(100%, 400px); }
   .hero__core { width: 140vw; right: -40%; top: -6%; }
 
-  .hero__signal { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hero__signal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
   .hero__signal dd { margin-top: 6px; }
 
   .scroll-cue { display: none; }
@@ -1750,6 +2089,10 @@ main > section + section::before {
 
   /* Spec rows stack: the label sits above its ledger */
   .tech-group--compact { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+
+  /* The database sub-rows stack the same way */
+  .stack-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stack-row__label { padding-top: 0; }
 
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; }
   .footer__col--brand { grid-column: 1 / -1; }
@@ -1836,10 +2179,15 @@ main > section + section::before {
   .tech-tile__icon-svg { width: 42px; height: 42px; padding: 7px; border-radius: 11px; }
   .tech-group--compact .tech-tile img,
   .tech-group--compact .tech-tile__icon-svg { width: 34px; height: 34px; padding: 5px; border-radius: 9px; }
-  .tech-tile img.tech-tile__icon--wordmark { width: 66px; height: 42px; }
-  .tech-group--compact .tech-tile img.tech-tile__icon--wordmark { width: 56px; height: 34px; }
   .tech-tile.is-icon-fallback::before { width: 42px; height: 42px; border-radius: 11px; }
   .tech-group--compact .tech-tile.is-icon-fallback::before { width: 34px; height: 34px; border-radius: 9px; }
+  .tech-group--compact .tech-tile--concept { min-height: 34px; }
+
+  /* Single column for the signal strip, the chains and the skills grid */
+  .hero__signal { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proskills { grid-template-columns: minmax(0, 1fr); }
+  .project__content { padding: 20px; }
 
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .hero__actions .btn { flex: 1 1 auto; }
@@ -1857,12 +2205,18 @@ main > section + section::before {
   .btn--ghost:hover,
   .hero__social:hover,
   .footer__links a:hover,
-  .contact__link:hover {
+  .contact__link:hover,
+  .capability:hover,
+  .chip:hover,
+  .proskill:hover,
+  .tech-group--chain:hover,
+  .chain__step:hover {
     transform: none;
   }
   .footer__links a:hover { background: none; }
   .contact__link:hover { padding-left: 2px; }
   .contact__link:hover svg { transform: none; }
+  .project:hover .project__content { border-color: rgba(143, 180, 255, .12); }
 
   .tech-group--feature:hover { border-color: rgba(143, 180, 255, .18); }
   .tech-group__grid--feature .tech-tile:hover { background-color: transparent; }
@@ -1871,7 +2225,7 @@ main > section + section::before {
   .tech-tile:hover .tech-tile__icon-svg { border-color: rgba(143, 180, 255, .16); }
 }
 
-/* ── 19. MOTION & PRINT PREFERENCES ──────────────────────────── */
+/* ── 20. MOTION & PRINT PREFERENCES ──────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

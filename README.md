@@ -28,10 +28,10 @@ block some `fetch`-based features on `file://`, which this site does not use).
 
 ```
 Mohamed_Yasser/
-├── index.html                   ← all content lives here (879 lines)
+├── index.html                   ← all content lives here (1,186 lines)
 ├── assets/
 │   ├── css/
-│   │   ├── style.css            ← design tokens + all styling (1,772 lines)
+│   │   ├── style.css            ← design tokens + all styling (2,248 lines)
 │   │   └── fonts.css            ← @font-face for the self-hosted variable fonts
 │   ├── fonts/
 │   │   ├── manrope-latin-var.woff2        ← display face  (weights 500–800)
@@ -65,8 +65,9 @@ every weight in use (nine static instances became three files, 102 KB total).
 `font-display: swap` is set, and the `unicode-range` is byte-identical to the subset Google served,
 so glyph coverage and fallback behaviour are unchanged.
 
-They are deliberately **not** preloaded: preloading raised the font above the hero portrait and
-pushed median LCP from 492 ms to 1100 ms. No preloading is the measured-better choice.
+Only **Manrope** is preloaded — it paints the hero headline on the first frame. **Inter** and
+**JetBrains Mono** are deliberately not preloaded: raising them above the hero portrait delays
+the largest paint. Preloading is limited to the one face that is on the critical path.
 
 ### Image derivatives
 
@@ -83,8 +84,8 @@ artwork, regenerate the derivatives** — each reference in `index.html` carries
 | GitHub | https://github.com/Eng-Mohamed-Yaser |
 | LinkedIn | https://www.linkedin.com/in/mohamed-yasser-1160b7308 |
 | Email | eng.mo7amed.yaser@gmail.com |
-| Role | Software Engineer · .NET and Node.js · Full-Stack Development |
-| Tagline | Building reliable software through thoughtful engineering, clean code, and continuous learning. |
+| Role | Software Engineer &amp; Full-Stack Developer · ASP.NET Core, .NET, MERN &amp; MEAN |
+| Tagline | Building reliable, maintainable web applications through backend engineering, full-stack development, and thoughtful software design. |
 
 They appear in the hero, the contact panel, the footer, the page title, the meta
 description and the JSON-LD `Person` schema.
@@ -100,14 +101,19 @@ Search for `EDIT` in the file to jump between them.
 |---|---|
 | Portrait image | Hero → `<picture>` in `.hero__figure` — replace `portrait.jpg` / `portrait.webp`, keep the names |
 | Hero profile links | Hero → `.hero__socials` list |
-| Hero signal strip | Hero → `.hero__signal` (`Focus` / `Stack` / `Status`) |
-| Skill categories | `#skills` → 5 `.capability` blocks |
-| Tech stack groups | `#stack` → 4 `.tech-group` blocks (`.tech-group--feature` console + 3 `.tech-group--compact` spec rows) |
-| Tech stack items | `#stack` → 33 `.tech-tile` items |
+| Hero signal strip | Hero → `.hero__signal` (`Focus` / `Backend` / `Ecosystem` / `Status`) |
+| Rotating specialisations | `main.js` → `ROTATIONS` array |
+| Skill categories | `#skills` → 6 `.capability` panels |
+| Skill chips | `#skills` → `.chips` lists (`.chip` for a mark, `.chip--concept` for a concept) |
+| Tech stack groups | `#stack` → `.tech-group--feature` console, 2 `.tech-group--chain` (MERN / MEAN), 3 `.tech-group--compact` spec rows |
+| Tech stack items | `#stack` → `.tech-tile` items and `.chain__step` steps |
+| Database groups | `#stack` → `.stack-row` rows (Relational / NoSQL / Data access) |
 | Projects | `#projects` → 3 `.project` blocks |
 | Project preview frame | `#projects` → `.project__frame` (currently a monogram placeholder) |
 | Project links | `#projects` → `.project-action` buttons (see below) |
-| Engineering practices | `#practices` → 4 `.practice-node` blocks |
+| Project concepts | `#projects` → `.concepts` lists |
+| Engineering practices | `#practices` → 5 `.practice-node` blocks |
+| Professional skills | `#professional` → 8 `.proskill` blocks |
 | Contact links & email | `#contact` → `mailto:` and `data-copy` |
 | Footer links | `#site-footer` → `.footer__links` lists |
 | Page title / description | `<head>` |
@@ -143,22 +149,23 @@ Icons come from free public CDNs, referenced directly in the markup:
 
 | Source | Used for |
 |---|---|
-| [Simple Icons](https://simpleicons.org) | TypeScript, React, Tailwind, .NET, OpenAPI, Express, PostgreSQL, Git, GitHub, GitHub Actions, Docker, Postman, Linux |
-| [Devicon](https://devicon.dev) | HTML5, CSS3, JavaScript, Angular, Bootstrap, Node.js, MongoDB, SQL Server, ADO.NET, C#, Visual Studio, PowerShell |
-| [skillicons.dev](https://skillicons.dev) | ASP.NET Core, VS Code |
-| [thesvg](https://github.com/glincker/thesvg) | EF Core, SQLite |
+| [Simple Icons](https://simpleicons.org) | TypeScript, React, Tailwind, .NET, OpenAPI, Express, PostgreSQL, Redis, Git, GitHub, GitHub Actions, Docker, Postman, Linux |
+| [Devicon](https://devicon.dev) | HTML5, CSS3, JavaScript, Angular, Bootstrap, Node.js, MongoDB, SQL Server, SQLite, ADO.NET, C#, Kubernetes, Visual Studio, PowerShell |
+| [skillicons.dev](https://skillicons.dev) | ASP.NET Core, Web API, VS Code |
+| [thesvg](https://github.com/glincker/thesvg) | EF Core |
 | jwt.io / NuGet | JWT, NUnit |
 
 **SignalR** and **T-SQL** have no icon on those CDNs (skillicons returns an empty SVG for
 both), so they are hand-drawn inline SVGs in the markup — search `SignalR` / `T-SQL` in
-`index.html`. Every other tile is an official technology logo.
+`index.html`. **Docker Compose** has no mark at all, so it is rendered as a concept chip
+with a marker instead of a badge. Every other tile is an official technology logo.
 
-All 32 icons are `loading="lazy"` and carry explicit `width` / `height`, so no item shifts when
+All icons are `loading="lazy"` and carry explicit `width` / `height`, so no item shifts when
 its mark arrives. Every mark is framed in the same instrument plate, so a square brand badge and a
-bare glyph read as one system; a few wordmarks carry a wider plate (`.tech-tile__icon--wordmark`)
-and one that is a wordmark inside a square canvas carries `.tech-tile__icon--fill`. If any remote
-icon fails, `main.js` hides the image and drops a neutral placeholder glyph in its place, so the
-console never shows a broken-image glyph.
+bare glyph read as one system; one that is a wordmark inside a square canvas carries
+`.tech-tile__icon--fill`, and two darker marks carry `.tech-tile__icon--lift` so they stay
+visible on the navy surface. If any remote icon fails, `main.js` hides the image and drops a
+neutral placeholder glyph in its place, so the console never shows a broken-image glyph.
 
 ---
 
@@ -204,13 +211,15 @@ reveal can never strip a component's own transform transition.
 
 | Technique | Count | Why |
 |---|---|---|
-| `backdrop-filter` | **0** | re-samples its backdrop on every scroll frame |
+| `backdrop-filter` | **1** (`.contact`) | every extra blurred surface is re-sampled on each scroll frame; the closing panel is the only one that earns it |
 | `filter: blur()` | **0** | large blurred regions are re-rasterised |
 | `mask-composite` | **0** | extra composited layers per gradient ring |
 | `will-change` | **0** | no permanently promoted layers |
 | Pointer tracking in JS | **none** | no continuous mouse listeners |
 
-Glows are radial-gradient layers; gradient borders are plain translucent borders.
+Glass elsewhere is a translucent navy gradient plus a hairline border and a soft shadow —
+the same depth without a second blurred layer. Glows are radial-gradient layers;
+gradient borders are plain translucent borders.
 
 ---
 
@@ -219,17 +228,19 @@ Glows are radial-gradient layers; gradient borders are plain translucent borders
 | # | Section | Anchor | Nav |
 |---|---|---|---|
 | 01 | Home / hero | `#home` | Home |
-| 02 | About me | `#about` | About |
-| 03 | Technical skills | `#skills` | Skills |
-| 04 | Tech stack | `#stack` | Skills |
-| 05 | Engineering practices | `#practices` | Skills |
-| 06 | Projects | `#projects` | Projects |
-| 07 | Contact | `#contact` | Contact |
-| 08 | Footer | `#site-footer` | Contact |
+| 02 | About | `#about` | About |
+| 03 | Technical Skills | `#skills` | Skills |
+| 04 | Tech Stack | `#stack` | Skills |
+| 05 | Software Engineering & Architecture | `#practices` | Skills |
+| 06 | Professional Skills | `#professional` | Skills |
+| 07 | Projects | `#projects` | Projects |
+| 08 | Contact | `#contact` | Contact |
+| 09 | Footer | `#site-footer` | Contact |
 
-The `01 / 08` counter in the lower-left and the active nav item are both driven by
-scroll position (`main.js`). The `NAV_FOR` map in `main.js` routes `#skills`, `#stack` and
-`#practices` to the **Skills** nav item, and `#site-footer` to **Contact**.
+The `01 / 09` counter in the lower-left and the active nav item are both driven by
+scroll position (`main.js`). The `NAV_FOR` map in `main.js` routes `#skills`, `#stack`,
+`#practices` and `#professional` to the **Skills** nav item, and `#site-footer` to
+**Contact**. The mono section eyebrows are numbered with the same 01–09 sequence.
 
 `main.js` caches the section offsets once and re-measures only on resize and after load, so the
 scroll handler never forces a layout read. The load-time re-measure is deferred two animation
@@ -245,17 +256,18 @@ reflow (~140 ms) because the webfont swap has already invalidated the layout.
 - The active nav item is marked by **colour + a filled sliding pill**, never colour alone.
 - Key engineering concepts (OOP, SOLID, Design Patterns) carry a chip **and** a brighter
   marker — never colour alone.
-- Every text colour clears WCAG AA; `--text-3` (the dimmest) still measures 5.9:1.
+- Every text colour clears WCAG AA. Measured on the live page: body copy 8.9:1, section
+  labels 9.7:1, the dimmest muted tone (`--text-3`) 5.95:1.
 - Mobile tap targets are ≥ 44 px.
 - `prefers-reduced-motion: reduce` disables all animation, stops the role rotator and
-  reveals content immediately.
+  reveals content immediately — verified with 0 hidden elements.
 - The role rotator uses `nowrap` plus a reserved line height, so swapping the phrase
   never shifts the layout.
 - All imagery has descriptive `alt` text; decorative SVG icons are `aria-hidden`.
 - Icons are lazy-loaded, the hero portrait is `fetchpriority="high"`, and every image declares
   explicit `width` / `height` so nothing shifts on load.
-- No horizontal overflow between 320 px and 1920 px.
-- Zero console errors, zero failed network requests.
+- No horizontal overflow at 360, 390, 768, 1024, 1440 or 1920 px (`scrollWidth == clientWidth`).
+- Zero console errors; all 73 images load on a cold visit.
 
 ---
 
