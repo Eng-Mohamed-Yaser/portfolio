@@ -184,7 +184,26 @@ All values live at the top of `assets/css/style.css` under `:root`.
 | `--text-1` / `--text-2` / `--text-3` | `#EEF3FF` / `#9FADC7` / `#7D8CAA` | headings / body / meta |
 | `--line` / `--line-soft` / `--line-lit` | white-blue at 12 % / 7 % / 30 % | resting / faint / hover borders |
 | `--radius-s` … `--radius-xl` | 8 / 14 / 22 / 30 px | chips → large frames |
-| `--container` / `--gutter` | 1240 px / `clamp(20px, 4vw, 40px)` | layout |
+| `--container` | 1200 px | the shared content column width |
+| `--inset` | 64 px (48 / 36 / 32 on smaller screens) | the empty gutter around the content column |
+
+### The content column
+
+Every section — hero, about, skills, tech stack, engineering, professional skills,
+projects, contact and footer — sits inside the same `.container`:
+
+```css
+.container {
+  width: min(100% - var(--inset), var(--container));
+  margin-inline: auto;
+}
+```
+
+The column is capped at 1200 px and centred, so the leftover space becomes balanced
+side margins (360 px each at 1920, 120 px at 1440, 83 px at 1366). On narrower
+viewports `--inset` steps down (48 → 36 → 32 px) so a visible gutter always
+remains. Backgrounds, nebula, stars and the orbital decorations still run
+full-bleed — only the content is constrained.
 
 `--text-3` is deliberately `#7D8CAA` rather than something dimmer — it is the *lowest* text colour
 in the system and it still clears WCAG AA (5.9:1) on the page background.
@@ -266,7 +285,11 @@ reflow (~140 ms) because the webfont swap has already invalidated the layout.
 - All imagery has descriptive `alt` text; decorative SVG icons are `aria-hidden`.
 - Icons are lazy-loaded, the hero portrait is `fetchpriority="high"`, and every image declares
   explicit `width` / `height` so nothing shifts on load.
-- No horizontal overflow at 360, 390, 768, 1024, 1440 or 1920 px (`scrollWidth == clientWidth`).
+- No horizontal overflow at 360, 390, 768, 1024, 1366, 1440 or 1920 px (`scrollWidth == clientWidth`).
+- The hero is never cropped: on short desktop viewports (≤ 940 px tall) it tightens its
+  vertical rhythm instead of hiding anything, and it grows naturally on even shorter screens.
+- The mobile hero is one centred column — portrait, text, buttons and socials all share
+  the viewport axis (measured centre offset: 0 px at 360, 390 and 768 px).
 - Zero console errors; all 73 images load on a cold visit.
 
 ---
