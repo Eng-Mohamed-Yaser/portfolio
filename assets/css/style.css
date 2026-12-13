@@ -21,7 +21,6 @@
   --bg-navy:    #0A1120;
   --surface-1:  #0E1628;
   --surface-2:  #14203A;
-  --surface-3:  #1B2A47;
 
   /* Accents */
   --blue-core:  #2F6BFF;
@@ -265,7 +264,7 @@ main > section + section::before {
     radial-gradient(860px 640px at 6% 20%,   rgba(124, 92, 255, .13), transparent 68%),
     radial-gradient(1200px 820px at 52% 104%, rgba(47, 107, 255, .13), transparent 66%),
     radial-gradient(720px 520px at 94% 58%,  rgba(124, 92, 255, .09), transparent 70%),
-    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 40%, var(--bg-void) 100%);
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 38%, var(--bg-navy) 60%, var(--bg-void) 100%);
 }
 
 .backdrop__constellation {
@@ -539,10 +538,10 @@ main > section + section::before {
 
 .hero__stage {
   display: grid;
-  /* Even columns: the portrait sits centred in the right half instead of
-     being pushed against the column edge, which keeps it off the viewport
-     edge and pulls the whole composition toward the middle. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* The text column takes the larger share so the headline and lead keep a
+     comfortable measure; the portrait column stays close to the portrait's
+     own width, so the two read as one composition instead of two islands. */
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: clamp(40px, 6vw, 88px);
   align-items: center;
 }
@@ -671,7 +670,7 @@ main > section + section::before {
   position: relative;
   /* Centred in its column rather than pushed to the far edge */
   justify-self: center;
-  width: min(100%, 505px);
+  width: min(100%, 510px);
 }
 
 /* An offset plate behind the portrait — depth without extra blur */
@@ -1397,7 +1396,9 @@ main > section + section::before {
    M-E-R-N and M-E-A-N read differently at a glance. */
 .stack-chains {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* One chain per row: four steps side by side inside a half-width column
+     left each step under 130px, too narrow for the technology names. */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.4vw, 28px);
 }
 
@@ -1603,7 +1604,9 @@ main > section + section::before {
    supporting read, not a headline. */
 .proskills {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Three columns keep the description at a readable measure (~340px) instead
+     of squeezing eight cards into four narrow columns. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 1.8vw, 22px);
 }
 
@@ -1648,14 +1651,21 @@ main > section + section::before {
   --proj-b: rgba(76, 141, 255, .20);
   --proj-line: #4C8DFF;
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
-  gap: clamp(28px, 4.5vw, 64px);
-  align-items: center;
+  /* The written half always carries the larger share so the description and
+     the concept chips keep a readable measure; the preview panel is the
+     narrower one. Both halves stretch to the same height, so the pair reads
+     as one composition instead of a short panel floating beside a tall card. */
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  gap: clamp(28px, 3.8vw, 60px);
+  align-items: stretch;
 }
 /* Alternating composition */
-.project:nth-child(even) { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+.project:nth-child(even) { grid-template-columns: minmax(0, 1.03fr) minmax(0, .97fr); }
 .project:nth-child(even) .project__visual { order: 2; }
 .project:nth-child(even) .project__content { order: 1; }
+
+/* The preview panel fills the row height */
+.project__visual { display: grid; }
 
 /* Each project keeps its own accent, but all three stay inside the
    blue → violet range — no off-brand cyan anywhere in the palette. */
@@ -1665,7 +1675,10 @@ main > section + section::before {
 
 .project__frame {
   position: relative;
-  aspect-ratio: 16 / 10;
+  /* The panel takes the height of the row it shares with the written half —
+     a fixed 16:10 box left a large void beside the text card. */
+  aspect-ratio: auto;
+  min-height: 320px;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -1750,13 +1763,13 @@ main > section + section::before {
   color: var(--proj-line);
 }
 .project__title {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: clamp(30px, 4vw, 48px);
   font-weight: 800;
   letter-spacing: -.035em;
 }
 .project__text {
-  margin-top: 16px;
+  margin-top: 14px;
   font-size: 16px;
   line-height: 1.68;
   color: var(--text-2);
@@ -1765,7 +1778,7 @@ main > section + section::before {
 /* The written half of a project sits on its own restrained glass card */
 .project__content {
   position: relative;
-  padding: clamp(22px, 2.6vw, 34px);
+  padding: clamp(20px, 2.3vw, 30px);
   border: 1px solid rgba(143, 180, 255, .12);
   border-radius: var(--radius-l);
   background: linear-gradient(160deg, rgba(20, 33, 60, .44), rgba(9, 15, 29, .36));
@@ -1774,7 +1787,7 @@ main > section + section::before {
 .project:hover .project__content { border-color: rgba(143, 180, 255, .24); }
 
 /* The engineering the project actually contains */
-.project__concepts { margin-top: 24px; }
+.project__concepts { margin-top: 20px; }
 .project__concepts-label {
   margin-bottom: 12px;
   font-family: var(--font-mono);
@@ -1814,7 +1827,7 @@ main > section + section::before {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 .tags li {
   padding: 6px 12px;
@@ -1829,7 +1842,7 @@ main > section + section::before {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 20px;
 }
 
 /* Actions stay visible but inactive until a real URL is supplied */
@@ -1959,8 +1972,10 @@ main > section + section::before {
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1fr 1.2fr;
-  gap: 40px 48px;
+  /* The brand column keeps the largest share, the three link columns stay
+     wide enough for a single line each. */
+  grid-template-columns: 1.45fr 1fr 1fr 1.15fr;
+  gap: 40px;
 }
 .footer__col { min-width: 0; }
 
@@ -2003,7 +2018,7 @@ main > section + section::before {
   gap: 10px;
   padding: 5px 10px;
   margin-left: -10px;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
   font-size: 14px;
   color: var(--text-2);
   text-decoration: none;
@@ -2082,6 +2097,31 @@ main > section + section::before {
   .hero__stage { gap: clamp(32px, 4.5vw, 60px); }
   .capability__list,
   .practice-node__list { grid-template-columns: minmax(0, 1fr); }
+
+  /* Two columns of professional skills read better than three narrow ones */
+  .proskills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* The footer needs four columns only on wide screens */
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; }
+  .footer__col--brand { grid-column: 1 / -1; }
+
+  /* A project needs more width than a tablet container can give two columns,
+     so the pair stacks: preview panel first, written half underneath. */
+  .project,
+  .project:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
+  .project:nth-child(even) .project__visual { order: 0; }
+  .project:nth-child(even) .project__content { order: 1; }
+  .project__frame {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    width: min(100%, 720px);
+    justify-self: center;
+  }
+  .project__content {
+    width: 100%;
+    max-width: 720px;
+    justify-self: center;
+  }
 }
 
 @media (max-width: 980px) {
@@ -2089,21 +2129,12 @@ main > section + section::before {
   .about__narrative { max-width: none; }
   .panel--exploring { margin-left: 0; }
 
-  .project,
-  .project:nth-child(even) { grid-template-columns: minmax(0, 1fr); }
-  .project:nth-child(even) .project__visual { order: 0; }
-  .project:nth-child(even) .project__content { order: 1; }
-
   .contact { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .contact__links { margin-top: 8px; }
 
   .capability { grid-template-columns: 84px minmax(0, 1fr); }
   .practice-system::before { left: 77px; }
   .practice-node { grid-template-columns: 52px 62px minmax(0, 1fr); }
-
-  /* The two stack chains stack, and the professional skills drop to two columns */
-  .stack-chains { grid-template-columns: minmax(0, 1fr); }
-  .proskills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
@@ -2148,9 +2179,6 @@ main > section + section::before {
   /* The database sub-rows stack the same way */
   .stack-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .stack-row__label { padding-top: 0; }
-
-  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; }
-  .footer__col--brand { grid-column: 1 / -1; }
 
   .counter { display: none; }
 }
@@ -2247,6 +2275,33 @@ main > section + section::before {
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .hero__actions .btn { flex: 1 1 auto; }
   .capability__list { grid-template-columns: minmax(0, 1fr); }
+
+  /* A fixed ordinal column left the copy in a 228px measure. On a phone the
+     numeral becomes a corner mark and the card copy takes the full width. */
+  .capability { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .capability__index {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    font-size: 26px;
+  }
+  .capability__title { padding-right: 42px; }
+  .capability__icon { width: 40px; height: 40px; border-radius: 12px; }
+  .capability__icon svg { width: 21px; height: 21px; }
+
+  /* The module marker leads the row and the written half runs full width. */
+  .practice-system::before { left: 22px; }
+  .practice-node { grid-template-columns: 44px minmax(0, 1fr); gap: 12px 14px; }
+  .practice-node__index {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: start;
+    padding-top: 0;
+  }
+  .practice-node__icon { grid-column: 1; grid-row: 1; width: 44px; height: 44px; border-radius: 13px; }
+  .practice-node__icon svg { width: 21px; height: 21px; }
+  .practice-node__body { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* Short desktop viewports (1366×768 laptops, 1440×900 and similar).
@@ -2256,6 +2311,9 @@ main > section + section::before {
    it is never clipped. */
 @media (min-width: 861px) and (max-height: 940px) {
   .hero { padding: 100px 0 60px; }
+  /* The portrait column is sized from the viewport height, so the portrait
+     fills its column exactly and no void opens up beside the text. */
+  .hero__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 50vh); }
   .hero__name {
     margin-top: 16px;
     font-size: clamp(44px, min(8vw, 10.5vh), 92px);

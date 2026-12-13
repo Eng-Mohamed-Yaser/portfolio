@@ -31,7 +31,7 @@ Mohamed_Yasser/
 ├── index.html                   ← all content lives here (1,186 lines)
 ├── assets/
 │   ├── css/
-│   │   ├── style.css            ← design tokens + all styling (2,248 lines)
+│   │   ├── style.css            ← design tokens + all styling (2,386 lines)
 │   │   └── fonts.css            ← @font-face for the self-hosted variable fonts
 │   ├── fonts/
 │   │   ├── manrope-latin-var.woff2        ← display face  (weights 500–800)
@@ -217,6 +217,25 @@ content is constrained.
 
 `--text-3` is deliberately `#7D8CAA` rather than something dimmer — it is the *lowest* text colour
 in the system and it still clears WCAG AA (5.9:1) on the page background.
+
+### Responsive composition rules
+
+Every multi-column block states the number of columns it needs, and the breakpoint is chosen
+from the content rather than from device names:
+
+| Block | Columns | Switches to one column |
+|---|---|---|
+| Hero copy + portrait | 2 | ≤ 860 px (portrait centred underneath) |
+| Project preview + copy | 2 | ≤ 1180 px (preview panel above the copy) |
+| MERN / MEAN chains | 1 chain per row | always — four steps side by side left < 130 px each |
+| Professional skills | 3 | 2 at ≤ 1180 px, 1 at ≤ 520 px |
+| Capability cards | ordinal + copy | ≤ 520 px the ordinal becomes a corner mark and the copy takes the full width |
+| Engineering modules | ordinal + icon + copy | ≤ 520 px the marker leads the row and the copy runs full width |
+| Footer | 4 | 2 at ≤ 1180 px, 1 at ≤ 520 px |
+
+The **project preview frame and its copy card always share the same row height** — the frame
+stretches to the card, so the pair reads as one composition instead of a short panel floating
+beside a tall card. Below 1180 px the pair stacks and the frame returns to its 16:10 ratio.
 
 ### Motion & depth tokens
 
