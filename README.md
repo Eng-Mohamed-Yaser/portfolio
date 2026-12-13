@@ -184,26 +184,36 @@ All values live at the top of `assets/css/style.css` under `:root`.
 | `--text-1` / `--text-2` / `--text-3` | `#EEF3FF` / `#9FADC7` / `#7D8CAA` | headings / body / meta |
 | `--line` / `--line-soft` / `--line-lit` | white-blue at 12 % / 7 % / 30 % | resting / faint / hover borders |
 | `--radius-s` … `--radius-xl` | 8 / 14 / 22 / 30 px | chips → large frames |
-| `--container` | 1200 px | the shared content column width |
-| `--inset` | 64 px (48 / 36 / 32 on smaller screens) | the empty gutter around the content column |
+| `--content-width` | 76 % | share of the viewport used by the sections below the hero |
+| `--content-max-width` / `--content-min-width` | 1240 px / 320 px | caps for the section column |
+| `--hero-width` / `--hero-max-width` | 88 % / 1320 px | the hero's own, slightly wider column |
 
-### The content column
+### Two content columns
 
 Every section — hero, about, skills, tech stack, engineering, professional skills,
-projects, contact and footer — sits inside the same `.container`:
+projects, contact and footer — uses the same `.container` class, so alignment is
+identical everywhere and no section needs its own spacing:
 
 ```css
 .container {
-  width: min(100% - var(--inset), var(--container));
+  width: min(max(var(--content-width), var(--content-min-width)), var(--content-max-width));
   margin-inline: auto;
 }
 ```
 
-The column is capped at 1200 px and centred, so the leftover space becomes balanced
-side margins (360 px each at 1920, 120 px at 1440, 83 px at 1366). On narrower
-viewports `--inset` steps down (48 → 36 → 32 px) so a visible gutter always
-remains. Backgrounds, nebula, stars and the orbital decorations still run
-full-bleed — only the content is constrained.
+The sections below the hero take **76 %** of the viewport (capped at 1240 px), so the
+remainder becomes balanced side margins — 173 px each at 1440, 164 px at 1366, 340 px at
+1920. Below 1024 px the percentage would squeeze the content, so the column switches to a
+comfortable fixed gutter (`100% − 64px`, then `100% − 36px` on phones).
+
+The hero keeps its own wider column because it carries a two-column composition:
+
+```css
+.container--hero { width: min(max(var(--hero-width), var(--content-min-width)), var(--hero-max-width)); }
+```
+
+Backgrounds, nebula, stars and the orbital decorations still run full-bleed — only the
+content is constrained.
 
 `--text-3` is deliberately `#7D8CAA` rather than something dimmer — it is the *lowest* text colour
 in the system and it still clears WCAG AA (5.9:1) on the page background.
@@ -286,6 +296,8 @@ reflow (~140 ms) because the webfont swap has already invalidated the layout.
 - Icons are lazy-loaded, the hero portrait is `fetchpriority="high"`, and every image declares
   explicit `width` / `height` so nothing shifts on load.
 - No horizontal overflow at 360, 390, 768, 1024, 1366, 1440 or 1920 px (`scrollWidth == clientWidth`).
+- The sections below the hero measure 76 % of the viewport on desktop (capped at 1240 px), so the
+  content no longer stretches edge to edge.
 - The hero is never cropped: on short desktop viewports (≤ 940 px tall) it tightens its
   vertical rhythm instead of hiding anything, and it grows naturally on even shorter screens.
 - The mobile hero is one centred column — portrait, text, buttons and socials all share

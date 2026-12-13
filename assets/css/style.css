@@ -46,11 +46,14 @@
   --font-body:    'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* Metrics */
-  --container: 1200px;
-  /* Total horizontal inset left empty around the content column.
-     It is the *whole* gutter, so each side gets half of it. */
-  --inset: 64px;
+  /* Metrics
+     --content-* drives the sections below the hero; the hero keeps its own,
+     slightly wider column because it carries a two-column composition. */
+  --content-width: 76%;
+  --content-max-width: 1240px;
+  --content-min-width: 320px;
+  --hero-width: 88%;
+  --hero-max-width: 1320px;
   --section-y: clamp(84px, 10vw, 152px);
   --radius-s: 8px;
   --radius-m: 14px;
@@ -192,15 +195,21 @@ a { color: var(--blue-soft); }
 /* ── 4. LAYOUT ───────────────────────────────────────────────── */
 /* One reusable content column for the whole page. Every section — hero,
    about, skills, stack, engineering, professional skills, projects, contact
-   and footer — sits inside this one class, so the side margins are identical
+   and footer — sits inside this one class, so the alignment is identical
    everywhere and no section needs its own spacing.
 
-   The column is capped at --container and the remaining space is split into
-   balanced margins by `margin-inline: auto`; --inset keeps a guaranteed
-   gutter on viewports narrower than the cap. */
+   The column takes ~76% of the viewport on desktop, capped at 1240px, and
+   `margin-inline: auto` turns the remainder into balanced side margins.
+   Below 1024px the percentage would make the content too narrow, so the
+   column switches to a comfortable fixed gutter instead. */
 .container {
-  width: min(100% - var(--inset), var(--container));
+  width: min(max(var(--content-width), var(--content-min-width)), var(--content-max-width));
   margin-inline: auto;
+}
+
+/* The hero keeps a wider column of its own — the portrait needs the room */
+.container--hero {
+  width: min(max(var(--hero-width), var(--content-min-width)), var(--hero-max-width));
 }
 
 .section {
@@ -530,7 +539,10 @@ main > section + section::before {
 
 .hero__stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  /* Even columns: the portrait sits centred in the right half instead of
+     being pushed against the column edge, which keeps it off the viewport
+     edge and pulls the whole composition toward the middle. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(40px, 6vw, 88px);
   align-items: center;
 }
@@ -657,14 +669,15 @@ main > section + section::before {
 /* ── Focal body: plate, orbits, portrait ── */
 .hero__figure {
   position: relative;
-  justify-self: end;
-  width: min(100%, 460px);
+  /* Centred in its column rather than pushed to the far edge */
+  justify-self: center;
+  width: min(100%, 505px);
 }
 
 /* An offset plate behind the portrait — depth without extra blur */
 .hero__plate {
   position: absolute;
-  inset: -7% -10% -5% -10%;
+  inset: -7% -8% -5% -8%;
   z-index: 0;
   border-radius: var(--radius-xl);
   background: linear-gradient(158deg, rgba(30, 48, 88, .55), rgba(9, 15, 29, .30));
@@ -675,7 +688,9 @@ main > section + section::before {
 /* Orbital geometry — thin elliptical paths, slow drift */
 .orbit {
   position: absolute;
-  inset: -16% -20%;
+  /* The rings bleed only a little past the portrait, so the decoration
+     stays on screen instead of being cut off by the viewport edge. */
+  inset: -16% -13%;
   z-index: 1;
   pointer-events: none;
 }
@@ -2046,6 +2061,23 @@ main > section + section::before {
 .project:nth-child(3) { transition-delay: 160ms; }
 
 /* ── 19. RESPONSIVE ──────────────────────────────────────────── */
+/* Tablet and mobile: the desktop percentage would squeeze the content, so
+   the column switches to a comfortable fixed gutter. Both the hero column
+   and the section column follow the same rule here. */
+@media (max-width: 1024px) {
+  .container,
+  .container--hero {
+    width: max(calc(100% - 64px), var(--content-min-width));
+  }
+}
+
+@media (max-width: 600px) {
+  .container,
+  .container--hero {
+    width: max(calc(100% - 36px), var(--content-min-width));
+  }
+}
+
 @media (max-width: 1180px) {
   .hero__stage { gap: clamp(32px, 4.5vw, 60px); }
   .capability__list,
@@ -2053,9 +2085,6 @@ main > section + section::before {
 }
 
 @media (max-width: 980px) {
-  /* The content column keeps a guaranteed gutter as it narrows */
-  :root { --inset: 48px; }
-
   .about__composition { grid-template-columns: minmax(0, 1fr); }
   .about__narrative { max-width: none; }
   .panel--exploring { margin-left: 0; }
@@ -2078,8 +2107,6 @@ main > section + section::before {
 }
 
 @media (max-width: 860px) {
-  :root { --inset: 36px; }
-
   .hero {
     padding: 138px 0 84px;
     min-height: auto;
@@ -2202,8 +2229,6 @@ main > section + section::before {
 }
 
 @media (max-width: 520px) {
-  :root { --inset: 32px; }
-
   /* Two columns stay; the plates shrink so the name still fits beside them */
   .tech-tile img,
   .tech-tile__icon-svg { width: 42px; height: 42px; padding: 7px; border-radius: 11px; }
@@ -2240,7 +2265,9 @@ main > section + section::before {
   .hero__lead { margin-top: 17px; font-size: 15.8px; line-height: 1.68; }
   .hero__actions { margin-top: 24px; }
   .hero__socials { margin-top: 22px; }
-  .hero__figure { width: min(100%, 380px, 44vh); }
+  /* The portrait scales with the viewport height, so it grows on tall
+     screens and still fits the composition on short ones. */
+  .hero__figure { width: min(100%, 450px, 48vh); }
   .hero__figure-label { margin-top: 12px; }
   .hero__signal { margin-top: 26px; padding-top: 18px; }
   /* The cue is decorative and would sit on the signal strip */
