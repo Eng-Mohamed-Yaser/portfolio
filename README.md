@@ -13,6 +13,10 @@ Content is taken from the GitHub profile README and the project brief.
 
 ## Run it locally
 
+The current visual redesign and its verification results are documented in
+[`ORBIT-REDESIGN-REPORT.md`](ORBIT-REDESIGN-REPORT.md). Earlier reports describe
+previous revisions; their performance measurements do not apply to this redesign.
+
 ```bash
 # any static server works
 python -m http.server 8000

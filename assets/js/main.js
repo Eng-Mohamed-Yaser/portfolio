@@ -13,8 +13,11 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
+  var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMotion = motionPreference.matches;
+  motionPreference.addEventListener('change', function (event) {
+    reduceMotion = event.matches;
+  });
 
   /* ── Mobile menu ───────────────────────────────────────────── */
   var toggle = document.querySelector('.nav__toggle');
@@ -64,7 +67,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -32px 0px' });
 
     revealables.forEach(function (el) { revealObserver.observe(el); });
   }
@@ -145,6 +148,8 @@
     navLinks.forEach(function (link) {
       var on = link.getAttribute('href') === href;
       link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
       if (on) activeLink = link;
     });
     updateIndicator(activeLink);
@@ -171,6 +176,7 @@
   window.addEventListener('resize', function () {
     if (resizeTimer) window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
+      if (!narrowNav.matches) setMenu(false);
       measure();
       activeSectionId = null;
       updateActive();
@@ -194,6 +200,18 @@
 
   measure();
   updateActive();
+
+  /* Lazy images and font swaps can move section boundaries after load. */
+  if ('ResizeObserver' in window) {
+    var layoutObserver = new ResizeObserver(function () {
+      window.requestAnimationFrame(function () {
+        measure();
+        activeSectionId = null;
+        updateActive();
+      });
+    });
+    sections.forEach(function (section) { layoutObserver.observe(section); });
+  }
 
   /* ── Copy email ────────────────────────────────────────────── */
   var copyBtn = document.querySelector('[data-copy]');
@@ -220,8 +238,14 @@
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        try { document.execCommand('copy'); done(); } catch (err) { /* no-op */ }
+        try {
+          if (document.execCommand('copy')) done();
+          else if (copyLabel) copyLabel.textContent = 'Select the email above to copy';
+        } catch (err) {
+          if (copyLabel) copyLabel.textContent = 'Select the email above to copy';
+        }
         document.body.removeChild(temp);
+        copyBtn.focus({ preventScroll: true });
       };
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -237,7 +261,7 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ── Graceful fallback if a remote image fails ─────────────── */
-  document.querySelectorAll('.tech-tile img, .chip img').forEach(function (img) {
+  document.querySelectorAll('.tech-tile img, .chip img, .chain__step img').forEach(function (img) {
     img.addEventListener('error', function () {
       img.classList.add('is-broken');
       var item = img.closest('.tech-tile, .chip');
@@ -256,13 +280,14 @@
   ];
 
   var rotator = document.getElementById('rotator-text');
-  if (rotator && !reduceMotion) {
+  if (rotator) {
     var index = 0;
     window.setInterval(function () {
+      if (reduceMotion || document.hidden) return;
       index = (index + 1) % ROTATIONS.length;
       rotator.style.opacity = '0';
       window.setTimeout(function () {
-        rotator.textContent = ROTATIONS[index];
+        if (!reduceMotion) rotator.textContent = ROTATIONS[index];
         rotator.style.opacity = '1';
       }, 240);
     }, 3200);
