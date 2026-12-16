@@ -1,120 +1,136 @@
-# ORBIT redesign and verification
+# ORBIT — redesign and verification
 
 ## Result
 
-The portfolio now uses a consolidated responsive design with a deep-space palette,
-a Mohamed Yasser navbar, an arched portrait, orbital geometry, and restrained blue/violet
-lighting. HTML, CSS, vanilla JavaScript, the existing self-hosted fonts, portrait,
-personal details, and project descriptions remain the foundation. No framework,
-build system, or runtime dependency was added.
+The portfolio is a single-page observatory: a layered cosmic environment behind a
+fluid editorial layout, with the hero as the focal body and each section as an
+orbital zone. HTML, CSS, vanilla JavaScript, the self-hosted fonts, the portrait,
+personal details and project descriptions remain the foundation. No framework,
+build system or runtime dependency was added.
 
-## Changes
+This revision rebuilt the visual system rather than patching it: a new token set,
+a nine-layer background, a redesigned hero composition, a card-based project
+layout, a fluid content column, and a rewritten interaction layer. The existing
+behaviour contract — navigation, mobile menu, section tracking, counter, role
+rotator, copy email, icon fallback — is intact.
 
-- Navigation uses the original compact pill layout, accessible current-location
-  semantics, and a mobile menu that closes on selection, Escape,
-  outside click, and resizing to desktop. Escape returns focus to its toggle.
-- The hero paints immediately and gives the project and contact actions greater
-  prominence. The portrait and geometry adapt to a stacked tablet/mobile layout.
-- About, skills, technology groups, engineering practices, and professional skills
-  have clearer typography, spacing, and responsive grouping.
-- Three original local SVG illustrations explain the CityPulse system,
-  StudentApi architecture, and DVLD domain. They are labeled as concepts rather
-  than product screenshots.
-- Contact includes a selectable email link and copy feedback. Failed clipboard
-  fallbacks no longer claim success.
-- Buttons use the original rounded styling, animated light sweep, hover glow,
-  lift, and moving arrows. The navbar displays Mohamed Yasser. The pause/resume
-  motion control was removed at the owner's request.
-- Motion follows live operating-system preference changes.
-  Reduced motion disables animation and smooth scrolling. Content and mobile
-  navigation remain available when JavaScript is disabled.
-- Section positions are refreshed when layout dimensions change, keeping the
-  active navigation and section counter accurate after fonts or images settle.
+## What changed visually
+
+- **Cosmic environment.** Base gradient, two slowly drifting nebula bodies, the
+  original constellation artwork, three canvas star layers at different depths,
+  individually timed spark twinkles, one long-period meteor, fine grain and a
+  vignette. Stars parallax against scroll from the same rAF batch as the nav.
+- **Navigation.** The pill is now a thin glass capsule with a lit top edge; the
+  active item is a sliding gradient pill. A two-pixel reading-progress bar sits
+  above the page. On mobile the nav becomes a full-width bar with a panel menu.
+- **Section counter.** The old bottom-left text is now a vertical instrument at
+  the left edge: a 54 px rail filled by scroll progress, with `01 / 09` beneath.
+- **Hero.** New field rings behind the focal body, a larger portrait plate with
+  three orbit rings, four pulsing nodes and a satellite travelling the outer
+  ellipse on `offset-path`. A four-column signal strip (Focus / Backend /
+  Ecosystems / Status) grounds the composition without inventing statistics.
+- **Section heads.** Numbered index chips, a hairline rule, larger display
+  headings and a consistent 60-character lead.
+- **Skills.** Six capability cards with a corner ordinal, icon, hairline and
+  chips. The architecture card now lists its principles as concept chips instead
+  of duplicating the Engineering section.
+- **Tech stack.** A full-width `.NET` feature console with a four-column tile
+  grid, the MERN/MEAN chains, and compact label/body rows for the shared layers
+  and tools.
+- **Engineering.** Five modules on a vertical spine with icon plates, two-column
+  detail lists and emphasised key practices.
+- **Projects.** Each project is now a full-width card with a header band (index,
+  category, title, status) and a two-column body that alternates sides. The local
+  concept SVGs sit in a framed grid with an arc, an index mark and a caption.
+  Disabled actions still state that links are not published.
+- **Contact and footer.** The contact panel is a two-column card with a light
+  wash, survey rings and grouped actions/links; the footer gains an aligned
+  hairline and tighter link rhythm.
+
+## Content changes
+
+- Hero lead rewritten around the end-to-end promise (data model → API →
+  interface). Actions are "Explore my work" and "Start a conversation".
+- Rotator list rewritten and shortened; the first line now matches the list
+  (`ASP.NET Core API engineering`).
+- About tightened: the second paragraph explains backend depth and front-end
+  reach in one pass; "What I Build" items are shorter; the closing paragraph
+  keeps the design/quality claim without repeating the practices list.
+- Skills card 04 became chips (OOP, SOLID, Layered, Clean Architecture, DI,
+  Design Patterns, Separation of Concerns) to remove duplication.
+- Professional skills and project copy shortened; project categories and status
+  labels normalised; implementation notes replace the older "concepts" heading.
+- No employment, years of experience, certifications, awards, testimonials,
+  metrics, deployments or screenshots were added. Project links remain
+  intentionally unavailable.
+
+## Verification
+
+Chrome was driven at a 1000 × 700 window (DPR 1.5625). Because the browser
+exposes no viewport emulation, a temporary same-origin harness
+(`__preview.html`, deleted before delivery) rendered `index.html` in an iframe at
+exact CSS widths, with scaling only for capture. Layout measurements were taken
+inside the iframe document.
+
+| Viewport | Layout | Horizontal overflow | Console errors | Broken images |
+| --- | --- | --- | --- | --- |
+| 1920 × 1080 | Two-column hero, 70.1 % content column | None | 0 | 0 |
+| 1440 × 900 | Two-column hero, 76.1 % column | None | 0 | 0 |
+| 1366 × 768 | Compact desktop, hero fits | None | 0 | 0 |
+| 1024 × 768 | Stacked about, 2 × 2 skills | None | 0 | 0 |
+| 768 × 1024 | Centred hero, stacked projects | None | 0 | 0 |
+| 390 × 844 | Mobile menu, single column | None | 0 | 0 |
+| 360 × 800 | Narrow mobile | None | 0 | 0 |
+
+Checked on every run: `documentElement.scrollWidth == clientWidth`; all tracked
+sections and footer present; every `a[href^="#"]` resolves; 76 images, all with
+`alt` and explicit dimensions, 0 broken; **0 third-party requests** — every icon,
+font, portrait and SVG is served from the repository; no duplicate IDs; balanced
+markup; CSS braces balanced; `node --check` clean.
+
+Interaction checks:
+
+- Mobile menu opens (aria-expanded, panel visibility), closes on destination
+  selection, on Escape (focus returned to the toggle) and on outside click.
+- The desktop active pill moves to the current section; the counter and progress
+  rail track scroll; the bottom of the page pins the counter to `09`.
+- The role rotator advances on its interval and freezes when the document is
+  hidden.
+- Copy email succeeds with real keyboard activation and shows `Copied ✓`, then
+  restores its label after 2.6 s. If the clipboard is blocked (as it is inside
+  the iframe harness), it shows a short instruction and restores itself instead
+  of claiming success.
+
+Not run this round: axe or Lighthouse scans, Safari/Firefox, physical mobile
+devices, screen-reader user testing, or a live `prefers-reduced-motion` toggle.
+The reduced-motion rules are present in CSS and JS (animations off, parallax
+pinned to zero, rotator frozen, reveals shown) but were not re-emulated in this
+environment.
 
 ## Modified files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Branding, copy, actions, accessible labels, project artwork |
-| `assets/css/style.css` | Consolidated visual system and responsive layouts |
-| `assets/js/main.js` | Motion, navigation, section tracking, clipboard feedback |
-| `assets/img/project-citypulse.svg` | Civic reporting system concept |
-| `assets/img/project-studentapi.svg` | API architecture concept |
-| `assets/img/project-dvld.svg` | Desktop application domain concept |
-| `README.md` | Link to current validation results |
-| `ORBIT-REDESIGN-REPORT.md` | This implementation and validation record |
-
-## Responsive verification
-
-Chrome was exercised through temporary Playwright tooling against the local
-preview at `http://127.0.0.1:8127/`. Screenshots were inspected at all seven
-requested viewport sizes. Every tracked section was checked for horizontal
-overflow and content extending outside the viewport.
-
-| Viewport | Layout | Overflow | Runtime errors / broken images |
-| --- | --- | --- | --- |
-| 1920 x 1080 | Desktop, two-column hero | None detected | 0 / 0 |
-| 1440 x 900 | Desktop, two-column hero | None detected | 0 / 0 |
-| 1366 x 768 | Compact desktop | None detected | 0 / 0 |
-| 1024 x 768 | Compact desktop | None detected | 0 / 0 |
-| 768 x 1024 | Stacked tablet | None detected | 0 / 0 |
-| 390 x 844 | Mobile menu and stacked content | None detected | 0 / 0 |
-| 360 x 800 | Narrow mobile | None detected | 0 / 0 |
-
-The desktop and mobile section screenshots, plus all three project cards, were
-also reviewed. Final hero captures waited for font readiness and portrait decode;
-project captures waited for reveal transitions to finish.
-
-## Initial redesign functional and accessibility checks
-
-These results describe the initial redesign before the follow-up restoration of
-the original navbar and button effects and removal of the motion control.
-
-- Motion pause state and actual CSS animation pause passed at all seven sizes.
-- Live reduced-motion checks passed at all seven sizes.
-- Copy-email confirmation and clipboard contents passed at all seven sizes.
-- Mobile open, destination close, Escape, focus return, and desktop-resize close
-  passed at both mobile sizes.
-- The page-bottom counter reached `09` and the active link was Contact at every
-  size. No duplicate IDs or broken internal anchor targets were found; the page
-  has one H1.
-- Axe WCAG 2 A/AA and WCAG 2.1 A/AA scans reported zero violations at 1440 x 900
-  and 390 x 844, including the expanded mobile navigation. The initial label
-  mismatches on the brand and motion button were corrected before these scans.
-- A JavaScript-disabled mobile check confirmed visible hero content and navigation.
-- No failed network requests or browser console errors were recorded in the
-  seven-viewport run.
-- `node --check assets/js/main.js` and `git diff --check` passed.
-
-Verification dependencies and generated screenshots are outside the repository
-under `C:\Users\yasr4\AppData\Local\Temp\opencode\orbit-validation`.
-The detailed machine-readable results are in `results/validation.json`, with
-screenshots in the same directory.
+| `index.html` | Cosmic layers, hero composition, section heads, project cards, copy |
+| `assets/css/style.css` | Full visual system, fluid column, responsive and print rules |
+| `assets/js/main.js` | Starfield, parallax, progress rail, preserved interactions |
+| `assets/img/project-*.svg` | Three local concept illustrations (pre-existing this round) |
+| `assets/img/icons/` | 33 local copies of the technology marks that were previously hot-linked from public CDNs |
+| `README.md` | Updated structure, tokens, breakpoints, cosmic/runtime notes, icon provenance |
+| `ORBIT-REDESIGN-REPORT.md` | This record |
 
 ## Remaining limitations
 
-- Project demo and source buttons remain disabled because the real destinations
-  have not been supplied. No URLs or project screenshots were invented.
-- Existing technology icons still use external CDNs. They loaded successfully
-  during this run, but remain dependent on those services.
-- Testing used Chrome on Windows with emulated viewport sizes. Safari, Firefox,
-  physical mobile devices, and assistive-technology user testing were not run.
-  Automated accessibility scans do not establish complete WCAG conformance.
-- No new Lighthouse or production performance score is claimed. Historical
-  performance reports refer to earlier revisions.
+- Project demo and repository buttons stay disabled because the real destinations
+  have not been supplied. No URLs or product screenshots were invented.
+- Technology icons are now served from `assets/img/icons/`, so there are no
+  third-party image requests. The folder holds copies of Simple Icons, Devicon,
+  skillicons.dev, thesvg, jwt.io and NuGet artwork; the marks remain trademarks of
+  their owners and those licences still apply if the folder is reused.
+- Testing used Chrome on Windows with an iframe at exact CSS widths, not physical
+  devices. Scaling for capture can make text look softer than it is.
+- Automated accessibility scans and real reduced-motion emulation were not part
+  of this round; contrast ratios were computed from the final tokens instead.
+- No Lighthouse or production performance score is claimed.
 
-## Navbar and button follow-up
-
-Restored the compact pill navbar with the name Mohamed Yasser and the original
-button light sweep, hover glow, lift, and moving arrows. Removed the pause/resume
-motion button and its supporting code. Operating-system reduced-motion support
-remains active.
-
-Chrome checks passed at all seven listed viewports for navbar branding, absence
-of the motion control, horizontal overflow, navigation, reduced motion, and
-JavaScript runtime errors. Mobile menu open/close and Escape focus return passed.
-Desktop button hover checks confirmed the light sweep, glow, lift, and arrow
-movement. JavaScript syntax and Git whitespace checks also passed. The full axe
-scan above describes the initial redesign and was not completed for this follow-up.
-
-Git history records publication of these changes; no deployment validation is claimed.
+The work is committed to the repository on `feature/orbit-portfolio-enhancement`.
