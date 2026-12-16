@@ -69,7 +69,7 @@
     revealables.forEach(function (el) { revealObserver.observe(el); });
   }
 
-  /* ── Active section → nav state + 01/08 counter ────────────── */
+  /* ── Active section → nav state + 01/09 counter ────────────── */
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-cnt]'));
   var counterEl = document.getElementById('counter-current');
   var indicator = document.getElementById('nav-indicator');
@@ -82,6 +82,7 @@
     skills: '#skills',
     stack: '#skills',
     practices: '#skills',
+    professional: '#skills',
     projects: '#projects',
     contact: '#contact',
     'site-footer': '#contact'
@@ -236,22 +237,22 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ── Graceful fallback if a remote image fails ─────────────── */
-  document.querySelectorAll('.tech-tile img').forEach(function (img) {
+  document.querySelectorAll('.tech-tile img, .chip img').forEach(function (img) {
     img.addEventListener('error', function () {
       img.classList.add('is-broken');
-      var item = img.closest('.tech-tile');
+      var item = img.closest('.tech-tile, .chip');
       if (item) item.classList.add('is-icon-fallback');
     });
   });
 
   /* ── Rotating specialisation line ──────────────────────────── */
   var ROTATIONS = [
-    'Specializing in .NET Backend',
-    'Full-Stack Development',
-    'MEAN Stack Developer',
-    'Architecting Secure APIs',
-    'Real-Time Data Processing',
-    'High-Performance Backend Systems'
+    'ASP.NET Core Backend Development',
+    'Full-Stack Web Development',
+    'MERN Stack Development',
+    'MEAN Stack Development',
+    'REST API & Database Engineering',
+    'Software Architecture & Clean Code'
   ];
 
   var rotator = document.getElementById('rotator-text');
@@ -264,6 +265,6 @@
         rotator.textContent = ROTATIONS[index];
         rotator.style.opacity = '1';
       }, 240);
-    }, 2800);
+    }, 3200);
   }
 })();

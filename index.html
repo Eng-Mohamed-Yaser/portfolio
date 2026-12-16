@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed Yasser — Software Engineer | .NET &amp; Node.js</title>
-<meta name="description" content="Mohamed Yasser is a full-stack software engineer building secure, maintainable web applications with ASP.NET Core, .NET and the MEAN stack.">
+<title>Mohamed Yasser | Software Engineer &amp; Full-Stack Developer</title>
+<meta name="description" content="Mohamed Yasser is a Software Engineer and Full-Stack Developer building reliable, maintainable web applications with ASP.NET Core, .NET, and the MERN and MEAN ecosystems.">
 <meta name="author" content="Mohamed Yasser">
 <meta name="theme-color" content="#050912">
+<link rel="canonical" href="https://eng-mohamed-yaser.github.io/portfolio/">
 
 <!-- ✏️ EDIT: social preview image (1200x630) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mohamed Yasser — Software Engineer | .NET &amp; Node.js">
-<meta property="og:description" content="Building reliable software through thoughtful engineering, clean code, and continuous learning.">
-<meta property="og:image" content="assets/img/og-cover.jpg">
+<meta property="og:url" content="https://eng-mohamed-yaser.github.io/portfolio/">
+<meta property="og:title" content="Mohamed Yasser | Software Engineer &amp; Full-Stack Developer">
+<meta property="og:description" content="Building reliable, maintainable web applications through backend engineering, full-stack development, and thoughtful software design.">
+<meta property="og:image" content="https://eng-mohamed-yaser.github.io/portfolio/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mohamed Yasser | Software Engineer &amp; Full-Stack Developer">
+<meta name="twitter:description" content="Software Engineer and Full-Stack Developer — ASP.NET Core, .NET, MERN and MEAN.">
+<meta name="twitter:image" content="https://eng-mohamed-yaser.github.io/portfolio/assets/img/og-cover.jpg">
 
 <!-- ✏️ EDIT: icons are scaled-down derivatives of favicon.png / apple-touch-icon.png.
      Regenerate them if you replace the source artwork. -->
@@ -27,12 +32,10 @@
      file. The display face is preloaded so the hero headline paints with
      Manrope on the first frame instead of swapping afterwards. -->
 <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Typefaces are self-hosted (see assets/css/fonts.css): the third-party
-     render-blocking stylesheet is gone and each family is a single variable
-     file. Deliberately NOT preloaded — raising the font above the hero
-     portrait delays the largest paint, which costs ~600ms of LCP. -->
+<!-- The body and data faces are deliberately NOT preloaded — raising them
+     above the hero portrait delays the largest paint. -->
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="stylesheet" href="assets/css/style.css?v=16">
 
 <!-- Marks that JS is available so reveal animations can hide content without a flash -->
 <script>document.documentElement.classList.add('js');</script>
@@ -42,18 +45,23 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Mohamed Yasser",
-  "jobTitle": "Software Engineer",
-  "description": "Full-stack software engineer focused on backend development with ASP.NET Core, plus full-stack work on the MEAN stack.",
+  "jobTitle": "Software Engineer & Full-Stack Developer",
+  "description": "Software Engineer and Full-Stack Developer focused on backend engineering with ASP.NET Core and .NET, plus full-stack work across the MERN and MEAN ecosystems.",
   "email": "mailto:eng.mo7amed.yaser@gmail.com",
-  "url": "https://github.com/Eng-Mohamed-Yaser",
+  "url": "https://eng-mohamed-yaser.github.io/portfolio/",
   "sameAs": [
     "https://github.com/Eng-Mohamed-Yaser",
     "https://www.linkedin.com/in/mohamed-yasser-1160b7308"
   ],
   "knowsAbout": [
-    "C#", ".NET", "ASP.NET Core", "REST API", "SignalR", "JWT",
-    "Node.js", "Express.js", "Angular", "TypeScript", "React",
-    "MongoDB", "SQL Server", "Entity Framework Core", "Docker", "GitHub Actions"
+    "C#", ".NET", "ASP.NET Core", "ASP.NET Core Web API", "RESTful APIs",
+    "API Versioning", "SignalR", "JWT Authentication", "Node.js", "Express.js",
+    "TypeScript", "JavaScript", "React", "Angular", "HTML5", "CSS3",
+    "Tailwind CSS", "Bootstrap", "Microsoft SQL Server", "PostgreSQL", "MongoDB",
+    "SQLite", "Redis", "Entity Framework Core", "ADO.NET", "Docker",
+    "GitHub Actions", "Git", "Linux", "NUnit", "Postman",
+    "SOLID Principles", "Layered Architecture", "Clean Architecture",
+    "Dependency Injection"
   ]
 }
 </script>
@@ -104,11 +112,11 @@
   </nav>
 </header>
 
-<!-- Section counter (01 / 08) -->
+<!-- Section counter (01 / 09) -->
 <div class="counter" aria-hidden="true">
   <span class="counter__current" id="counter-current">01</span>
   <span class="counter__sep">/</span>
-  <span class="counter__total">08</span>
+  <span class="counter__total">09</span>
 </div>
 
 <main id="main">
@@ -118,22 +126,22 @@
     <!-- Core light behind the focal body -->
     <div class="hero__core" aria-hidden="true"></div>
 
-    <div class="container hero__stage">
+    <div class="container container--hero hero__stage">
       <div class="hero__body">
         <p class="hero__eyebrow reveal"><span class="hero__eyebrow-line" aria-hidden="true"></span>Hello, I'm</p>
 
         <h1 class="hero__name reveal" id="hero-name">Mohamed<br>Yasser<span class="hero__name-dot">.</span></h1>
 
-        <p class="hero__role reveal">Software Engineer</p>
+        <p class="hero__role reveal">Software Engineer &amp; Full-Stack Developer</p>
 
-        <!-- Rotating specialisations -->
+        <!-- Rotating specialisations — the full list lives in main.js -->
         <p class="hero__rotator reveal" aria-live="off">
-          <span class="hero__rotator-text" id="rotator-text">Specializing in .NET Backend</span><span class="hero__caret" aria-hidden="true"></span>
+          <span class="hero__rotator-text" id="rotator-text">ASP.NET Core Backend Development</span><span class="hero__caret" aria-hidden="true"></span>
         </p>
 
         <p class="hero__lead reveal">
-          Building reliable software through thoughtful engineering,
-          clean code, and continuous learning.
+          Building reliable, maintainable web applications through backend engineering,
+          full-stack development, and thoughtful software design.
         </p>
 
         <div class="hero__actions reveal">
@@ -194,19 +202,23 @@
     </div>
 
     <!-- ── Signal strip: factual readouts drawn from the existing copy ── -->
-    <div class="container">
+    <div class="container container--hero">
       <dl class="hero__signal reveal">
         <div class="hero__signal-item">
           <dt>Focus</dt>
-          <dd>.NET Backend</dd>
+          <dd>Full-Stack Development</dd>
         </div>
         <div class="hero__signal-item">
-          <dt>Stack</dt>
-          <dd>ASP.NET Core &middot; MEAN</dd>
+          <dt>Backend</dt>
+          <dd>ASP.NET Core</dd>
+        </div>
+        <div class="hero__signal-item">
+          <dt>Ecosystem</dt>
+          <dd>MERN / MEAN</dd>
         </div>
         <div class="hero__signal-item">
           <dt>Status</dt>
-          <dd>Open to collaboration</dd>
+          <dd>Open to Collaboration</dd>
         </div>
       </dl>
     </div>
@@ -221,9 +233,9 @@
   <section class="section section--about" id="about" data-cnt="2" aria-labelledby="about-title">
     <div class="container">
       <header class="section__head section__head--wide">
-        <p class="section__eyebrow reveal">01 — About</p>
+        <p class="section__eyebrow reveal">02 — About</p>
         <h2 class="section__title section__title--display reveal" id="about-title">
-          Modern, secure, <span class="text-grad">maintainable</span> software.
+          Full-stack development, <span class="text-grad">backend</span> at the core.
         </h2>
       </header>
 
@@ -231,26 +243,28 @@
         <!-- ── Narrative column ── -->
         <div class="about__narrative">
           <p class="about__statement reveal">
-            I'm a <strong>Full-Stack Developer</strong> building modern, secure, and
-            maintainable web applications with <strong>.NET and the MEAN Stack</strong>.
+            I'm a <strong>Software Engineer &amp; Full-Stack Developer</strong> building modern,
+            secure, and maintainable web applications across the <strong>.NET, MERN, and MEAN</strong>
+            ecosystems.
           </p>
           <p class="about__statement reveal">
-            My primary focus is <strong>backend development with ASP.NET Core</strong> —
-            RESTful API development, database integration, authentication, authorization,
-            and real-time communication. I also build full-stack applications with
-            <strong>Angular, TypeScript, and Node.js</strong>.
+            My strongest focus is <strong>backend engineering with ASP.NET Core</strong> — RESTful API
+            development, database integration, authentication, authorization, and real-time
+            communication. I also build the front end with <strong>Angular, React, TypeScript, and
+            Node.js</strong>, so I can carry an application from data model to interface.
           </p>
 
           <!-- What I build -->
           <h3 class="about__subhead reveal">What I Build</h3>
           <ul class="capabilities">
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">01</span><span class="capabilities__text">Developing RESTful APIs with <strong>ASP.NET Core Web API</strong>.</span></li>
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">02</span><span class="capabilities__text">Building real-time applications with <strong>SignalR</strong>.</span></li>
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">03</span><span class="capabilities__text">Working with <strong>SQL Server, T-SQL, EF Core, and ADO.NET</strong>.</span></li>
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">04</span><span class="capabilities__text">Building full-stack apps with <strong>MongoDB, Express.js, Angular, and Node.js</strong>.</span></li>
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">05</span><span class="capabilities__text">Developing responsive interfaces with <strong>HTML, CSS, JavaScript, TypeScript, Bootstrap, and Tailwind CSS</strong>.</span></li>
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">06</span><span class="capabilities__text">Implementing authentication with <strong>JWT and Refresh Tokens</strong>.</span></li>
-            <li class="reveal"><span class="capabilities__index" aria-hidden="true">07</span><span class="capabilities__text">Exploring <strong>Redis, Docker, networking, and secure coding practices</strong>.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">01</span><span class="capabilities__text">RESTful APIs with <strong>ASP.NET Core Web API</strong>.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">02</span><span class="capabilities__text">Backend applications using <strong>Node.js and Express.js</strong>.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">03</span><span class="capabilities__text">Full-stack applications using <strong>Angular and React</strong>.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">04</span><span class="capabilities__text"><strong>Database-driven applications</strong> on relational and document stores.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">05</span><span class="capabilities__text">Real-time applications using <strong>SignalR</strong>.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">06</span><span class="capabilities__text">Authentication and authorization using <strong>JWT and refresh tokens</strong>.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">07</span><span class="capabilities__text"><strong>Responsive user interfaces</strong> that stay usable on any screen.</span></li>
+            <li class="reveal"><span class="capabilities__index" aria-hidden="true">08</span><span class="capabilities__text"><strong>Maintainable application architecture</strong> with clear responsibilities.</span></li>
           </ul>
 
           <p class="about__closing reveal">
@@ -273,7 +287,8 @@
             <h3 class="panel__title">Development Focus</h3>
             <p class="panel__text">
               Backend engineering with ASP.NET Core — RESTful APIs, database integration,
-              authentication, authorization, and real-time communication.
+              authentication, authorization, and real-time communication — inside a
+              full-stack direction that covers the interface as well.
             </p>
           </article>
 
@@ -284,10 +299,15 @@
               </svg>
             </span>
             <h3 class="panel__title">Currently Exploring</h3>
-            <p class="panel__text">
-              Redis, Docker, networking, and secure coding practices — plus background
-              processing with .NET Worker Services.
-            </p>
+            <p class="panel__text">Technologies I am learning now, kept separate from what I build with daily:</p>
+            <ul class="panel__list">
+              <li>Redis</li>
+              <li>Docker &amp; Docker Compose</li>
+              <li>Kubernetes fundamentals</li>
+              <li>Networking fundamentals</li>
+              <li>Secure coding practices</li>
+              <li>.NET Worker Services</li>
+            </ul>
           </article>
         </aside>
       </div>
@@ -298,11 +318,11 @@
   <section class="section section--skills" id="skills" data-cnt="3" aria-labelledby="skills-title">
     <div class="container">
       <header class="section__head">
-        <p class="section__eyebrow reveal">02 — Capabilities</p>
+        <p class="section__eyebrow reveal">03 — Technical Skills</p>
         <h2 class="section__title section__title--display reveal" id="skills-title">Technical Skills</h2>
         <p class="section__lead reveal">
-          The engineering capabilities behind the toolkit — organised by the role each one
-          plays in a real product, from API design through to delivery pipelines.
+          The engineering capabilities behind the toolkit — organised by the role each one plays
+          in a real application, from API design through to delivery tooling.
         </p>
       </header>
 
@@ -321,12 +341,27 @@
               <h3 class="capability__title">Backend Engineering</h3>
             </div>
             <p class="capability__text">Layered services with predictable data access and clean, versioned API contracts.</p>
-            <ul class="capability__list">
-              <li><strong>ASP.NET Core</strong> — Web API development and service layering</li>
-              <li><strong>Node.js</strong> — Server-side JavaScript and package ecosystem</li>
-              <li><strong>REST APIs</strong> — Resource-oriented endpoints and API versioning</li>
-              <li><strong>Authentication &amp; Authorization</strong> — JWT, refresh tokens, access control</li>
-              <li><strong>SignalR</strong> — Real-time client communication</li>
+            <ul class="chips">
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>C#</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/dotnet/512BD4" alt=".NET" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>.NET</span></li>
+              <li class="chip"><img src="https://skillicons.dev/icons?i=dotnet" alt="ASP.NET Core" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>ASP.NET Core</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Node.js</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express.js" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Express.js</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/openapiinitiative/6BA5FF" alt="RESTful APIs" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>RESTful APIs</span></li>
+              <li class="chip"><img src="https://jwt.io/img/pic_logo.svg" alt="JWT authentication" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>JWT Authentication</span></li>
+              <li class="chip">
+                <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" role="img" aria-label="SignalR">
+                  <circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="3.6" r="2.1"/><circle cx="19.4" cy="16.2" r="2.1"/><circle cx="4.6" cy="16.2" r="2.1"/>
+                  <path d="M12 8.6V5.7M14.9 13.6l2.8 1.5M9.1 13.6l-2.8 1.5"/>
+                </svg>
+                <span>SignalR</span>
+              </li>
+              <li class="chip chip--concept"><span>ASP.NET Core Web API</span></li>
+              <li class="chip chip--concept"><span>ASP.NET Core MVC</span></li>
+              <li class="chip chip--concept"><span>ASP.NET Core Identity</span></li>
+              <li class="chip chip--concept"><span>API Versioning</span></li>
+              <li class="chip chip--concept"><span>Refresh Tokens</span></li>
+              <li class="chip chip--concept"><span>Role-Based Access Control</span></li>
             </ul>
           </div>
         </article>
@@ -343,12 +378,15 @@
               <h3 class="capability__title">Frontend Development</h3>
             </div>
             <p class="capability__text">Responsive, accessible interfaces built with modern component-based tooling.</p>
-            <ul class="capability__list">
-              <li><strong>React.js</strong> — Component-based user interface development</li>
-              <li><strong>Angular</strong> — Structured single-page applications</li>
-              <li><strong>TypeScript</strong> — Typed, maintainable application code</li>
-              <li><strong>JavaScript</strong> — Core language and browser fundamentals</li>
-              <li><strong>Tailwind CSS</strong> — Utility-first responsive styling</li>
+            <ul class="chips">
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>HTML5</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>CSS3</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>JavaScript</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>TypeScript</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>React</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Angular</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Bootstrap</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Tailwind CSS</span></li>
             </ul>
           </div>
         </article>
@@ -364,14 +402,23 @@
               </span>
               <h3 class="capability__title">Database Engineering</h3>
             </div>
-            <p class="capability__text">Relational and NoSQL data modelling with safe, measured access patterns.</p>
-            <ul class="capability__list">
-              <li><strong>SQL Server</strong> — Relational design, T-SQL and stored procedures</li>
-              <li><strong>MongoDB</strong> — Document modelling and aggregation</li>
-              <li><strong>PostgreSQL</strong> — Standards-compliant relational querying</li>
-              <li><strong>Entity Framework Core</strong> — Code-first and database-first ORM mapping</li>
-              <li><strong>ADO.NET</strong> — Low-level, fine-grained data access</li>
+            <p class="capability__text">Relational and document modelling with safe, measured access patterns.</p>
+            <ul class="chips">
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="Microsoft SQL Server" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>SQL Server</span></li>
+              <li class="chip">
+                <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="T-SQL">
+                  <rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9.5 9.8 12 7 14.5"/><path d="M12.5 15h4.5"/>
+                </svg>
+                <span>T-SQL</span>
+              </li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>PostgreSQL</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>MongoDB</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>SQLite</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/entityframeworkcore/default.svg" alt="Entity Framework Core" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Entity Framework Core</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt="ADO.NET" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>ADO.NET</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/redis/DC382D" alt="Redis" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Redis</span></li>
             </ul>
+            <p class="capability__note">Redis is used at a foundational level — caching concepts and basic usage.</p>
           </div>
         </article>
 
@@ -381,18 +428,24 @@
             <div class="capability__head">
               <span class="capability__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 3v5.5L4.5 17A2.5 2.5 0 0 0 6.8 21h10.4a2.5 2.5 0 0 0 2.3-4L15 8.5V3"/><path d="M8 3h8M7.5 14h9"/>
+                  <path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>
                 </svg>
               </span>
-              <h3 class="capability__title">Software Quality &amp; Engineering</h3>
+              <h3 class="capability__title">Software Architecture &amp; Engineering</h3>
             </div>
-            <p class="capability__text">Design principles and verification practices that keep code changeable.</p>
+            <p class="capability__text">Design principles and structure that keep an application changeable as it grows.</p>
             <ul class="capability__list">
-              <li><strong>OOP</strong> — Encapsulation, inheritance, abstraction, polymorphism</li>
+              <li><strong>Object-Oriented Programming</strong> — Encapsulation, inheritance, abstraction, polymorphism</li>
               <li><strong>SOLID Principles</strong> — Object-oriented design for flexible software</li>
+              <li><strong>Layered Architecture</strong> — Responsibilities separated into logical layers</li>
+              <li><strong>Clean Architecture</strong> — Dependencies pointing inward to the domain</li>
+              <li><strong>Dependency Injection</strong> — Explicit dependencies and testable services</li>
               <li><strong>Design Patterns</strong> — Singleton, Factory, Abstract Factory</li>
-              <li><strong>Unit Testing</strong> — Verifying behaviour with automated tests</li>
-              <li><strong>NUnit</strong> — Test framework for .NET projects</li>
+              <li><strong>REST API Design</strong> — Resource-oriented, predictable contracts</li>
+              <li><strong>Separation of Concerns</strong> — One responsibility per module</li>
+              <li><strong>Database-First Development</strong> — Schema-driven data access</li>
+              <li><strong>Code Maintainability</strong> — Readable structure that stays easy to change</li>
+              <li><strong>Secure Coding Fundamentals</strong> — Security-aware implementation habits</li>
             </ul>
           </div>
         </article>
@@ -403,19 +456,50 @@
             <div class="capability__head">
               <span class="capability__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3v5.5L4.5 17A2.5 2.5 0 0 0 6.8 21h10.4a2.5 2.5 0 0 0 2.3-4L15 8.5V3"/><path d="M8 3h8M7.5 14h9"/>
+                </svg>
+              </span>
+              <h3 class="capability__title">Testing &amp; Quality</h3>
+            </div>
+            <p class="capability__text">Verification practices that catch regressions before they reach the interface.</p>
+            <ul class="chips">
+              <li class="chip"><img src="https://api.nuget.org/v3-flatcontainer/nunit/4.0.0/icon" alt="NUnit" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>NUnit</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/postman/FF6C37" alt="Postman" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Postman</span></li>
+              <li class="chip chip--concept"><span>Unit Testing Fundamentals</span></li>
+              <li class="chip chip--concept"><span>API Testing</span></li>
+              <li class="chip chip--concept"><span>Debugging</span></li>
+              <li class="chip chip--concept"><span>Code Quality</span></li>
+              <li class="chip chip--concept"><span>Basic Test Organization</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="capability reveal">
+          <span class="capability__index" aria-hidden="true">06</span>
+          <div class="capability__main">
+            <div class="capability__head">
+              <span class="capability__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14.7 6.3a4 4 0 0 0 5 5L15 16l-3.5 3.5a2.1 2.1 0 0 1-3-3L12 13"/><path d="M6.5 8.5 9 6 5.5 2.5 3 5l3.5 3.5Z"/>
                 </svg>
               </span>
-              <h3 class="capability__title">Tools &amp; DevOps</h3>
+              <h3 class="capability__title">DevOps, Deployment &amp; Developer Tools</h3>
             </div>
             <p class="capability__text">Version control, containers, and pipelines that make delivery repeatable.</p>
-            <ul class="capability__list capability__list--split">
-              <li><strong>Git</strong> — Version control and branching strategy</li>
-              <li><strong>Docker</strong> — Containerized, repeatable environments</li>
-              <li><strong>GitHub Actions</strong> — CI/CD automation on pushes and pull requests</li>
-              <li><strong>Postman</strong> — API exploration, testing, and documentation</li>
-              <li><strong>Linux</strong> — Shell, process, and server administration basics</li>
+            <ul class="chips">
+              <li class="chip"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Git</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>GitHub</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>GitHub Actions</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Docker</span></li>
+              <li class="chip chip--concept"><span>Docker Compose</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-original.svg" alt="Kubernetes" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Kubernetes</span></li>
+              <li class="chip"><img src="https://cdn.simpleicons.org/linux/FCC624" alt="Linux" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Linux Basics</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg" alt="PowerShell" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>PowerShell</span></li>
+              <li class="chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" alt="Visual Studio" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>Visual Studio</span></li>
+              <li class="chip"><img src="https://skillicons.dev/icons?i=vscode" alt="Visual Studio Code" width="22" height="22" loading="lazy" referrerpolicy="no-referrer"><span>VS Code</span></li>
+              <li class="chip chip--concept"><span>CI/CD Fundamentals</span></li>
             </ul>
+            <p class="capability__note">Docker and Kubernetes are at a fundamentals level — containerization, multi-container environments, and introductory cluster concepts. GitHub Actions covers CI/CD workflow fundamentals.</p>
           </div>
         </article>
 
@@ -427,10 +511,11 @@
   <section class="section section--stack" id="stack" data-cnt="4" aria-labelledby="stack-title">
     <div class="container">
       <header class="section__head">
-        <p class="section__eyebrow reveal">03 — Toolkit</p>
+        <p class="section__eyebrow reveal">04 — Tech Stack</p>
         <h2 class="section__title section__title--display reveal" id="stack-title">Tech Stack</h2>
         <p class="section__lead reveal">
-          The technologies I build with, grouped by the part of the product they support.
+          The ecosystems I build with — the .NET backend console first, then the MERN and MEAN
+          chains, the shared frontend and data layers, and the tools around them.
         </p>
       </header>
 
@@ -448,7 +533,7 @@
               </span>
               <div>
                 <p class="tech-group__index">Primary focus — backend</p>
-                <h3 class="tech-group__title">Backend Development</h3>
+                <h3 class="tech-group__title">.NET Ecosystem</h3>
               </div>
             </div>
             <p class="tech-group__count">8 technologies</p>
@@ -457,10 +542,10 @@
             <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" class="tech-tile__icon--lift" alt="C#" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>C#</span></li>
             <li class="tech-tile"><img src="https://cdn.simpleicons.org/dotnet/512BD4" class="tech-tile__icon--fill" alt=".NET" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>.NET</span></li>
             <li class="tech-tile"><img src="https://skillicons.dev/icons?i=dotnet" alt="ASP.NET Core" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>ASP.NET Core</span></li>
-            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>Node.js</span></li>
-            <li class="tech-tile"><img src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express.js" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>Express.js</span></li>
-            <li class="tech-tile"><img src="https://cdn.simpleicons.org/openapiinitiative/6BA5FF" alt="REST APIs" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>REST APIs</span></li>
-            <li class="tech-tile"><img src="https://jwt.io/img/pic_logo.svg" alt="JWT" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>JWT</span></li>
+            <li class="tech-tile"><img src="https://skillicons.dev/icons?i=dotnet" alt="ASP.NET Core Web API" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>Web API</span></li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/entityframeworkcore/default.svg" alt="Entity Framework Core" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>EF Core</span></li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt="ADO.NET" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>ADO.NET</span></li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="Microsoft SQL Server" width="36" height="36" loading="lazy" referrerpolicy="no-referrer"><span>SQL Server</span></li>
             <li class="tech-tile">
               <svg class="tech-tile__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" role="img" aria-label="SignalR">
                 <circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="3.6" r="2.1"/><circle cx="19.4" cy="16.2" r="2.1"/><circle cx="4.6" cy="16.2" r="2.1"/>
@@ -470,6 +555,87 @@
             </li>
           </ul>
         </article>
+
+        <!-- Stack chains — the letter sequence makes each ecosystem obvious -->
+        <div class="stack-chains">
+
+          <article class="tech-group tech-group--chain reveal">
+            <header class="tech-group__head">
+              <div class="tech-group__identity">
+                <span class="tech-group__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="16" cy="12" r="1.4"/><circle cx="10" cy="17" r="1.4"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="tech-group__title">MERN Stack</h3>
+                  <p class="tech-group__count">MongoDB · Express · React · Node</p>
+                </div>
+              </div>
+            </header>
+            <ol class="chain">
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">M</span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">MongoDB</span>
+              </li>
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">E</span>
+                <img src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express.js" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">Express.js</span>
+              </li>
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">R</span>
+                <img src="https://cdn.simpleicons.org/react/61DAFB" alt="React" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">React</span>
+              </li>
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">N</span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">Node.js</span>
+              </li>
+            </ol>
+          </article>
+
+          <article class="tech-group tech-group--chain reveal">
+            <header class="tech-group__head">
+              <div class="tech-group__identity">
+                <span class="tech-group__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="16" cy="12" r="1.4"/><circle cx="10" cy="17" r="1.4"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="tech-group__title">MEAN Stack</h3>
+                  <p class="tech-group__count">MongoDB · Express · Angular · Node</p>
+                </div>
+              </div>
+            </header>
+            <ol class="chain">
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">M</span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">MongoDB</span>
+              </li>
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">E</span>
+                <img src="https://cdn.simpleicons.org/express/FFFFFF" alt="Express.js" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">Express.js</span>
+              </li>
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">A</span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">Angular</span>
+              </li>
+              <li class="chain__step">
+                <span class="chain__letter" aria-hidden="true">N</span>
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" width="30" height="30" loading="lazy" referrerpolicy="no-referrer">
+                <span class="chain__name">Node.js</span>
+              </li>
+            </ol>
+          </article>
+
+        </div>
 
         <!-- Secondary groups -->
         <div class="tech-secondary">
@@ -483,21 +649,22 @@
                   </svg>
                 </span>
                 <div>
-                  <h3 class="tech-group__title">Frontend Development</h3>
-                  <p class="tech-group__count">8 technologies</p>
+                  <h3 class="tech-group__title">Frontend Ecosystem</h3>
+                  <p class="tech-group__count">6 technologies</p>
                 </div>
               </div>
             </header>
-            <ul class="tech-group__grid tech-group__grid--compact">
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>HTML5</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>CSS3</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>JavaScript</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>TypeScript</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="React.js" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>React.js</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg" alt="Angular" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Angular</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Bootstrap</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Tailwind CSS</span></li>
-            </ul>
+            <div class="tech-group__body">
+              <ul class="tech-group__grid tech-group__grid--compact">
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>HTML5</span></li>
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>CSS3</span></li>
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>JavaScript</span></li>
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/typescript/3178C6" alt="TypeScript" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>TypeScript</span></li>
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Bootstrap</span></li>
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Tailwind CSS</span></li>
+              </ul>
+              <p class="tech-group__note">React and Angular are shown in the MERN and MEAN chains above.</p>
+            </div>
           </article>
 
           <article class="tech-group tech-group--compact reveal">
@@ -509,23 +676,33 @@
                   </svg>
                 </span>
                 <div>
-                  <h3 class="tech-group__title">Database &amp; Data Access</h3>
+                  <h3 class="tech-group__title">Database Ecosystem</h3>
                   <p class="tech-group__count">7 technologies</p>
                 </div>
               </div>
             </header>
-            <ul class="tech-group__grid tech-group__grid--compact">
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="Microsoft SQL Server" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>SQL Server</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>MongoDB</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>PostgreSQL</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/sqlite/default.svg" class="tech-tile__icon--wordmark" alt="SQLite" width="56" height="22" loading="lazy" referrerpolicy="no-referrer"><span>SQLite</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/entityframeworkcore/default.svg" alt="Entity Framework Core" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>EF Core</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt="ADO.NET" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>ADO.NET</span></li>
-              <li class="tech-tile">
-                <svg class="tech-tile__icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="T-SQL">
-                  <rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9.5 9.8 12 7 14.5"/><path d="M12.5 15h4.5"/>
-                </svg>
-                <span>T-SQL</span>
+            <ul class="stack-rows">
+              <li class="stack-row">
+                <span class="stack-row__label">Relational</span>
+                <ul class="tech-group__grid tech-group__grid--compact">
+                  <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" alt="Microsoft SQL Server" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>SQL Server</span></li>
+                  <li class="tech-tile"><img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="PostgreSQL" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>PostgreSQL</span></li>
+                  <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>SQLite</span></li>
+                </ul>
+              </li>
+              <li class="stack-row">
+                <span class="stack-row__label">NoSQL</span>
+                <ul class="tech-group__grid tech-group__grid--compact">
+                  <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>MongoDB</span></li>
+                  <li class="tech-tile"><img src="https://cdn.simpleicons.org/redis/DC382D" alt="Redis" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Redis</span></li>
+                </ul>
+              </li>
+              <li class="stack-row">
+                <span class="stack-row__label">Data access</span>
+                <ul class="tech-group__grid tech-group__grid--compact">
+                  <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/entityframeworkcore/default.svg" alt="Entity Framework Core" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>EF Core</span></li>
+                  <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg" alt="ADO.NET" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>ADO.NET</span></li>
+                </ul>
               </li>
             </ul>
           </article>
@@ -539,23 +716,26 @@
                   </svg>
                 </span>
                 <div>
-                  <h3 class="tech-group__title">Tools &amp; Development</h3>
+                  <h3 class="tech-group__title">Developer Tools</h3>
                   <p class="tech-group__count">10 technologies</p>
                 </div>
               </div>
             </header>
-            <ul class="tech-group__grid tech-group__grid--compact">
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Git</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>GitHub</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>GitHub Actions</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Docker</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/postman/FF6C37" alt="Postman" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Postman</span></li>
-              <li class="tech-tile"><img src="https://skillicons.dev/icons?i=vscode" alt="Visual Studio Code" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>VS Code</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" class="tech-tile__icon--lift" alt="Visual Studio" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Visual Studio</span></li>
-              <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg" alt="PowerShell" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>PowerShell</span></li>
-              <li class="tech-tile"><img src="https://cdn.simpleicons.org/linux/FCC624" alt="Linux" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Linux</span></li>
-              <li class="tech-tile"><img src="https://api.nuget.org/v3-flatcontainer/nunit/4.0.0/icon" alt="NUnit" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>NUnit</span></li>
-            </ul>
+            <div class="tech-group__body">
+              <ul class="tech-group__grid tech-group__grid--compact">
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Git</span></li>
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/github/E6EDF3" alt="GitHub" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>GitHub</span></li>
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/githubactions/2088FF" alt="GitHub Actions" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>GitHub Actions</span></li>
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Docker</span></li>
+                <li class="tech-tile tech-tile--concept"><span>Docker Compose</span></li>
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-original.svg" alt="Kubernetes" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Kubernetes</span></li>
+                <li class="tech-tile"><img src="https://cdn.simpleicons.org/postman/FF6C37" alt="Postman" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Postman</span></li>
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" class="tech-tile__icon--lift" alt="Visual Studio" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>Visual Studio</span></li>
+                <li class="tech-tile"><img src="https://skillicons.dev/icons?i=vscode" alt="Visual Studio Code" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>VS Code</span></li>
+                <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg" alt="PowerShell" width="30" height="30" loading="lazy" referrerpolicy="no-referrer"><span>PowerShell</span></li>
+              </ul>
+              <p class="tech-group__note">Docker Compose and Kubernetes are used at a fundamentals level.</p>
+            </div>
           </article>
 
         </div>
@@ -563,14 +743,15 @@
     </div>
   </section>
 
-  <!-- ══════════════ 05 · ENGINEERING PRACTICES ══════════════ -->
+  <!-- ══════════════ 05 · SOFTWARE ENGINEERING & ARCHITECTURE ══════════════ -->
   <section class="section section--practices" id="practices" data-cnt="5" aria-labelledby="practices-title">
     <div class="container">
       <header class="section__head">
-        <p class="section__eyebrow reveal">04 — Practices</p>
-        <h2 class="section__title section__title--display reveal" id="practices-title">Software Engineering Principles &amp; Practices</h2>
+        <p class="section__eyebrow reveal">05 — Engineering</p>
+        <h2 class="section__title section__title--display reveal" id="practices-title">Software Engineering &amp; Architecture</h2>
         <p class="section__lead reveal">
-          Engineering practices and design principles that guide how I approach software development.
+          The principles that decide how an application is structured, secured, and kept
+          maintainable — beyond the languages and frameworks it is written in.
         </p>
       </header>
 
@@ -584,13 +765,14 @@
             </svg>
           </span>
           <div class="practice-node__body">
-            <h3 class="practice-node__title">Code Quality &amp; Design</h3>
+            <h3 class="practice-node__title">Software Design</h3>
             <p class="practice-node__lead">Principles that keep the codebase readable, flexible, and safe to change.</p>
             <ul class="practice-node__list">
-              <li><strong>Clean Code:</strong> Writing readable, understandable, and maintainable code.</li>
+              <li class="is-key"><strong>Object-Oriented Programming:</strong> Encapsulation, inheritance, abstraction, and polymorphism.</li>
               <li class="is-key"><strong>SOLID Principles:</strong> Object-oriented design for flexible, maintainable software.</li>
-              <li class="is-key"><strong>OOP:</strong> Encapsulation, inheritance, abstraction, and polymorphism.</li>
-              <li><strong>Separation of Concerns:</strong> Reducing coupling and improving maintainability.</li>
+              <li><strong>Separation of Concerns:</strong> Each module owns one responsibility.</li>
+              <li><strong>Dependency Injection:</strong> Explicit dependencies that keep services testable.</li>
+              <li><strong>Design Patterns:</strong> Singleton, Factory, and Abstract Factory.</li>
             </ul>
           </div>
         </article>
@@ -603,13 +785,15 @@
             </svg>
           </span>
           <div class="practice-node__body">
-            <h3 class="practice-node__title">Software Design &amp; Architecture</h3>
+            <h3 class="practice-node__title">Application Architecture</h3>
             <p class="practice-node__lead">Structuring systems so every responsibility has a clear home.</p>
             <ul class="practice-node__list">
-              <li class="is-key"><strong>Design Patterns:</strong> Singleton, Factory, and Abstract Factory.</li>
-              <li><strong>Layered Architecture:</strong> Separating responsibilities into logical layers.</li>
-              <li><strong>Modular Design:</strong> Components with clear responsibilities and boundaries.</li>
-              <li><strong>Maintainability &amp; Scalability:</strong> Extensibility and long-term maintenance.</li>
+              <li class="is-key"><strong>Layered Architecture:</strong> Presentation, business, and data layers kept apart.</li>
+              <li><strong>Clean Architecture Fundamentals:</strong> Dependencies pointing inward to the domain.</li>
+              <li><strong>API Layering:</strong> Controllers, services, and contracts separated.</li>
+              <li><strong>Business Logic Separation:</strong> Rules kept out of the data layer.</li>
+              <li><strong>Data Access Separation:</strong> One place owns persistence.</li>
+              <li><strong>Maintainable Project Structure:</strong> Folders and modules that stay predictable.</li>
             </ul>
           </div>
         </article>
@@ -618,17 +802,20 @@
           <span class="practice-node__index" aria-hidden="true">03</span>
           <span class="practice-node__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+              <rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>
             </svg>
           </span>
           <div class="practice-node__body">
-            <h3 class="practice-node__title">Backend Engineering &amp; Security</h3>
-            <p class="practice-node__lead">Designing APIs that stay secure, consistent, and predictable under load.</p>
+            <h3 class="practice-node__title">Backend Engineering</h3>
+            <p class="practice-node__lead">Designing APIs that stay consistent, predictable, and easy to consume.</p>
             <ul class="practice-node__list">
-              <li><strong>RESTful API Design:</strong> Consistent APIs and resource-oriented endpoints.</li>
-              <li><strong>Authentication &amp; Authorization:</strong> JWT, refresh tokens, and access control.</li>
-              <li><strong>Real-Time Communication:</strong> Event-driven communication with SignalR.</li>
-              <li><strong>Secure Coding:</strong> Security-aware development practices.</li>
+              <li class="is-key"><strong>RESTful API Design:</strong> Resource-oriented endpoints and consistent contracts.</li>
+              <li><strong>API Versioning:</strong> Evolving contracts without breaking clients.</li>
+              <li><strong>Authentication:</strong> Establishing who the caller is.</li>
+              <li><strong>Authorization:</strong> Deciding what that caller may do.</li>
+              <li><strong>JWT and Refresh Tokens:</strong> Short-lived access with renewable sessions.</li>
+              <li><strong>Database Integration:</strong> Reliable reads, writes, and transactions.</li>
+              <li><strong>Real-Time Communication:</strong> Event-driven updates with SignalR.</li>
             </ul>
           </div>
         </article>
@@ -637,16 +824,40 @@
           <span class="practice-node__index" aria-hidden="true">04</span>
           <span class="practice-node__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <div class="practice-node__body">
+            <h3 class="practice-node__title">Security Fundamentals</h3>
+            <p class="practice-node__lead">Security-aware development habits applied while building, not after.</p>
+            <ul class="practice-node__list">
+              <li><strong>Secure Authentication:</strong> Credentials and tokens handled safely.</li>
+              <li><strong>Authorization and Access Control:</strong> Role-based checks on every protected path.</li>
+              <li><strong>Secure API Design:</strong> Least exposure and explicit contracts.</li>
+              <li><strong>Input Validation:</strong> Rejecting unexpected data at the boundary.</li>
+              <li><strong>OWASP Top 10 Awareness:</strong> Recognising common web vulnerabilities.</li>
+              <li><strong>Secure Coding Fundamentals:</strong> Security considered in everyday implementation.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="practice-node reveal">
+          <span class="practice-node__index" aria-hidden="true">05</span>
+          <span class="practice-node__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>
             </svg>
           </span>
           <div class="practice-node__body">
-            <h3 class="practice-node__title">Problem Solving &amp; Quality</h3>
-            <p class="practice-node__lead">Reasoning about the problem and verifying the behaviour before shipping.</p>
+            <h3 class="practice-node__title">Development Quality</h3>
+            <p class="practice-node__lead">Verifying behaviour and keeping the code reviewable over time.</p>
             <ul class="practice-node__list">
-              <li><strong>Data Structures &amp; Algorithms:</strong> Core structures and problem-solving techniques.</li>
-              <li><strong>Unit Testing:</strong> Writing tests to verify application behavior.</li>
-              <li><strong>Testability:</strong> Structuring code to support effective testing.</li>
+              <li><strong>Readable Code:</strong> Names and structure that explain intent.</li>
+              <li><strong>Maintainability:</strong> Changes that do not ripple across the system.</li>
+              <li><strong>Debugging:</strong> Isolating faults systematically.</li>
+              <li><strong>Unit Testing Fundamentals:</strong> Verifying behaviour in isolation.</li>
+              <li><strong>API Testing:</strong> Checking requests and responses against the contract.</li>
+              <li><strong>Continuous Learning:</strong> Improving through documentation and practice.</li>
             </ul>
           </div>
         </article>
@@ -655,11 +866,68 @@
     </div>
   </section>
 
-  <!-- ══════════════ 06 · PROJECTS ══════════════ -->
-  <section class="section section--projects" id="projects" data-cnt="6" aria-labelledby="projects-title">
+  <!-- ══════════════ 06 · PROFESSIONAL SKILLS ══════════════ -->
+  <section class="section section--professional" id="professional" data-cnt="6" aria-labelledby="professional-title">
     <div class="container">
       <header class="section__head">
-        <p class="section__eyebrow reveal">05 — Work</p>
+        <p class="section__eyebrow reveal">06 — Professional Skills</p>
+        <h2 class="section__title section__title--display reveal" id="professional-title">Professional Skills</h2>
+        <p class="section__lead reveal">
+          Working habits that shape the engineering itself — how problems are broken down,
+          how decisions are explained, and how work stays organised.
+        </p>
+      </header>
+
+      <ul class="proskills">
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">01</span>
+          <h3 class="proskill__title">Analytical Thinking</h3>
+          <p class="proskill__text">Breaking down technical problems, understanding requirements, and evaluating possible solutions.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">02</span>
+          <h3 class="proskill__title">Problem Solving</h3>
+          <p class="proskill__text">Approaching implementation challenges systematically and working toward practical solutions.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">03</span>
+          <h3 class="proskill__title">Technical Communication</h3>
+          <p class="proskill__text">Explaining technical decisions, discussing implementation details, and documenting development work clearly.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">04</span>
+          <h3 class="proskill__title">Collaboration</h3>
+          <p class="proskill__text">Working constructively with others, sharing knowledge, and contributing to collaborative development.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">05</span>
+          <h3 class="proskill__title">Adaptability</h3>
+          <p class="proskill__text">Learning unfamiliar technologies and adjusting to changing technical requirements.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">06</span>
+          <h3 class="proskill__title">Continuous Learning</h3>
+          <p class="proskill__text">Developing technical knowledge through documentation, practical projects, and continuous experimentation.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">07</span>
+          <h3 class="proskill__title">Attention to Code Quality</h3>
+          <p class="proskill__text">Caring about readability, maintainability, consistency, and software structure.</p>
+        </li>
+        <li class="proskill reveal">
+          <span class="proskill__index" aria-hidden="true">08</span>
+          <h3 class="proskill__title">Time Management</h3>
+          <p class="proskill__text">Organizing tasks, prioritizing work, and maintaining progress toward development goals.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══════════════ 07 · PROJECTS ══════════════ -->
+  <section class="section section--projects" id="projects" data-cnt="7" aria-labelledby="projects-title">
+    <div class="container">
+      <header class="section__head">
+        <p class="section__eyebrow reveal">07 — Projects</p>
         <h2 class="section__title section__title--display reveal" id="projects-title">Projects</h2>
         <p class="section__lead reveal">
           Selected builds where the engineering mattered as much as the interface.
@@ -683,18 +951,29 @@
             <p class="project__category">Civic Issue Reporting Platform</p>
             <h3 class="project__title">CityPulse</h3>
             <p class="project__text">
-              A civic issue reporting platform designed to help citizens report public
-              issues and enable administrators to manage, categorize, and prioritize
-              reported incidents.
+              A civic issue reporting and tracking application. It gives citizens a way to report
+              public issues and gives administrators a way to manage, categorize, and prioritize
+              the incidents that come in.
             </p>
             <ul class="tags">
               <li>MongoDB</li><li>Express.js</li><li>TypeScript</li><li>Angular</li><li>Tailwind CSS</li>
             </ul>
+            <div class="project__concepts">
+              <p class="project__concepts-label">Engineering concepts</p>
+              <ul class="concepts">
+                <li>JWT-based authentication</li>
+                <li>Refresh token workflow</li>
+                <li>Geolocation-based issue grouping</li>
+                <li>Category-based issue retrieval</li>
+                <li>Location-based issue retrieval</li>
+                <li>Summary endpoints</li>
+              </ul>
+            </div>
             <div class="project__actions">
               <button class="project-action project-action--primary" type="button" disabled title="Live demo not published yet">View Project</button>
               <button class="project-action" type="button" disabled title="Repository link not published yet">Source Code</button>
             </div>
-            <p class="project__note">Demo and repository links are not published yet.</p>
+            <p class="project__note">Status — demo and repository links are not published yet.</p>
           </div>
         </article>
 
@@ -712,18 +991,31 @@
             <p class="project__category">Student Management REST API</p>
             <h3 class="project__title">StudentApi</h3>
             <p class="project__text">
-              A layered student management API featuring database-first development,
-              stored procedures, JWT authentication, API versioning, rate limiting, and
-              real-time notifications.
+              A layered student management API built on ASP.NET Core Web API and SQL Server.
+              It separates data access from business logic and exposes versioned, authenticated
+              endpoints with real-time notifications.
             </p>
             <ul class="tags">
-              <li>ASP.NET Core</li><li>C#</li><li>ADO.NET</li><li>SQL Server</li><li>JWT</li><li>SignalR</li>
+              <li>ASP.NET Core</li><li>C#</li><li>SQL Server</li><li>ADO.NET</li><li>JWT</li><li>SignalR</li>
             </ul>
+            <div class="project__concepts">
+              <p class="project__concepts-label">Engineering concepts</p>
+              <ul class="concepts">
+                <li>Data access layer</li>
+                <li>Business logic layer</li>
+                <li>Stored procedures</li>
+                <li>JWT bearer authentication</li>
+                <li>API versioning</li>
+                <li>Rate limiting</li>
+                <li>Refresh token management</li>
+                <li>SignalR notifications</li>
+              </ul>
+            </div>
             <div class="project__actions">
               <button class="project-action project-action--primary" type="button" disabled title="Live demo not published yet">View Project</button>
               <button class="project-action" type="button" disabled title="Repository link not published yet">Source Code</button>
             </div>
-            <p class="project__note">Demo and repository links are not published yet.</p>
+            <p class="project__note">Status — demo and repository links are not published yet.</p>
           </div>
         </article>
 
@@ -741,17 +1033,27 @@
             <p class="project__category">Driving &amp; Vehicle License Management System</p>
             <h3 class="project__title">DVLD System</h3>
             <p class="project__text">
-              A desktop management system for handling people, users, driving license
-              applications, tests, licenses, drivers, and related operations.
+              A database-driven desktop application for handling people, users, driving license
+              applications, tests, licenses, and drivers — a Windows Forms front end over a
+              SQL Server database.
             </p>
             <ul class="tags">
               <li>C#</li><li>Windows Forms</li><li>SQL Server</li><li>ADO.NET</li><li>Layered Architecture</li>
             </ul>
+            <div class="project__concepts">
+              <p class="project__concepts-label">Engineering concepts</p>
+              <ul class="concepts">
+                <li>Layered architecture</li>
+                <li>ADO.NET data access</li>
+                <li>Relational schema design</li>
+                <li>Desktop UI over a relational database</li>
+              </ul>
+            </div>
             <div class="project__actions">
               <button class="project-action project-action--primary" type="button" disabled title="Live demo not published yet">View Project</button>
               <button class="project-action" type="button" disabled title="Repository link not published yet">Source Code</button>
             </div>
-            <p class="project__note">Demo and repository links are not published yet.</p>
+            <p class="project__note">Status — demo and repository links are not published yet.</p>
           </div>
         </article>
 
@@ -763,19 +1065,20 @@
     </div>
   </section>
 
-  <!-- ══════════════ 07 · CONTACT ══════════════ -->
-  <section class="section section--contact" id="contact" data-cnt="7" aria-labelledby="contact-title">
+  <!-- ══════════════ 08 · CONTACT ══════════════ -->
+  <section class="section section--contact" id="contact" data-cnt="8" aria-labelledby="contact-title">
     <div class="container">
       <div class="contact reveal">
         <div class="contact__glow" aria-hidden="true"></div>
 
         <div class="contact__statement">
-          <p class="section__eyebrow">06 — Contact</p>
+          <p class="section__eyebrow">08 — Contact</p>
           <h2 class="section__title section__title--display" id="contact-title">Let's connect.</h2>
           <p class="section__lead">
             Interested in collaboration, software engineering, or exchanging ideas?
-            Feel free to connect.
+            Email is the fastest way to reach me.
           </p>
+          <p class="contact__meta">Status — open to collaboration</p>
         </div>
 
         <div class="contact__actions">
@@ -814,8 +1117,8 @@
 
 </main>
 
-<!-- ══════════════ 08 · FOOTER ══════════════ -->
-<footer class="site-footer" id="site-footer" data-cnt="8">
+<!-- ══════════════ 09 · FOOTER ══════════════ -->
+<footer class="site-footer" id="site-footer" data-cnt="9">
   <div class="container footer__grid">
     <div class="footer__col footer__col--brand">
       <a class="footer__brand" href="#home" aria-label="Mohamed Yasser — home">
@@ -826,8 +1129,8 @@
         <span>Mohamed Yasser</span>
       </a>
       <p class="footer__desc">
-        Software Engineer building secure, maintainable web applications with .NET,
-        Node.js, and the MEAN stack.
+        Software Engineer &amp; Full-Stack Developer building reliable, maintainable web
+        applications with .NET, MERN, and MEAN.
       </p>
     </div>
 
@@ -836,7 +1139,10 @@
       <ul class="footer__links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#skills">Technical Skills</a></li>
+        <li><a href="#stack">Tech Stack</a></li>
+        <li><a href="#practices">Engineering</a></li>
+        <li><a href="#professional">Professional Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -874,6 +1180,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>
