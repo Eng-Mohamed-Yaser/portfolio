@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="440" viewBox="0 0 480 440">
+  <g stroke="#8aa8dc" stroke-opacity=".5" fill="none"><path d="M160 142h160M160 296h160M110 174v90M370 174v90M240 160v104"/><circle cx="240" cy="220" r="44" stroke-dasharray="3 6"/></g>
+  <g fill="#101c32" stroke="#8aa8dc" stroke-opacity=".6">
+    <rect x="48" y="108" width="132" height="68" rx="8"/><rect x="300" y="108" width="132" height="68" rx="8"/>
+    <rect x="48" y="264" width="132" height="68" rx="8"/><rect x="300" y="264" width="132" height="68" rx="8"/>
+    <rect x="204" y="197" width="72" height="46" rx="8" fill="#1d3254"/>
+  </g>
+  <g fill="#d4e2ff" font-family="sans-serif" text-anchor="middle" font-size="16"><text x="114" y="148">People</text><text x="366" y="148">Applications</text><text x="114" y="305">Tests</text><text x="366" y="305">Licenses</text><text x="240" y="226" font-size="15">DVLD</text></g>
+  <text x="240" y="382" fill="#a4b7d8" font-family="sans-serif" text-anchor="middle" font-size="10">WINDOWS FORMS · LAYERED SERVICES · SQL SERVER</text>
+</svg>
