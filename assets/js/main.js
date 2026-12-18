@@ -166,8 +166,20 @@
   /* ── Active section → nav state + 01/09 counter ────────────── */
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-cnt]'));
   var counterEl = document.getElementById('counter-current');
+  var counterBox = counterEl ? counterEl.closest('.counter') : null;
   var indicator = document.getElementById('nav-indicator');
   var narrowNav = window.matchMedia('(max-width: 700px)');
+
+  /* The section readout belongs to the journey, not the destination:
+     fade it out while the footer is on screen and restore it on the way back. */
+  var footerEl = document.getElementById('site-footer');
+  if (counterBox && footerEl && 'IntersectionObserver' in window) {
+    var footerObserver = new IntersectionObserver(function (entries) {
+      var entry = entries[entries.length - 1];
+      counterBox.classList.toggle('is-hidden', entry.isIntersecting);
+    }, { threshold: 0 });
+    footerObserver.observe(footerEl);
+  }
 
   /* Which nav item should light up for each tracked section */
   var NAV_FOR = {
