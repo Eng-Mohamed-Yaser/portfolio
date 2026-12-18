@@ -901,77 +901,135 @@ img.is-broken { visibility: hidden; }
   transform: rotate(-7deg);
 }
 
+/* Two decorative 3D orbits around the portrait.
+   Each orbit is a circular plane tilted in perspective. It is drawn twice,
+   clipped above and below its local horizon: the rear half sits behind the
+   portrait, while the near half and its travelling sphere pass in front of
+   the torso. Both copies of a sphere share one animation, so only one is
+   ever visible at a time. */
 .orbit {
+  --persp: 940px;
+  --planet-size: 7px;
+  --o1-size: 108.5%;
+  --o1-dx: 3.5%;
+  --o1-dy: -10.5%;
+  --o1-roll: -24deg;
+  --o1-incl: 58deg;
+  --o1-dur: 26s;
+  --o1-delay: -4s;
+  --o1-rest: 132deg;
+  --o2-size: 105.6%;
+  --o2-dx: 0%;
+  --o2-dy: -8.8%;
+  --o2-roll: 26deg;
+  --o2-incl: 55deg;
+  --o2-dur: 26s;
+  --o2-delay: -17.3s;
+  --o2-rest: 224deg;
   position: absolute;
-  inset: -6% -16%;
+  inset: -6% -16% -2%;
   pointer-events: none;
 }
 
-.orbit__ring {
-  position: absolute;
-  inset: 0;
-  border: 1px solid #9bbdff36;
-  border-radius: 50%;
-  --tilt: -18deg;
-  --squash: .6;
-  transform: rotate(var(--tilt)) scaleY(var(--squash));
-  animation: orbital-drift 90s linear infinite;
-}
+.orbit,
+.orbit * { pointer-events: none; }
 
-.orbit__ring--mid {
-  inset: 8%;
-  --tilt: 35deg;
-  --squash: .5;
-  border-color: #a390ff33;
-  animation-duration: 120s;
-}
-
-.orbit__ring--inner {
-  inset: 17%;
-  --tilt: -40deg;
-  --squash: .7;
-  border-color: #9bbdff22;
-  animation-duration: 150s;
-}
-
-@keyframes orbital-drift {
-  to { transform: rotate(calc(var(--tilt) + 360deg)) scaleY(var(--squash)); }
-}
-
-.orbit__node {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #c6d8ff;
-  box-shadow: 0 0 12px #7198ff;
-  animation: node-pulse 7s ease-in-out infinite;
-}
-
-.orbit__node--a { left: 20%; top: 12%; }
-.orbit__node--b { right: 7%; top: 52%; animation-delay: -2s; }
-.orbit__node--c { left: 30%; bottom: 10%; width: 3px; height: 3px; animation-delay: -4s; }
-.orbit__node--d { left: 3%; top: 60%; width: 3px; height: 3px; animation-delay: -5.5s; }
-
-@keyframes node-pulse { 50% { opacity: .35; } }
-
-/* A small body travelling the outer ellipse. */
-.orbit__satellite {
+.orbit__plane {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: #e4eeff;
-  box-shadow: 0 0 14px #7fa8ff, 0 0 34px #4d7dff99;
-  offset-path: ellipse(48% 38% at 50% 50%);
-  offset-rotate: 0deg;
-  animation: satellite 46s linear infinite;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin-top: calc(var(--size) * -0.5 + var(--dy));
+  margin-left: calc(var(--size) * -0.5 + var(--dx));
+  transform: perspective(var(--persp)) rotate(var(--roll)) rotateX(var(--incl));
 }
 
-@keyframes satellite { to { offset-distance: 100%; } }
+.orbit__plane--one {
+  --size: var(--o1-size);
+  --dx: var(--o1-dx);
+  --dy: var(--o1-dy);
+  --roll: var(--o1-roll);
+  --incl: var(--o1-incl);
+  --dur: var(--o1-dur);
+  --delay: var(--o1-delay);
+  --rest: var(--o1-rest);
+  --dir: normal;
+}
+
+.orbit__plane--two {
+  --size: var(--o2-size);
+  --dx: var(--o2-dx);
+  --dy: var(--o2-dy);
+  --roll: var(--o2-roll);
+  --incl: var(--o2-incl);
+  --dur: var(--o2-dur);
+  --delay: var(--o2-delay);
+  --rest: var(--o2-rest);
+  --dir: reverse;
+}
+
+/* Clip in the orbit's own plane along the horizon (local y = 0). The bleed
+   lets the sphere's soft glow overflow the plane's square box. */
+.orbit__plane--back {
+  z-index: 0;
+  clip-path: polygon(-25% -25%, 125% -25%, 125% 50%, -25% 50%);
+}
+
+.orbit__plane--front {
+  z-index: 3;
+  clip-path: polygon(-25% 50%, 125% 50%, 125% 125%, -25% 125%);
+}
+
+.orbit__path {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d9e4ff68;
+  border-radius: 50%;
+  /* Matching masks on both depth halves keep the horizon seam continuous. */
+  -webkit-mask-image: linear-gradient(to bottom, #00000070, #000000ad 50%, #000);
+  mask-image: linear-gradient(to bottom, #00000070, #000000ad 50%, #000);
+}
+
+.orbit__plane--two .orbit__path { border-color: #c8d4ff5e; }
+
+.orbit__spin {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--rest));
+  will-change: transform;
+  animation: orbit-spin var(--dur) linear infinite;
+  animation-direction: var(--dir);
+  animation-delay: var(--delay);
+}
+
+.orbit__planet {
+  position: absolute;
+  top: calc(var(--planet-size) / -2);
+  left: 50%;
+  width: var(--planet-size);
+  height: var(--planet-size);
+  margin-left: calc(var(--planet-size) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 26%, #fff 0 9%, #ffffff99 13%, #ffffff00 25%),
+    radial-gradient(circle at 37% 33%, #fff 0 24%, #f3f5f8 45%, #c8cdd6 74%, #818b9b 100%);
+  box-shadow:
+    inset -.6px -.8px 1px #606b7c70,
+    inset .3px .3px .6px #ffffffd9,
+    0 0 4px #ffffffad, 0 0 10px #edf2ff47;
+}
+
+.orbit__plane--two .orbit__planet {
+  background:
+    radial-gradient(circle at 30% 26%, #fff 0 9%, #ffffff99 13%, #ffffff00 25%),
+    radial-gradient(circle at 37% 33%, #fff 0 24%, #f6f7fc 45%, #d4dbea 74%, #939fb5 100%);
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(var(--rest)); }
+  to { transform: rotate(calc(var(--rest) + 360deg)); }
+}
 
 .portrait {
   position: relative;
@@ -2044,6 +2102,18 @@ html:not(.js) .nav__toggle { display: none; }
   }
   .footer__desc { max-width: 52ch; margin-top: 0; }
   .footer__meta { font-size: 10.5px; letter-spacing: .02em; }
+
+  /* Keep the projected orbits inside the viewport in the tighter hero column. */
+  .orbit {
+    inset: -6% -9.5% -2%;
+    --persp: 800px;
+    --o1-size: 96%;
+    --o1-dx: -1.5%;
+    --o1-dy: -9.5%;
+    --o2-size: 96%;
+    --o2-dx: 0%;
+    --o2-dy: -9%;
+  }
 }
 
 @media (max-width: 1040px) {
@@ -2167,8 +2237,29 @@ html:not(.js) .nav__toggle { display: none; }
 
   .nav__indicator { display: none; }
 
-  .orbit { inset: 0 -8%; }
-  .orbit__ring--inner, .orbit__ring--mid { display: none; }
+  .orbit {
+    --persp: 600px;
+    --planet-size: 6px;
+    --o1-size: 94%;
+    --o1-dx: -1.5%;
+    --o1-dy: -6%;
+    --o1-roll: -20deg;
+    --o1-incl: 54deg;
+    --o2-size: 94%;
+    --o2-dx: 1.5%;
+    --o2-dy: -5.5%;
+    --o2-roll: 22deg;
+    --o2-incl: 50deg;
+    inset: -4% -9% -1%;
+  }
+  .orbit__path { border-color: #d9e4ff5c; }
+  .orbit__plane--two .orbit__path { border-color: #c8d4ff55; }
+  .orbit__planet {
+    box-shadow:
+      inset -.5px -.7px .9px #606b7c70,
+      inset .3px .3px .5px #ffffffd9,
+      0 0 3px #ffffffa1, 0 0 8px #edf2ff3d;
+  }
   .hero__plate { inset: 6% -3% 0; }
   .hero__field { display: none; }
 

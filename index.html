@@ -38,7 +38,7 @@
 <!-- The body and data faces are deliberately NOT preloaded — raising them
      above the hero portrait delays the largest paint. -->
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/style.css?v=24">
+<link rel="stylesheet" href="assets/css/style.css?v=31">
 
 <!-- Marks that JS is available so reveal animations can hide content without a flash -->
 <script>document.documentElement.classList.add('js');</script>
@@ -185,16 +185,25 @@
       <div class="hero__figure reveal">
         <div class="hero__plate" aria-hidden="true"></div>
 
-        <!-- Orbital geometry — thin elliptical paths with luminous nodes -->
+        <!-- Orbital geometry — two intersecting 3D orbits split into rear and foreground
+             halves so each path passes behind the portrait and across the torso in front. -->
         <div class="orbit" aria-hidden="true">
-          <span class="orbit__ring orbit__ring--outer"></span>
-          <span class="orbit__ring orbit__ring--mid"></span>
-          <span class="orbit__ring orbit__ring--inner"></span>
-          <span class="orbit__node orbit__node--a"></span>
-          <span class="orbit__node orbit__node--b"></span>
-          <span class="orbit__node orbit__node--c"></span>
-          <span class="orbit__node orbit__node--d"></span>
-          <span class="orbit__satellite"></span>
+          <span class="orbit__plane orbit__plane--one orbit__plane--back">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
+          <span class="orbit__plane orbit__plane--one orbit__plane--front">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
+          <span class="orbit__plane orbit__plane--two orbit__plane--back">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
+          <span class="orbit__plane orbit__plane--two orbit__plane--front">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
         </div>
 
         <figure class="portrait">
