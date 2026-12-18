@@ -14,6 +14,37 @@ layout, a fluid content column, and a rewritten interaction layer. The existing
 behaviour contract — navigation, mobile menu, section tracking, counter, role
 rotator, copy email, icon fallback — is intact.
 
+## Refinement pass (18 December 2026)
+
+A precision copy and density pass followed the redesign, without touching the
+cosmic background, hero composition, palette, or the locked Professional Skills
+section.
+
+- **Copy.** Hero lead, About heading/paragraphs/closing, the four-item What I
+  Build list, Technical Skills and Tech Stack intros, the Engineering heading
+  and intro, and repetition in the Engineering descriptions and Contact lead
+  were updated to the approved wording. Panels, listings, links and structure
+  were preserved.
+- **Navbar.** Desktop pill reduced from 643 × 58 px to 592 × 52 px at 1440 px
+  (−8.0 % width, −10.2 % height) through coordinated padding, logo (24 → 22 px),
+  brand type (19 → 17.5 px), link type/padding and gap reductions. Mobile bar
+  height reduced from 63.3 px to 57.3 px (−9.5 %) at 390/360 px; the toggle
+  remains 44 × 44 px and menu links remain at least 45.6 px tall.
+- **Project cards.** Internal padding, header spacing, body gap, text
+  line-height, tags, implementation notes, action gap and note spacing were
+  reduced by roughly 5–10 % per value. Frame aspect ratios, illustration widths,
+  font sizes, tags, actions, borders, radii and content are unchanged. Card
+  heights: at 1024 px 622.6/697.6/567.6 → 551.4/651.9/530.5; at 390 px
+  1033.8/1117.8/1018.8 → 985.6/1063.7/972.4; at 1440 px the fixed-aspect frame
+  sets the height floor, so spacing tightened while outer heights moved
+  602.8/668.8/599.3 → 591.5/661.7/591.5.
+- **Verification.** All 76 images load, 0 console errors, no horizontal
+  overflow at 1440/1024/768/390/360 px, all hash links resolve, no duplicate
+  IDs, and Professional Skills markup and CSS hashes are identical before and
+  after. Section tracking/pill alignment, counter, rotator, copy-email fallback
+  and mobile menu (open, Escape with focus return, outside click, destination
+  close) were re-tested. The temporary preview harness was removed.
+
 ## What changed visually
 
 - **Cosmic environment.** Base gradient, two slowly drifting nebula bodies, the
