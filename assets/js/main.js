@@ -415,14 +415,48 @@
   var rotator = document.getElementById('rotator-text');
   if (rotator) {
     var index = 0;
+    var rotatorBusy = false;
+    var rotatorTimer = null;
+
+    function showNextRotation() {
+      /* Swap only after the outgoing string is clipped away, then reveal the
+         new string at full contrast. One span, one visible string, no ghost. */
+      rotator.textContent = ROTATIONS[index];
+      rotator.classList.remove('is-exiting');
+      if (reduceMotion) {
+        rotator.classList.remove('is-entering');
+        rotatorBusy = false;
+        return;
+      }
+      rotator.classList.add('is-entering');
+      void rotator.offsetWidth;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          rotator.classList.remove('is-entering');
+          rotatorBusy = false;
+        });
+      });
+    }
+
     window.setInterval(function () {
-      if (reduceMotion || document.hidden) return;
+      if (reduceMotion || document.hidden || rotatorBusy) return;
       index = (index + 1) % ROTATIONS.length;
-      rotator.style.opacity = '0';
-      window.setTimeout(function () {
-        if (!reduceMotion) rotator.textContent = ROTATIONS[index];
-        rotator.style.opacity = '1';
-      }, 240);
+      rotatorBusy = true;
+      rotator.classList.add('is-exiting');
+
+      var settled = false;
+      var finish = function (event) {
+        if (event && event.target !== rotator) return;
+        if (settled) return;
+        settled = true;
+        rotator.removeEventListener('transitionend', finish);
+        window.clearTimeout(rotatorTimer);
+        showNextRotation();
+      };
+
+      /* Wait for the clip transition itself instead of racing a fixed timer. */
+      rotator.addEventListener('transitionend', finish);
+      rotatorTimer = window.setTimeout(function () { finish(); }, 400);
     }, 3200);
   }
 })();

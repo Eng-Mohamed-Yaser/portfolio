@@ -38,7 +38,7 @@
 <!-- The body and data faces are deliberately NOT preloaded — raising them
      above the hero portrait delays the largest paint. -->
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/style.css?v=24">
+<link rel="stylesheet" href="assets/css/style.css?v=33">
 
 <!-- Marks that JS is available so reveal animations can hide content without a flash -->
 <script>document.documentElement.classList.add('js');</script>
@@ -185,16 +185,25 @@
       <div class="hero__figure reveal">
         <div class="hero__plate" aria-hidden="true"></div>
 
-        <!-- Orbital geometry — thin elliptical paths with luminous nodes -->
+        <!-- Orbital geometry — two intersecting 3D orbits split into rear and foreground
+             halves so each path passes behind the portrait and across the torso in front. -->
         <div class="orbit" aria-hidden="true">
-          <span class="orbit__ring orbit__ring--outer"></span>
-          <span class="orbit__ring orbit__ring--mid"></span>
-          <span class="orbit__ring orbit__ring--inner"></span>
-          <span class="orbit__node orbit__node--a"></span>
-          <span class="orbit__node orbit__node--b"></span>
-          <span class="orbit__node orbit__node--c"></span>
-          <span class="orbit__node orbit__node--d"></span>
-          <span class="orbit__satellite"></span>
+          <span class="orbit__plane orbit__plane--one orbit__plane--back">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
+          <span class="orbit__plane orbit__plane--one orbit__plane--front">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
+          <span class="orbit__plane orbit__plane--two orbit__plane--back">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
+          <span class="orbit__plane orbit__plane--two orbit__plane--front">
+            <span class="orbit__path"></span>
+            <span class="orbit__spin"><span class="orbit__planet"></span></span>
+          </span>
         </div>
 
         <figure class="portrait">
@@ -1103,10 +1112,9 @@
 
         <div class="contact__statement">
           <p class="section__eyebrow"><span class="section__index">08</span>Contact</p>
-          <h2 class="section__title section__title--display" id="contact-title">Good software starts<br>with a <span class="text-grad">conversation.</span></h2>
+          <h2 class="section__title section__title--display" id="contact-title">Good software starts<br> with a <span class="text-grad">conversation.</span></h2>
           <p class="section__lead">
-            Open to software engineering work and conversations about backend architecture,
-            full-stack development, and design.
+            Open to software engineering opportunities and technical conversations around backend systems, full-stack development, and building reliable applications.
           </p>
           <p class="contact__meta">Status — open to collaboration</p>
           <a class="contact__email" href="mailto:eng.mo7amed.yaser@gmail.com">eng.mo7amed.yaser@gmail.com</a>
@@ -1212,6 +1220,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=13" defer></script>
+<script src="assets/js/main.js?v=14" defer></script>
 </body>
 </html>
