@@ -176,16 +176,66 @@ strong { font-weight: 600; color: var(--text-1); }
   padding-block: var(--section-y);
 }
 
-/* Hairline between sections, aligned to the content column. */
+/* Hairline between sections, aligned to the content column. A single bright
+   midpoint keeps the boundary legible without becoming a thick separator. */
 main > section + section::before {
   content: '';
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 50%;
   width: min(calc(100% - var(--gutter) * 2), var(--content));
   height: 1px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #90b3ff33 18%, #90b3ff33 82%, transparent);
+  background: linear-gradient(90deg, transparent, #8fb4ff2b 12%, #c3d6ff66 50%, #8b6cff30 86%, transparent);
+  box-shadow: 0 0 14px #4c8dff1f;
+  pointer-events: none;
+}
+
+/* Per-section atmosphere: a quiet blue/violet wash behind each content zone
+   so the page reads as one continuous sky with distinct lighting.
+   About and Professional Skills already own their ::after, so they are
+   excluded here and keep their approved treatments. */
+main > section[id]:not(.hero):not(.section--about):not(.section--professional) {
+  isolation: isolate;
+}
+
+main > section[id]:not(.hero):not(.section--about):not(.section--professional)::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.section--skills::after {
+  background:
+    radial-gradient(ellipse 52% 46% at 88% 6%, color-mix(in srgb, var(--blue-core) 10%, transparent), transparent 74%),
+    radial-gradient(ellipse 38% 44% at 6% 96%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 78%);
+}
+
+.section--stack::after {
+  background:
+    radial-gradient(ellipse 46% 40% at 8% 10%, color-mix(in srgb, var(--violet) 7%, transparent), transparent 76%),
+    radial-gradient(ellipse 46% 44% at 92% 88%, color-mix(in srgb, var(--blue-core) 9%, transparent), transparent 76%);
+}
+
+.section--practices::after {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in srgb, var(--blue-core) 7%, transparent), transparent 76%),
+    radial-gradient(ellipse 40% 44% at 100% 100%, color-mix(in srgb, var(--violet) 5%, transparent), transparent 78%);
+}
+
+.section--projects::after {
+  background:
+    radial-gradient(ellipse 50% 34% at 92% 4%, color-mix(in srgb, var(--blue-core) 10%, transparent), transparent 76%),
+    radial-gradient(ellipse 40% 36% at 4% 92%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 78%);
+}
+
+.section--contact::after {
+  background:
+    radial-gradient(ellipse 56% 58% at 50% 50%, color-mix(in srgb, var(--blue-core) 9%, transparent), transparent 76%),
+    radial-gradient(ellipse 42% 46% at 10% 100%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 80%);
 }
 
 .section__head {
@@ -228,7 +278,7 @@ main > section + section::before {
   border-radius: var(--r-xs);
   background: #7ea8ff0f;
   color: var(--blue-soft);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: .1em;
 }
 
@@ -476,7 +526,8 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
 .nav__brand picture,
 .footer__brand picture { display: contents; }
 
-.nav__brand { gap: 8px; }
+/* Brand links keep their visual footprint while owning a taller hit area. */
+.nav__brand { gap: 8px; padding-block: 9px; margin-block: -9px; }
 .nav__logo { width: auto; height: 21px; }
 
 .nav__brand-text {
@@ -2397,7 +2448,8 @@ img.is-broken { visibility: hidden; }
 /* ── 12 · Professional skills ───────────────────────────────────────────── */
 .section--professional {
   isolation: isolate;
-  padding-block: clamp(64px, 6vw, 96px);
+  /* Same vertical rhythm as every other content section. */
+  padding-block: var(--section-y);
 }
 
 .section--professional::after {
@@ -2784,7 +2836,7 @@ img.is-broken { visibility: hidden; }
   text-transform: uppercase;
 }
 
-.project__text { font-size: 15px; line-height: 1.68; }
+.project__text { max-width: 62ch; font-size: 15px; line-height: 1.68; }
 
 .tags {
   display: flex;
@@ -3104,6 +3156,8 @@ img.is-broken { visibility: hidden; }
 
 .footer__brand {
   gap: 9px;
+  padding-block: 10px;
+  margin-block: -10px;
   font: 600 16px var(--font-display);
 }
 .footer__brand img { width: auto; height: 24px; }
@@ -3281,7 +3335,9 @@ html:not(.js) .nav__toggle { display: none; }
   .contact__panel { grid-column: auto; grid-row: auto; }
   .contact__panel { gap: 22px; max-width: none; }
   .contact__actions { max-width: 430px; }
-  .contact__links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  /* Four link tiles (GitHub, LinkedIn, Email, Download CV) pair up cleanly
+     instead of leaving the fourth alone on a second row. */
+  .contact__links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .contact__link {
     min-height: 48px;
     padding: 12px 14px;
@@ -3635,10 +3691,10 @@ html:not(.js) .nav__toggle { display: none; }
   /* ── Hero: tighter type ladder, side-by-side actions, compact portrait ── */
   .hero { min-height: auto; padding: 104px 0 38px; }
   .hero__stage { gap: 22px; }
-  .hero__eyebrow { gap: 7px; font-size: 8px; letter-spacing: .11em; }
+  .hero__eyebrow { gap: 7px; font-size: 9px; letter-spacing: .08em; }
   .hero__name { margin-top: 14px; font-size: clamp(48px, 14.5vw, 66px); line-height: .95; }
   .hero__role { max-width: 24ch; margin: 14px auto 0; font-size: 17px; line-height: 1.4; }
-  .hero__rotator { min-height: 22px; margin-top: 8px; font-size: 9.5px; }
+  .hero__rotator { min-height: 22px; margin-top: 8px; font-size: 10px; }
   .hero__lead { margin-top: 12px; font-size: 14px; line-height: 1.66; }
   .hero__actions {
     display: grid;
@@ -3651,17 +3707,17 @@ html:not(.js) .nav__toggle { display: none; }
   .hero__actions .btn { min-height: 46px; padding: 10px 8px; gap: 5px; font-size: 11.5px; }
   .hero__actions .btn__arrow { font-size: 15px; }
   .hero__socials { justify-content: center; gap: 18px; margin-top: 10px; }
-  .hero__social { min-height: 40px; gap: 8px; font-size: 12px; }
+  .hero__social { min-height: 44px; gap: 8px; font-size: 12px; }
   .hero__social svg { width: 16px; height: 16px; }
   .hero__figure { width: min(84%, 300px); padding: 16px; }
   .hero__figure-label { padding: 9px 11px; font-size: 8.5px; }
   .hero__signal { margin-top: 24px; }
   .hero__signal-item { padding: 10px 12px; }
-  .hero__signal dt { font-size: 8px; letter-spacing: .1em; }
+  .hero__signal dt { font-size: 9px; letter-spacing: .09em; }
   .hero__signal dd { font-size: 11.5px; }
 
   /* ── About: compact intro, tighter build rows, calmer exploring panel ── */
-  .section--about { min-height: auto; padding-block: 80px 46px; }
+  .section--about { min-height: auto; padding-block: 80px var(--section-y); }
   .section--about > .container { gap: 22px; }
   .section--about .section__eyebrow { margin-bottom: 12px; }
   .section--about .section__title { font-size: clamp(27px, 7.6vw, 36px); line-height: 1.16; letter-spacing: -.035em; }
@@ -3699,11 +3755,11 @@ html:not(.js) .nav__toggle { display: none; }
   .skill-card__icon { width: 34px; height: 34px; border-radius: 9px; }
   .skill-card__icon svg { width: 18px; height: 18px; }
   .skill-card__title { font-size: 17px; }
-  .skill-card__kicker { margin-bottom: 3px; font-size: 8.5px; }
+  .skill-card__kicker { margin-bottom: 3px; font-size: 9px; }
   .skill-card__index { top: 12px; right: 13px; font-size: 24px; }
   .skill-card__desc { margin-top: 9px; font-size: 12.5px; line-height: 1.58; }
   .skill-card__groups { gap: 10px; margin-top: 12px; margin-bottom: 10px; padding-top: 11px; }
-  .skill-card__label { margin-bottom: 6px; font-size: 8.5px; letter-spacing: .11em; }
+  .skill-card__label { margin-bottom: 6px; font-size: 9px; letter-spacing: .1em; }
   .skill-card .chips { gap: 5px; }
   .skill-card .chip { min-height: 26px; padding: 3px 8px; border-radius: 6px; gap: 5px; font-size: 11px; }
   .skill-card .chip img,
@@ -3728,7 +3784,7 @@ html:not(.js) .nav__toggle { display: none; }
   .tech-group__icon svg { width: 18px; height: 18px; }
   .tech-group__title { font-size: 18px; }
   .tech-group__index,
-  .tech-group__count { font-size: 8.5px; letter-spacing: .08em; }
+  .tech-group__count { font-size: 9px; letter-spacing: .08em; }
   .tech-group__count { margin-top: 2px; }
   .tech-group--feature .tech-group__head { padding: 12px 14px; }
 
@@ -3778,14 +3834,14 @@ html:not(.js) .nav__toggle { display: none; }
   .practice-card__head { align-items: flex-start; gap: 8px; }
   .practice-card__icon { width: 30px; height: 30px; border-radius: 8px; }
   .practice-card__icon svg { width: 16px; height: 16px; }
-  .practice-card__index { margin-bottom: 2px; font-size: 8px; }
+  .practice-card__index { margin-bottom: 2px; font-size: 9px; }
   .practice-card__title { font-size: 14px; line-height: 1.25; }
   .practice-card__list { gap: 6px; margin-top: 10px; padding-top: 10px; }
   .practice-card__list li { padding-left: 11px; font-size: 11.5px; line-height: 1.45; }
   .practice-card__list li::before { top: .62em; width: 3px; height: 3px; }
 
   /* ── Professional skills: refined 2-column cards with restrained ORBIT depth ── */
-  .section--professional { padding-block: 48px; }
+  .section--professional { padding-block: var(--section-y); }
   .section--professional .section__head { gap: 10px; margin-bottom: 20px; }
   .section--professional .section__title { font-size: clamp(27px, 7.6vw, 36px); }
   .section--professional .section__lead { font-size: 14px; line-height: 1.65; }
@@ -3907,24 +3963,24 @@ html:not(.js) .nav__toggle { display: none; }
   .project { padding: 15px 13px 14px; border-radius: var(--r-m); }
   .project__head { gap: 8px 10px; margin-bottom: 12px; padding-bottom: 11px; }
   .project__index { min-width: 30px; height: 22px; font-size: 9px; }
-  .project__category { margin-bottom: 3px; font-size: 8.5px; letter-spacing: .11em; }
+  .project__category { margin-bottom: 3px; font-size: 9px; letter-spacing: .1em; }
   .project__title { font-size: 23px; }
-  .project__status { gap: 6px; padding: 4px 9px; font-size: 8.5px; }
+  .project__status { gap: 6px; padding: 4px 9px; font-size: 9px; }
   .project__body { gap: 14px; }
   .project__frame { aspect-ratio: 1.16; border-radius: var(--r-s); }
   .project__art { width: 88%; }
-  .project__index-mark { top: 12px; left: 14px; font-size: 8.5px; }
-  .project__placeholder { right: 12px; bottom: 10px; font-size: 7.5px; }
+  .project__index-mark { top: 12px; left: 14px; font-size: 9px; }
+  .project__placeholder { right: 12px; bottom: 10px; font-size: 8.5px; }
   .project__text { font-size: 13px; line-height: 1.6; }
   .tags { gap: 4px; margin-top: 10px; }
   .tags li { padding: 3px 6px; border-radius: 4px; font-size: 9px; letter-spacing: .04em; }
   .project__concepts { margin-top: 12px; padding-top: 11px; }
-  .project__concepts-label { margin-bottom: 8px; font-size: 8.5px; letter-spacing: .11em; }
+  .project__concepts-label { margin-bottom: 8px; font-size: 9px; letter-spacing: .1em; }
   .concepts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 10px; }
   .concepts li { padding-left: 11px; font-size: 11.5px; line-height: 1.45; }
   .concepts li::before { top: .62em; width: 3px; height: 3px; }
   .project__actions { gap: 6px; margin-top: 14px; }
-  .project-action { flex: 1 1 0; min-height: 38px; padding: 6px 12px; font-size: 11.5px; }
+  .project-action { flex: 1 1 0; min-height: 44px; padding: 8px 12px; font-size: 11.5px; }
   .project__note { margin-top: 7px; font-size: 10.5px; line-height: 1.5; }
   .projects__note { margin-top: 16px; font-size: 12px; }
 
@@ -3933,12 +3989,12 @@ html:not(.js) .nav__toggle { display: none; }
   .contact .section__title { font-size: clamp(25px, 7.2vw, 32px); }
   .contact .section__lead { margin-top: 12px; font-size: 13.5px; line-height: 1.65; }
   .contact__meta { margin-top: 14px; font-size: 8.5px; letter-spacing: .08em; }
-  .contact__email { margin-top: 8px; font-size: 12.5px; }
+  .contact__email { margin-top: -5px; padding-block: 13px; font-size: 12.5px; }
   .contact__panel { gap: 14px; }
   .contact__actions { gap: 8px; }
   .contact__actions .btn { min-height: 46px; padding: 10px 16px; font-size: 13.5px; }
   .contact__links { gap: 6px; padding-top: 14px; }
-  .contact__link { min-height: 40px; padding: 8px 11px; font-size: 12px; }
+  .contact__link { min-height: 44px; padding: 8px 11px; font-size: 12px; }
 
   .site-footer { padding: 30px 0 24px; }
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
@@ -3947,7 +4003,7 @@ html:not(.js) .nav__toggle { display: none; }
   .footer__title { margin-bottom: 8px; font-size: 9px; }
   .footer__grid > nav { grid-column: 1 / -1; }
   .footer__links--grid { column-gap: 8px; }
-  .footer__links a { min-height: 36px; margin-inline: -6px; padding: 4px 6px; gap: 7px; font-size: 12px; }
+  .footer__links a { min-height: 44px; margin-inline: -6px; padding: 4px 6px; gap: 7px; font-size: 12px; }
   .footer__links svg { width: 14px; height: 14px; }
   .footer__copy { font-size: 11.5px; }
   .footer__meta { margin-top: 8px; font-size: 9.5px; letter-spacing: .03em; white-space: normal; }
@@ -4030,6 +4086,8 @@ html:not(.js) .nav__toggle { display: none; }
   .project__visual,
   .project__actions,
   .contact__rings { display: none !important; }
+
+  main > section::after { display: none !important; }
 
   body { color: #222; background: #fff; font-size: 11pt; }
   .container, .container--hero { width: 100%; }
