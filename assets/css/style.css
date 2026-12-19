@@ -2500,6 +2500,136 @@ img.is-broken { visibility: hidden; }
   .section--professional .proskill { break-inside: avoid; }
 }
 
+/* Desktop refinement (≥1001px only; mobile and tablet keep their approved
+   presentation): ambient lighting, unified card surfaces, editorial numerals. */
+@media (min-width: 1001px) {
+  /* Section-scoped cosmic wash: deep blue behind the grid, muted violet to the
+     right, and a few faint star points. The global cosmos is untouched. */
+  .section--professional::after {
+    background:
+      radial-gradient(circle 1.3px at 11% 24%, #dbe7ffb3, transparent),
+      radial-gradient(circle 1.1px at 29% 76%, #c9dbff80, transparent),
+      radial-gradient(circle 1.6px at 44% 17%, #dbe7ffa6, transparent),
+      radial-gradient(circle 1.1px at 63% 88%, #cfd9ff73, transparent),
+      radial-gradient(circle 1.4px at 79% 28%, #e3ecffb3, transparent),
+      radial-gradient(circle 1.2px at 92% 72%, #c9d3ff80, transparent),
+      radial-gradient(ellipse 44% 50% at 50% 57%, color-mix(in srgb, var(--blue-core) 15%, transparent), transparent 74%),
+      radial-gradient(ellipse 42% 62% at 15% 48%, color-mix(in srgb, var(--blue-core) 11%, transparent), transparent 80%),
+      radial-gradient(ellipse 36% 60% at 86% 62%, color-mix(in srgb, var(--violet) 8%, transparent), transparent 80%),
+      linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-deep) 88%, transparent) 18%, color-mix(in srgb, var(--bg-deep) 88%, transparent) 82%, transparent);
+  }
+
+  /* Heading and grid: a touch more air and a thin blue-gradient divider. */
+  .section--professional .section__head {
+    position: relative;
+    margin-bottom: clamp(28px, 2.8vw, 42px);
+    padding-bottom: clamp(22px, 2vw, 30px);
+  }
+
+  .section--professional .section__head::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, #9dbaff59, #8fb4ff2b 36%, #7c5cff1c 68%, transparent);
+    pointer-events: none;
+  }
+
+  /* Gaps separate the cards now that each skill has its own surface. */
+  .section--professional .proskills { gap: 10px var(--space-l); }
+  .section--professional .proskills::before { display: none; }
+
+  .section--professional .proskill,
+  .section--professional .proskill--featured,
+  .section--professional .proskill--featured:first-child,
+  .section--professional .proskill--featured:nth-child(2) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 18px 44px;
+    border: 1px solid #8eabf22b;
+    border-top-color: #a8c2ff42;
+    border-radius: var(--r-s);
+    background: linear-gradient(158deg, #1425458a 0%, #0b1527a6 52%, #070c1860 100%);
+    box-shadow:
+      inset 0 1px 0 #c6d7ff12,
+      0 14px 28px -24px #01030a;
+    transition: border-color var(--t-base) var(--ease);
+  }
+
+  .section--professional .proskill--featured,
+  .section--professional .proskill--featured:first-child,
+  .section--professional .proskill--featured:nth-child(2) {
+    padding: var(--space-l) var(--space-l) 76px;
+    border-color: #9ab7ff3b;
+    border-top-color: #b3caff59;
+    border-radius: var(--r-m);
+    background: linear-gradient(158deg, #182c54a0 0%, #0e1a32b0 52%, #070c1866 100%);
+  }
+
+  /* Soft localized light in the top-right corner, with a cooler underglow. */
+  .section--professional .proskill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(88% 66% at 100% 0%, #4b7dff21, transparent 64%),
+      radial-gradient(66% 56% at 0% 100%, #7c5cff10, transparent 72%);
+    opacity: .8;
+    pointer-events: none;
+    transition: opacity var(--t-base) var(--ease);
+  }
+
+  .section--professional .proskill--featured::before {
+    background:
+      radial-gradient(96% 70% at 100% 0%, #4b7dff2b, transparent 64%),
+      radial-gradient(74% 58% at 0% 100%, #7c5cff17, transparent 74%);
+  }
+
+  @media (hover: hover) {
+    .section--professional .proskill:hover { border-color: #a5c1ff57; }
+    .section--professional .proskill:hover::before { opacity: 1; }
+  }
+
+  /* Numerals 01–08 as quiet corner watermarks. They sit wholly inside the
+     cards' bottom padding, so they never share space with the text, and are
+     still painted beneath the title and description as a safety net. */
+  .section--professional .proskill__index {
+    position: absolute;
+    top: auto;
+    right: 14px;
+    bottom: 6px;
+    z-index: 0;
+    display: block;
+    color: #a9c3ff38;
+    font: 600 36px/1 var(--font-mono);
+    letter-spacing: -.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section--professional .proskill--featured .proskill__index {
+    right: 24px;
+    bottom: 14px;
+    color: #b3bdff33;
+    font-size: 64px;
+  }
+
+  .section--professional .proskill__title,
+  .section--professional .proskill__text {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section--professional .proskill__title { margin-top: 0; }
+  .section--professional .proskill--featured .proskill__title { margin-top: 0; }
+}
+
 /* ── 13 · Projects ──────────────────────────────────────────────────────── */
 .project-showcase { display: grid; gap: 26px; }
 
