@@ -79,6 +79,7 @@
   --content: min(calc(52vw + 340px), 1400px);
   --hero-width: min(calc(60vw + 340px), 1440px);
   --section-y: clamp(84px, 8.4vw, 148px);
+  --section-fade: clamp(64px, 8vw, 120px);
   --header-h: 76px;
 
   /* Radius */
@@ -176,41 +177,11 @@ strong { font-weight: 600; color: var(--text-1); }
   padding-block: var(--section-y);
 }
 
-/* Each seam is a short overlap of light rather than a hard horizontal band.
-   The wide veil lets adjacent section atmospheres blend while the centre
-   glint keeps the page's observatory instrumentation legible. */
-main > section + section::before {
-  --seam-wash: #a9c3ff05;
-  --seam-glint: #c3d6ff38;
-  --seam-edge: #8b6cff14;
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: -100px 0 auto;
-  height: 200px;
-  background:
-    linear-gradient(180deg, transparent 0%, #8fb4ff03 34%, var(--seam-wash) 50%, #8b6cff03 66%, transparent 100%),
-    linear-gradient(90deg, transparent 4%, #8fb4ff14 20%, var(--seam-glint) 50%, var(--seam-edge) 80%, transparent 96%);
-  background-size: 100% 100%, 100% 1px;
-  background-position: 50% 50%, 50% 50%;
-  background-repeat: no-repeat;
-  pointer-events: none;
-}
-
-/* Each boundary leans toward the incoming section's temperature so the
-   handoff reads as a gradual change of light, never a repeated stripe. */
-.section--about::before { --seam-wash: #7c5cff05; --seam-glint: #a9c3ff36; --seam-edge: #8b6cff18; }
-.section--skills::before { --seam-wash: #6f9bff07; --seam-glint: #a9c3ff42; --seam-edge: #8b6cff16; }
-.section--stack::before { --seam-wash: #7c5cff07; --seam-glint: #b6a4ff3d; --seam-edge: #7c5cff18; }
-.section--practices::before { --seam-wash: #5f8dff05; --seam-glint: #9fb6e03d; --seam-edge: #6f9bff12; }
-.section--professional::before { --seam-wash: #7c5cff05; --seam-glint: #b6a4ff36; --seam-edge: #7c5cff14; }
-.section--projects::before { --seam-wash: #4f7dff06; --seam-glint: #a9c3ff42; --seam-edge: #8b6cff14; }
-.section--contact::before { --seam-wash: #6f9bff06; --seam-glint: #b6a4ff3d; --seam-edge: #7c5cff16; }
-
 /* Per-section atmosphere: a quiet blue/violet wash behind each content zone
    so the page reads as one continuous sky with distinct lighting.
-   About and Professional Skills already own their ::after, so they are
-   excluded here and keep their approved treatments. */
+   About and Professional Skills already own their ::after backgrounds, so
+   they are excluded here and keep their approved treatments; the shared
+   edge mask below still dissolves them into the surrounding sky. */
 main > section[id]:not(.hero):not(.section--about):not(.section--professional) {
   isolation: isolate;
 }
@@ -261,6 +232,14 @@ main > section[id]:not(.hero):not(.section--about):not(.section--professional)::
     radial-gradient(ellipse 42% 46% at 10% 100%, color-mix(in srgb, var(--violet) 8%, transparent), transparent 80%),
     radial-gradient(ellipse 34% 40% at 92% 6%, color-mix(in srgb, var(--blue-core) 6%, transparent), transparent 78%),
     linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-deep) 42%, transparent) 58%, transparent);
+}
+
+/* Every atmosphere dissolves into the shared sky before its section edge.
+   Without this, a radial glow anchored near the top or bottom starts at full
+   strength on the boundary and reads as a hard band on narrow screens. */
+main > section.section::after {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--section-fade), #000 calc(100% - var(--section-fade)), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 var(--section-fade), #000 calc(100% - var(--section-fade)), transparent 100%);
 }
 
 .section__head {
@@ -3428,19 +3407,13 @@ html:not(.js) .nav__toggle { display: none; }
 }
 
 @media (max-width: 700px) {
-  :root { --gutter: 24px; }
+  :root {
+    --gutter: 24px;
+    --section-fade: 64px;
+  }
 
   /* The same atmospheric handoff stays quiet on narrow screens, where a full
      width glow can otherwise read as a visible band during a short scroll. */
-  main > section + section::before {
-    inset: -64px 0 auto;
-    height: 128px;
-    background:
-      linear-gradient(180deg, transparent 0%, #8fb4ff02 36%, #a9c3ff04 50%, transparent 100%),
-      linear-gradient(90deg, transparent 6%, #8fb4ff10 22%, #c3d6ff2b 50%, #8b6cff10 78%, transparent 94%);
-    background-size: 100% 100%, 100% 1px;
-  }
-
   main > section[id]:not(.hero):not(.section--about):not(.section--professional)::after {
     opacity: .72;
   }
