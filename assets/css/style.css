@@ -176,21 +176,36 @@ strong { font-weight: 600; color: var(--text-1); }
   padding-block: var(--section-y);
 }
 
-/* Hairline between sections, aligned to the content column. A single bright
-   midpoint keeps the boundary legible without becoming a thick separator. */
+/* Each seam is a short overlap of light rather than a hard horizontal band.
+   The wide veil lets adjacent section atmospheres blend while the centre
+   glint keeps the page's observatory instrumentation legible. */
 main > section + section::before {
+  --seam-wash: #a9c3ff05;
+  --seam-glint: #c3d6ff38;
+  --seam-edge: #8b6cff14;
   content: '';
   position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 50%;
-  width: min(calc(100% - var(--gutter) * 2), var(--content));
-  height: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #8fb4ff2b 12%, #c3d6ff66 50%, #8b6cff30 86%, transparent);
-  box-shadow: 0 0 14px #4c8dff1f;
+  z-index: -1;
+  inset: -100px 0 auto;
+  height: 200px;
+  background:
+    linear-gradient(180deg, transparent 0%, #8fb4ff03 34%, var(--seam-wash) 50%, #8b6cff03 66%, transparent 100%),
+    linear-gradient(90deg, transparent 4%, #8fb4ff14 20%, var(--seam-glint) 50%, var(--seam-edge) 80%, transparent 96%);
+  background-size: 100% 100%, 100% 1px;
+  background-position: 50% 50%, 50% 50%;
+  background-repeat: no-repeat;
   pointer-events: none;
 }
+
+/* Each boundary leans toward the incoming section's temperature so the
+   handoff reads as a gradual change of light, never a repeated stripe. */
+.section--about::before { --seam-wash: #7c5cff05; --seam-glint: #a9c3ff36; --seam-edge: #8b6cff18; }
+.section--skills::before { --seam-wash: #6f9bff07; --seam-glint: #a9c3ff42; --seam-edge: #8b6cff16; }
+.section--stack::before { --seam-wash: #7c5cff07; --seam-glint: #b6a4ff3d; --seam-edge: #7c5cff18; }
+.section--practices::before { --seam-wash: #5f8dff05; --seam-glint: #9fb6e03d; --seam-edge: #6f9bff12; }
+.section--professional::before { --seam-wash: #7c5cff05; --seam-glint: #b6a4ff36; --seam-edge: #7c5cff14; }
+.section--projects::before { --seam-wash: #4f7dff06; --seam-glint: #a9c3ff42; --seam-edge: #8b6cff14; }
+.section--contact::before { --seam-wash: #6f9bff06; --seam-glint: #b6a4ff3d; --seam-edge: #7c5cff16; }
 
 /* Per-section atmosphere: a quiet blue/violet wash behind each content zone
    so the page reads as one continuous sky with distinct lighting.
@@ -210,32 +225,42 @@ main > section[id]:not(.hero):not(.section--about):not(.section--professional)::
 
 .section--skills::after {
   background:
-    radial-gradient(ellipse 52% 46% at 88% 6%, color-mix(in srgb, var(--blue-core) 10%, transparent), transparent 74%),
-    radial-gradient(ellipse 38% 44% at 6% 96%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 78%);
+    radial-gradient(ellipse 52% 46% at 88% 6%, color-mix(in srgb, var(--blue-core) 14%, transparent), transparent 74%),
+    radial-gradient(ellipse 42% 42% at 34% 52%, color-mix(in srgb, var(--blue-core) 5%, transparent), transparent 78%),
+    radial-gradient(ellipse 38% 44% at 6% 96%, color-mix(in srgb, var(--violet) 7%, transparent), transparent 78%),
+    linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-deep) 48%, transparent) 52%, transparent);
 }
 
 .section--stack::after {
   background:
-    radial-gradient(ellipse 46% 40% at 8% 10%, color-mix(in srgb, var(--violet) 7%, transparent), transparent 76%),
-    radial-gradient(ellipse 46% 44% at 92% 88%, color-mix(in srgb, var(--blue-core) 9%, transparent), transparent 76%);
+    radial-gradient(ellipse 46% 40% at 8% 10%, color-mix(in srgb, var(--violet) 11%, transparent), transparent 76%),
+    radial-gradient(ellipse 44% 44% at 92% 88%, color-mix(in srgb, var(--blue-core) 12%, transparent), transparent 76%),
+    radial-gradient(ellipse 36% 42% at 54% 56%, color-mix(in srgb, var(--violet) 4%, transparent), transparent 80%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-deep) 28%, transparent), transparent 34%, color-mix(in srgb, var(--bg-deep) 38%, transparent));
 }
 
 .section--practices::after {
   background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in srgb, var(--blue-core) 7%, transparent), transparent 76%),
-    radial-gradient(ellipse 40% 44% at 100% 100%, color-mix(in srgb, var(--violet) 5%, transparent), transparent 78%);
+    radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in srgb, var(--blue-core) 10%, transparent), transparent 76%),
+    radial-gradient(ellipse 40% 44% at 100% 100%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 78%),
+    radial-gradient(ellipse 40% 38% at 8% 58%, color-mix(in srgb, var(--blue-core) 4%, transparent), transparent 80%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-void) 18%, transparent), color-mix(in srgb, var(--bg-deep) 44%, transparent) 55%, transparent);
 }
 
 .section--projects::after {
   background:
-    radial-gradient(ellipse 50% 34% at 92% 4%, color-mix(in srgb, var(--blue-core) 10%, transparent), transparent 76%),
-    radial-gradient(ellipse 40% 36% at 4% 92%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 78%);
+    radial-gradient(ellipse 50% 34% at 92% 4%, color-mix(in srgb, var(--blue-core) 13%, transparent), transparent 76%),
+    radial-gradient(ellipse 42% 42% at 50% 48%, color-mix(in srgb, var(--blue-core) 5%, transparent), transparent 80%),
+    radial-gradient(ellipse 40% 36% at 4% 92%, color-mix(in srgb, var(--violet) 7%, transparent), transparent 78%),
+    linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-deep) 36%, transparent) 52%, transparent);
 }
 
 .section--contact::after {
   background:
-    radial-gradient(ellipse 56% 58% at 50% 50%, color-mix(in srgb, var(--blue-core) 9%, transparent), transparent 76%),
-    radial-gradient(ellipse 42% 46% at 10% 100%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 80%);
+    radial-gradient(ellipse 56% 58% at 50% 50%, color-mix(in srgb, var(--blue-core) 12%, transparent), transparent 76%),
+    radial-gradient(ellipse 42% 46% at 10% 100%, color-mix(in srgb, var(--violet) 8%, transparent), transparent 80%),
+    radial-gradient(ellipse 34% 40% at 92% 6%, color-mix(in srgb, var(--blue-core) 6%, transparent), transparent 78%),
+    linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-deep) 42%, transparent) 58%, transparent);
 }
 
 .section__head {
@@ -3121,12 +3146,13 @@ img.is-broken { visibility: hidden; }
 /* ── 15 · Footer ────────────────────────────────────────────────────────── */
 .site-footer {
   position: relative;
+  isolation: isolate;
   padding: clamp(44px, 4.4vw, 58px) 0 clamp(34px, 3.4vw, 44px);
   border-top: 1px solid var(--line);
   background:
-    radial-gradient(ellipse 46% 130% at 10% 0%, #2f6bff26 0%, transparent 68%),
-    radial-gradient(ellipse 40% 120% at 92% 100%, #7c5cff1c 0%, transparent 72%),
-    linear-gradient(180deg, #050a1459, #03070e99);
+    radial-gradient(ellipse 46% 130% at 10% 0%, #2f6bff22 0%, transparent 68%),
+    radial-gradient(ellipse 40% 120% at 92% 100%, #7c5cff19 0%, transparent 72%),
+    linear-gradient(180deg, #050a1450, #03070e85);
 }
 
 .site-footer::before {
@@ -3140,6 +3166,17 @@ img.is-broken { visibility: hidden; }
   background: linear-gradient(90deg, transparent, #6f9bff2e 16%, #c3d6ff8c 50%, #8b6cff30 84%, transparent);
   box-shadow: 0 0 14px #4c8dff2e;
   pointer-events: none;
+}
+
+.site-footer::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 32% 90% at 52% 0%, #4f7dff0d, transparent 78%),
+    linear-gradient(180deg, transparent, #0409142e 58%, #02050c42);
 }
 
 .footer__grid {
@@ -3392,6 +3429,21 @@ html:not(.js) .nav__toggle { display: none; }
 
 @media (max-width: 700px) {
   :root { --gutter: 24px; }
+
+  /* The same atmospheric handoff stays quiet on narrow screens, where a full
+     width glow can otherwise read as a visible band during a short scroll. */
+  main > section + section::before {
+    inset: -64px 0 auto;
+    height: 128px;
+    background:
+      linear-gradient(180deg, transparent 0%, #8fb4ff02 36%, #a9c3ff04 50%, transparent 100%),
+      linear-gradient(90deg, transparent 6%, #8fb4ff10 22%, #c3d6ff2b 50%, #8b6cff10 78%, transparent 94%);
+    background-size: 100% 100%, 100% 1px;
+  }
+
+  main > section[id]:not(.hero):not(.section--about):not(.section--professional)::after {
+    opacity: .72;
+  }
 
   .nav {
     width: 100%;
@@ -4087,7 +4139,9 @@ html:not(.js) .nav__toggle { display: none; }
   .project__actions,
   .contact__rings { display: none !important; }
 
-  main > section::after { display: none !important; }
+  main > section::before,
+  main > section::after,
+  .site-footer::after { display: none !important; }
 
   body { color: #222; background: #fff; font-size: 11pt; }
   .container, .container--hero { width: 100%; }
