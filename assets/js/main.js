@@ -394,10 +394,10 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ── Graceful fallback if a remote image fails ─────────────── */
-  document.querySelectorAll('.tech-tile img, .chip img, .chain__step img').forEach(function (img) {
+  document.querySelectorAll('.tech-tile img, .chip img, .stack-branch__icon img').forEach(function (img) {
     img.addEventListener('error', function () {
       img.classList.add('is-broken');
-      var item = img.closest('.tech-tile, .chip, .chain__step');
+      var item = img.closest('.tech-tile, .chip, .stack-branch__icon');
       if (item) item.classList.add('is-icon-fallback');
     });
   });
