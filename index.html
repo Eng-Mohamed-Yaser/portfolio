@@ -38,7 +38,7 @@
 <!-- The body and data faces are deliberately NOT preloaded — raising them
      above the hero portrait delays the largest paint. -->
 <link rel="stylesheet" href="assets/css/fonts.css?v=1">
-<link rel="stylesheet" href="assets/css/style.css?v=35">
+<link rel="stylesheet" href="assets/css/style.css?v=36">
 
 <!-- Marks that JS is available so reveal animations can hide content without a flash -->
 <script>document.documentElement.classList.add('js');</script>
@@ -116,8 +116,21 @@
       <ul class="nav__links">
         <li><a href="#home" class="nav__link is-active">Home</a></li>
         <li><a href="#about" class="nav__link">About</a></li>
-        <li><a href="#skills" class="nav__link">Skills</a></li>
         <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li class="nav__item nav__item--skills">
+          <div class="nav__skills">
+            <a href="#skills" class="nav__link nav__link--skills">Skills</a>
+            <button class="nav__sub-toggle" type="button" aria-expanded="false" aria-controls="skills-menu" aria-label="Show skills sections">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <ul class="nav__submenu" id="skills-menu" aria-label="Skills sections">
+            <li><a class="nav__sublink" href="#skills"><span class="nav__sublink-index" aria-hidden="true">03</span>Technical Skills</a></li>
+            <li><a class="nav__sublink" href="#stack"><span class="nav__sublink-index" aria-hidden="true">04</span>Tech Stack</a></li>
+            <li><a class="nav__sublink" href="#practices"><span class="nav__sublink-index" aria-hidden="true">05</span>Engineering Practices</a></li>
+            <li><a class="nav__sublink" href="#professional"><span class="nav__sublink-index" aria-hidden="true">06</span>Professional Skills</a></li>
+          </ul>
+        </li>
         <li><a href="#contact" class="nav__link">Contact</a></li>
       </ul>
     </div>
@@ -129,7 +142,7 @@
   <span class="counter__track"><span class="counter__bar"></span></span>
   <span class="counter__readout">
     <span class="counter__current" id="counter-current">01</span>
-    <span class="counter__total">09</span>
+    <span class="counter__total" id="counter-total">09</span>
   </span>
 </div>
 
@@ -169,19 +182,20 @@
           <li>
             <a class="hero__social" href="https://github.com/Eng-Mohamed-Yaser" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.3 1.19-3.1-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-              <span>GitHub</span>
+              <span>GitHub</span><span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
             <a class="hero__social" href="https://www.linkedin.com/in/mohamed-yasser-1160b7308" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.71h.05c.53-.95 1.83-1.96 3.76-1.96 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.68c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.19 1.47-2.19 3v5.78h-4V9Z"/></svg>
-              <span>LinkedIn</span>
+              <span>LinkedIn</span><span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a class="hero__social" href="assets/files/Mohamed-Yasser-FullStack-Developer-CV.pdf" download="Mohamed-Yasser-FullStack-Developer-CV.pdf" type="application/pdf" aria-label="Download CV — Mohamed Yasser (PDF)">
+            <a class="hero__social hero__social--cv" href="assets/files/Mohamed-Yasser-FullStack-Developer-CV.pdf" download="Mohamed-Yasser-FullStack-Developer-CV.pdf" type="application/pdf" aria-label="Download CV, PDF — Mohamed Yasser">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></svg>
               <span>Download CV</span>
+              <span class="hero__social-meta" aria-hidden="true">PDF</span>
             </a>
           </li>
         </ul>
@@ -228,7 +242,7 @@
           </picture>
         </figure>
 
-        <p class="hero__figure-label"><span aria-hidden="true"></span>Open to collaboration</p>
+        <p class="hero__figure-label"><span aria-hidden="true"></span>Open to opportunities</p>
       </div>
     </div>
 
@@ -248,8 +262,8 @@
           <dd>MERN &amp; MEAN</dd>
         </div>
         <div class="hero__signal-item">
-          <dt>Status</dt>
-          <dd>Open to collaboration</dd>
+          <dt>Approach</dt>
+          <dd>Clear architecture</dd>
         </div>
       </dl>
     </div>
@@ -341,16 +355,16 @@
     <div class="container">
       <header class="section__head">
         <p class="section__eyebrow reveal"><span class="section__index">03</span>Technical Skills</p>
-        <h2 class="section__title section__title--display reveal" id="skills-title">Engineering across the stack.<br><span class="text-grad">Built with purpose.</span></h2>
+        <h2 class="section__title section__title--display reveal" id="skills-title">Engineering across the stack.<br><span class="text-grad">What I know.</span></h2>
         <p class="section__lead reveal">
-          From backend systems and data architecture to responsive interfaces and reliable software delivery.
+          The technical knowledge I bring to software: backend services, responsive frontends, and the data stores that support them.
         </p>
       </header>
 
-      <!-- ✏️ EDIT: five capability cards — backend leads the bento grid -->
+      <!-- ✏️ EDIT: four capability cards — backend leads the bento grid -->
       <div class="skill-bento">
 
-        <!-- 01 · Backend Engineering — primary focus -->
+        <!-- 01 · Backend Development — primary focus -->
         <article class="skill-card skill-card--backend reveal">
           <span class="skill-card__index" aria-hidden="true">01</span>
           <header class="skill-card__head">
@@ -361,10 +375,10 @@
             </span>
             <div class="skill-card__heading">
               <p class="skill-card__kicker">Primary focus</p>
-              <h3 class="skill-card__title">Backend Engineering</h3>
+              <h3 class="skill-card__title">Backend Development</h3>
             </div>
           </header>
-          <p class="skill-card__desc">Building reliable services, secure APIs, and maintainable backend systems.</p>
+          <p class="skill-card__desc">Building services, secure APIs, and maintainable server-side systems.</p>
           <div class="skill-card__groups">
             <div class="skill-card__group">
               <p class="skill-card__label">Core technologies</p>
@@ -436,7 +450,7 @@
               </ul>
             </div>
             <div class="skill-card__group">
-              <p class="skill-card__label">Practices</p>
+              <p class="skill-card__label">Capabilities</p>
               <ul class="chips">
                 <li class="chip chip--text"><span>Responsive Design</span></li>
                 <li class="chip chip--text"><span>Accessible Interfaces</span></li>
@@ -446,7 +460,7 @@
           </div>
         </article>
 
-        <!-- 03 · Database Engineering -->
+        <!-- 03 · Databases -->
         <article class="skill-card skill-card--database reveal">
           <span class="skill-card__index" aria-hidden="true">03</span>
           <header class="skill-card__head">
@@ -455,30 +469,30 @@
                 <ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
               </svg>
             </span>
-            <h3 class="skill-card__title">Database Engineering</h3>
+            <h3 class="skill-card__title">Databases</h3>
           </header>
-          <p class="skill-card__desc">Designing relational and document data models with reliable data access.</p>
+          <p class="skill-card__desc">Working with relational and document databases, from data modeling to data access.</p>
           <div class="skill-card__groups">
             <div class="skill-card__group">
-              <p class="skill-card__label">Core technologies</p>
+              <p class="skill-card__label">Databases</p>
               <ul class="chips">
                 <li class="chip"><img src="assets/img/icons/sqlserver.svg" alt="" width="16" height="16" loading="lazy"><span>SQL Server</span></li>
+                <li class="chip"><img src="assets/img/icons/postgresql.svg" alt="" width="16" height="16" loading="lazy"><span>PostgreSQL</span></li>
+                <li class="chip"><img src="assets/img/icons/mongodb.svg" alt="" width="16" height="16" loading="lazy"><span>MongoDB</span></li>
+                <li class="chip"><img src="assets/img/icons/sqlite.svg" alt="" width="16" height="16" loading="lazy"><span>SQLite</span></li>
+              </ul>
+            </div>
+            <div class="skill-card__group">
+              <p class="skill-card__label">Data access &amp; querying</p>
+              <ul class="chips">
+                <li class="chip"><img src="assets/img/icons/efcore.svg" alt="" width="16" height="16" loading="lazy"><span>Entity Framework Core</span></li>
+                <li class="chip"><img src="assets/img/icons/adonet.svg" alt="" width="16" height="16" loading="lazy"><span>ADO.NET</span></li>
                 <li class="chip">
                   <svg class="chip__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M7 9.5 9.8 12 7 14.5"/><path d="M12.5 15h4.5"/>
                   </svg>
                   <span>T-SQL</span>
                 </li>
-                <li class="chip"><img src="assets/img/icons/postgresql.svg" alt="" width="16" height="16" loading="lazy"><span>PostgreSQL</span></li>
-                <li class="chip"><img src="assets/img/icons/mongodb.svg" alt="" width="16" height="16" loading="lazy"><span>MongoDB</span></li>
-                <li class="chip"><img src="assets/img/icons/sqlite.svg" alt="" width="16" height="16" loading="lazy"><span>SQLite</span></li>
-                <li class="chip"><img src="assets/img/icons/efcore.svg" alt="" width="16" height="16" loading="lazy"><span>Entity Framework Core</span></li>
-                <li class="chip"><img src="assets/img/icons/adonet.svg" alt="" width="16" height="16" loading="lazy"><span>ADO.NET</span></li>
-              </ul>
-            </div>
-            <div class="skill-card__group">
-              <p class="skill-card__label">Fundamentals</p>
-              <ul class="chips">
                 <li class="chip"><img src="assets/img/icons/redis.svg" alt="" width="16" height="16" loading="lazy"><span>Redis</span></li>
               </ul>
             </div>
@@ -486,82 +500,28 @@
           <p class="skill-card__note">Redis is used at a foundational level — caching concepts and basic usage.</p>
         </article>
 
-        <!-- 04 · Software Architecture & Quality -->
-        <article class="skill-card skill-card--architecture reveal">
+        <!-- 04 · Mobile Development -->
+        <article class="skill-card skill-card--mobile reveal">
           <span class="skill-card__index" aria-hidden="true">04</span>
           <header class="skill-card__head">
             <span class="skill-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>
+                <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>
               </svg>
             </span>
-            <h3 class="skill-card__title">Software Architecture &amp; Quality</h3>
+            <h3 class="skill-card__title">Mobile Development</h3>
           </header>
-          <p class="skill-card__desc">Applying engineering principles that keep software understandable, testable, and maintainable.</p>
+          <p class="skill-card__desc">Developing mobile application fundamentals with React Native and Expo.</p>
           <div class="skill-card__groups">
             <div class="skill-card__group">
-              <p class="skill-card__label">Architecture &amp; design</p>
+              <p class="skill-card__label">Currently exploring</p>
               <ul class="chips">
-                <li class="chip chip--text"><span>Object-Oriented Programming</span></li>
-                <li class="chip chip--text"><span>SOLID Principles</span></li>
-                <li class="chip chip--text"><span>Layered Architecture</span></li>
-                <li class="chip chip--text"><span>Clean Architecture Fundamentals</span></li>
-                <li class="chip chip--text"><span>Dependency Injection</span></li>
-                <li class="chip chip--text"><span>Design Patterns</span></li>
-                <li class="chip chip--text"><span>Separation of Concerns</span></li>
-              </ul>
-            </div>
-            <div class="skill-card__group">
-              <p class="skill-card__label">Quality &amp; testing</p>
-              <ul class="chips">
-                <li class="chip"><img src="assets/img/icons/nunit.png" alt="" width="16" height="16" loading="lazy"><span>NUnit</span></li>
-                <li class="chip"><img src="assets/img/icons/postman.svg" alt="" width="16" height="16" loading="lazy"><span>Postman</span></li>
-                <li class="chip chip--text"><span>Unit Testing Fundamentals</span></li>
-                <li class="chip chip--text"><span>API Testing</span></li>
-                <li class="chip chip--text"><span>Debugging</span></li>
-                <li class="chip chip--text"><span>Code Quality</span></li>
-                <li class="chip chip--text"><span>Basic Test Organization</span></li>
+                <li class="chip chip--text"><span>Mobile Application Fundamentals</span></li>
+                <li class="chip"><img src="assets/img/icons/reactnative.svg" alt="" width="16" height="16" loading="lazy"><span>React Native</span></li>
+                <li class="chip"><img src="assets/img/icons/expo.svg" alt="" width="16" height="16" loading="lazy"><span>Expo</span></li>
               </ul>
             </div>
           </div>
-        </article>
-
-        <!-- 05 · DevOps & Developer Tools -->
-        <article class="skill-card skill-card--devops reveal">
-          <span class="skill-card__index" aria-hidden="true">05</span>
-          <header class="skill-card__head">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.7 6.3a4 4 0 0 0 5 5L15 16l-3.5 3.5a2.1 2.1 0 0 1-3-3L12 13"/><path d="M6.5 8.5 9 6 5.5 2.5 3 5l3.5 3.5Z"/>
-              </svg>
-            </span>
-            <h3 class="skill-card__title">DevOps &amp; Developer Tools</h3>
-          </header>
-          <p class="skill-card__desc">Using development tools and infrastructure fundamentals to support reliable delivery.</p>
-          <div class="skill-card__groups">
-            <div class="skill-card__group">
-              <p class="skill-card__label">Core tools</p>
-              <ul class="chips">
-                <li class="chip"><img src="assets/img/icons/git.svg" alt="" width="16" height="16" loading="lazy"><span>Git</span></li>
-                <li class="chip"><img src="assets/img/icons/github.svg" alt="" width="16" height="16" loading="lazy"><span>GitHub</span></li>
-                <li class="chip"><img src="assets/img/icons/github-actions.svg" alt="" width="16" height="16" loading="lazy"><span>GitHub Actions</span></li>
-                <li class="chip"><img src="assets/img/icons/powershell.svg" alt="" width="16" height="16" loading="lazy"><span>PowerShell</span></li>
-                <li class="chip"><img src="assets/img/icons/visualstudio.svg" alt="" width="16" height="16" loading="lazy"><span>Visual Studio</span></li>
-                <li class="chip"><img src="assets/img/icons/vscode.svg" alt="" width="16" height="16" loading="lazy"><span>Visual Studio Code</span></li>
-              </ul>
-            </div>
-            <div class="skill-card__group">
-              <p class="skill-card__label">Fundamentals</p>
-              <ul class="chips">
-                <li class="chip"><img src="assets/img/icons/docker.svg" alt="" width="16" height="16" loading="lazy"><span>Docker</span></li>
-                <li class="chip chip--text"><span>Docker Compose</span></li>
-                <li class="chip"><img src="assets/img/icons/kubernetes.svg" alt="" width="16" height="16" loading="lazy"><span>Kubernetes Fundamentals</span></li>
-                <li class="chip"><img src="assets/img/icons/linux.svg" alt="" width="16" height="16" loading="lazy"><span>Linux Basics</span></li>
-                <li class="chip chip--text"><span>CI/CD Fundamentals</span></li>
-              </ul>
-            </div>
-          </div>
-          <p class="skill-card__note">Docker, Kubernetes, and CI/CD are at a fundamentals level — containerization, multi-container environments, and introductory pipeline concepts. GitHub Actions covers CI/CD workflow fundamentals.</p>
         </article>
 
       </div>
@@ -573,9 +533,9 @@
     <div class="container">
       <header class="section__head">
         <p class="section__eyebrow reveal"><span class="section__index">04</span>Tech Stack</p>
-        <h2 class="section__title section__title--display reveal" id="stack-title">Tech Stack</h2>
+        <h2 class="section__title section__title--display reveal" id="stack-title">Built for connected systems.<br><span class="text-grad">One ecosystem at a time.</span></h2>
         <p class="section__lead reveal">
-          The technologies and ecosystems I use to build complete web applications.
+          What I build with — how the .NET ecosystem and the MERN and MEAN stacks fit together, from runtime and framework to data store and interface.
         </p>
       </header>
 
@@ -847,11 +807,11 @@
   <section class="section section--practices" id="practices" data-cnt="5" aria-labelledby="practices-title">
     <div class="container">
       <header class="section__head">
-        <p class="section__eyebrow reveal"><span class="section__index">05</span>Engineering</p>
+        <p class="section__eyebrow reveal"><span class="section__index">05</span>Engineering Practices</p>
         <h2 class="section__title section__title--display reveal" id="practices-title">Engineering with clarity.<br><span class="text-grad">Built to evolve.</span></h2>
         <p class="section__lead reveal">
-          I focus on clear architecture, reliable APIs, and maintainable code—building software
-          that remains understandable as it grows.
+          How I engineer: clear architecture, deliberate API design, and maintainable practices
+          that keep software understandable as it grows.
         </p>
       </header>
 
@@ -866,14 +826,15 @@
             </span>
             <div class="practice-card__heading">
               <span class="practice-card__index" aria-hidden="true">01</span>
-              <h3 class="practice-card__title">Software Design</h3>
+              <h3 class="practice-card__title">Design Principles</h3>
             </div>
           </header>
           <ul class="practice-card__list">
             <li>SOLID Principles</li>
-            <li>OOP</li>
+            <li>Object-Oriented Programming</li>
             <li>Separation of Concerns</li>
             <li>Design Patterns</li>
+            <li>Code Quality &amp; Readability</li>
           </ul>
         </article>
 
@@ -886,13 +847,15 @@
             </span>
             <div class="practice-card__heading">
               <span class="practice-card__index" aria-hidden="true">02</span>
-              <h3 class="practice-card__title">Application Architecture</h3>
+              <h3 class="practice-card__title">Architecture &amp; Data</h3>
             </div>
           </header>
           <ul class="practice-card__list">
             <li>Layered Architecture</li>
             <li>Clean Architecture Fundamentals</li>
             <li>Dependency Injection</li>
+            <li>Relational &amp; document data modeling</li>
+            <li>Schema design</li>
           </ul>
         </article>
 
@@ -905,14 +868,16 @@
             </span>
             <div class="practice-card__heading">
               <span class="practice-card__index" aria-hidden="true">03</span>
-              <h3 class="practice-card__title">Backend Engineering</h3>
+              <h3 class="practice-card__title">API Design &amp; Security</h3>
             </div>
           </header>
           <ul class="practice-card__list">
-            <li>RESTful APIs</li>
-            <li>Authentication &amp; Authorization</li>
-            <li>API Versioning</li>
-            <li>SignalR</li>
+            <li>RESTful API design</li>
+            <li>API versioning</li>
+            <li>Authentication &amp; authorization</li>
+            <li>JWT &amp; refresh token workflows</li>
+            <li>Role-based access control</li>
+            <li>Secure API practices &amp; OWASP awareness</li>
           </ul>
         </article>
 
@@ -925,14 +890,15 @@
             </span>
             <div class="practice-card__heading">
               <span class="practice-card__index" aria-hidden="true">04</span>
-              <h3 class="practice-card__title">Quality &amp; Security</h3>
+              <h3 class="practice-card__title">Testing &amp; Delivery</h3>
             </div>
           </header>
           <ul class="practice-card__list">
-            <li>Secure API Practices</li>
-            <li>OWASP Awareness</li>
-            <li>Unit Testing Fundamentals</li>
+            <li>Unit testing fundamentals (NUnit)</li>
+            <li>API testing (Postman)</li>
             <li>Debugging</li>
+            <li>Git version control</li>
+            <li>CI/CD fundamentals with GitHub Actions</li>
           </ul>
         </article>
 
@@ -947,7 +913,7 @@
         <p class="section__eyebrow reveal"><span class="section__index">06</span>Professional Skills</p>
         <h2 class="section__title section__title--display reveal" id="professional-title">Professional Skills</h2>
         <p class="section__lead reveal">
-          Engineering habits that shape how I think, communicate, collaborate, and build.
+          How I work — the habits that shape how I think, communicate, collaborate, and build.
         </p>
       </header>
 
@@ -1174,30 +1140,33 @@
           <p class="section__lead">
             Open to software engineering opportunities and technical conversations around backend systems, full-stack development, and building reliable applications.
           </p>
-          <p class="contact__meta">Status — open to collaboration</p>
+          <div class="contact__email-row">
+            <!-- ✏️ EDIT: your real email address -->
+            <a class="contact__email" id="contact-email" href="mailto:eng.mo7amed.yaser@gmail.com">eng.mo7amed.yaser@gmail.com</a>
+            <button class="btn btn--ghost contact__copy" type="button" data-copy="eng.mo7amed.yaser@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+              <span data-copy-label aria-live="polite">Copy email</span>
+            </button>
+          </div>
+          <p class="contact__meta">Status — open to opportunities</p>
         </div>
 
         <div class="contact__panel">
         <div class="contact__actions">
-          <!-- ✏️ EDIT: your real email address -->
           <a class="btn btn--primary" href="mailto:eng.mo7amed.yaser@gmail.com">Email me</a>
-          <button class="btn btn--ghost" type="button" data-copy="eng.mo7amed.yaser@gmail.com">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
-            <span data-copy-label aria-live="polite">Copy email</span>
-          </button>
         </div>
 
         <!-- ✏️ EDIT: your real profile links -->
         <ul class="contact__links">
           <li>
             <a class="contact__link" href="https://github.com/Eng-Mohamed-Yaser" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
+              <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.3 1.19-3.1-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
             </a>
           </li>
           <li>
             <a class="contact__link" href="https://www.linkedin.com/in/mohamed-yasser-1160b7308" target="_blank" rel="noopener noreferrer">
-              <span>LinkedIn</span>
+              <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.71h.05c.53-.95 1.83-1.96 3.76-1.96 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.68c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.19 1.47-2.19 3v5.78h-4V9Z"/></svg>
             </a>
           </li>
@@ -1208,8 +1177,8 @@
             </a>
           </li>
           <li>
-            <a class="contact__link" href="assets/files/Mohamed-Yasser-FullStack-Developer-CV.pdf" download="Mohamed-Yasser-FullStack-Developer-CV.pdf" type="application/pdf" aria-label="Download CV — Mohamed Yasser (PDF)">
-              <span>Download CV</span>
+            <a class="contact__link contact__link--cv" href="assets/files/Mohamed-Yasser-FullStack-Developer-CV.pdf" download="Mohamed-Yasser-FullStack-Developer-CV.pdf" type="application/pdf" aria-label="Download CV, PDF — Mohamed Yasser">
+              <span class="contact__link-label">Download CV <span class="file-badge" aria-hidden="true">PDF</span></span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></svg>
             </a>
           </li>
@@ -1244,7 +1213,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Technical Skills</a></li>
         <li><a href="#stack">Tech Stack</a></li>
-        <li><a href="#practices">Engineering</a></li>
+        <li><a href="#practices">Engineering Practices</a></li>
         <li><a href="#professional">Professional Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -1257,13 +1226,13 @@
         <li>
           <a href="https://github.com/Eng-Mohamed-Yaser" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.74-1.56-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.3 1.19-3.1-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.6.23 2.78.11 3.07.74.81 1.19 1.85 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-            <span>GitHub</span>
+            <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
           </a>
         </li>
         <li>
           <a href="https://www.linkedin.com/in/mohamed-yasser-1160b7308" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.71h.05c.53-.95 1.83-1.96 3.76-1.96 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.68c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.19 1.47-2.19 3v5.78h-4V9Z"/></svg>
-            <span>LinkedIn</span>
+            <span>LinkedIn<span class="sr-only"> (opens in a new tab)</span></span>
           </a>
         </li>
         <li>
@@ -1273,9 +1242,9 @@
           </a>
         </li>
         <li>
-          <a href="assets/files/Mohamed-Yasser-FullStack-Developer-CV.pdf" download="Mohamed-Yasser-FullStack-Developer-CV.pdf" type="application/pdf" aria-label="Download CV — Mohamed Yasser (PDF)">
+          <a href="assets/files/Mohamed-Yasser-FullStack-Developer-CV.pdf" download="Mohamed-Yasser-FullStack-Developer-CV.pdf" type="application/pdf" aria-label="Download CV, PDF — Mohamed Yasser">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9.5 14.5 2.5 2.5 2.5-2.5"/></svg>
-            <span>Download CV</span>
+            <span class="contact__link-label">Download CV</span>
           </a>
         </li>
       </ul>
@@ -1289,6 +1258,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=14" defer></script>
+<script src="assets/js/main.js?v=15" defer></script>
 </body>
 </html>

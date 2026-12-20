@@ -56,10 +56,73 @@
   });
 
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__link'));
+  var subLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__sublink'));
   navLinks.forEach(function (link) {
     /* Close the mobile menu after choosing a destination */
     link.addEventListener('click', function () { setMenu(false); });
   });
+
+  /* ── Skills secondary navigation ──────────────────────────────
+     Desktop: a disclosure dropdown opened by hover, focus or the
+     chevron button. Mobile: the same list renders inline beneath
+     the Skills link inside the open menu. */
+  var skillsItem = document.querySelector('.nav__item--skills');
+  var subToggle = document.querySelector('.nav__sub-toggle');
+  var subMenu = document.getElementById('skills-menu');
+  var hoverQuery = window.matchMedia('(hover: hover)');
+  var desktopNav = window.matchMedia('(min-width: 701px)');
+
+  function setSubOpen(open) {
+    if (!skillsItem || !subToggle) return;
+    skillsItem.classList.toggle('is-open', open);
+    subToggle.setAttribute('aria-expanded', String(open));
+    subToggle.setAttribute('aria-label', open ? 'Hide skills sections' : 'Show skills sections');
+  }
+
+  if (skillsItem && subToggle && subMenu) {
+    subToggle.addEventListener('click', function () {
+      setSubOpen(!skillsItem.classList.contains('is-open'));
+    });
+
+    skillsItem.addEventListener('mouseenter', function () {
+      if (desktopNav.matches && hoverQuery.matches) setSubOpen(true);
+    });
+
+    skillsItem.addEventListener('mouseleave', function () {
+      if (!desktopNav.matches) return;
+      if (skillsItem.contains(document.activeElement)) return;
+      setSubOpen(false);
+    });
+
+    skillsItem.addEventListener('focusin', function () {
+      if (desktopNav.matches) setSubOpen(true);
+    });
+
+    skillsItem.addEventListener('focusout', function (event) {
+      if (!desktopNav.matches) return;
+      if (event.relatedTarget && skillsItem.contains(event.relatedTarget)) return;
+      if (hoverQuery.matches && skillsItem.matches(':hover')) return;
+      setSubOpen(false);
+    });
+
+    subMenu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) {
+        setSubOpen(false);
+        setMenu(false);
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!skillsItem.contains(event.target)) setSubOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!desktopNav.matches || event.key !== 'Escape') return;
+      if (!skillsItem.classList.contains('is-open')) return;
+      setSubOpen(false);
+      if (skillsItem.contains(document.activeElement)) subToggle.focus();
+    });
+  }
 
   /* ── Reveal on scroll ──────────────────────────────────────── */
   var revealables = document.querySelectorAll('.reveal');
@@ -166,9 +229,24 @@
   /* ── Active section → nav state + 01/09 counter ────────────── */
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-cnt]'));
   var counterEl = document.getElementById('counter-current');
+  var counterTotalEl = document.getElementById('counter-total');
   var counterBox = counterEl ? counterEl.closest('.counter') : null;
   var indicator = document.getElementById('nav-indicator');
   var narrowNav = window.matchMedia('(max-width: 700px)');
+
+  /* The total is derived from the tracked regions, so the readout can never
+     drift from the actual page structure. */
+  if (counterTotalEl && sections.length) {
+    var total = String(sections.length);
+    counterTotalEl.textContent = total.length < 2 ? '0' + total : total;
+  }
+
+  var SUB_FOR = {
+    skills: '#skills',
+    stack: '#stack',
+    practices: '#practices',
+    professional: '#professional'
+  };
 
   /* The section readout belongs to the journey, not the destination:
      fade it out while the footer is on screen and restore it on the way back. */
@@ -212,10 +290,18 @@
       indicator.classList.remove('is-ready');
       return;
     }
-    indicator.style.width = link.offsetWidth + 'px';
-    indicator.style.height = link.offsetHeight + 'px';
+    /* Skills owns a chevron button beside its link, so the active pill wraps
+       the whole compound control rather than clipping the chevron. */
+    var pill = link.closest('.nav__skills') || link;
+    var nav = indicator.offsetParent || indicator.parentElement;
+    if (!nav) return;
+    var pillRect = pill.getBoundingClientRect();
+    var navRect = nav.getBoundingClientRect();
+    indicator.style.width = pillRect.width + 'px';
+    indicator.style.height = pillRect.height + 'px';
     indicator.style.transform =
-      'translate3d(' + link.offsetLeft + 'px,' + link.offsetTop + 'px,0)';
+      'translate3d(' + (pillRect.left - navRect.left - nav.clientLeft) + 'px,' +
+      (pillRect.top - navRect.top - nav.clientTop) + 'px,0)';
     indicator.classList.add('is-ready');
   }
 
@@ -255,6 +341,16 @@
       else link.removeAttribute('aria-current');
       if (on) activeLink = link;
     });
+
+    /* Secondary Skills links track their own section independently. */
+    var subHref = SUB_FOR[current.id] || null;
+    subLinks.forEach(function (link) {
+      var on = !!subHref && link.getAttribute('href') === subHref;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+
     updateIndicator(activeLink);
   }
 
@@ -298,6 +394,7 @@
     if (resizeTimer) window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
       if (!narrowNav.matches) setMenu(false);
+      if (!desktopNav.matches) setSubOpen(false);
       paintStars();
       measure();
       activeSectionId = null;
@@ -343,46 +440,71 @@
   if (copyBtn) {
     var copyLabel = copyBtn.querySelector('[data-copy-label]');
     var original = copyLabel ? copyLabel.textContent : 'Copy email';
+    var emailEl = document.getElementById('contact-email');
+    var copyResetTimer = null;
+
+    var say = function (text, copied) {
+      copyBtn.classList.toggle('is-copied', !!copied);
+      if (!copyLabel) return;
+      if (copyResetTimer) window.clearTimeout(copyResetTimer);
+      copyLabel.textContent = text;
+      copyResetTimer = window.setTimeout(function () {
+        copyLabel.textContent = original;
+        copyBtn.classList.remove('is-copied');
+        copyResetTimer = null;
+      }, copied ? 2600 : 5000);
+    };
+
+    /* Select the visible address so the visitor can finish with Ctrl/Cmd+C. */
+    var selectEmail = function () {
+      if (!emailEl) return false;
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(emailEl);
+        var selection = window.getSelection();
+        if (!selection) return false;
+        selection.removeAllRanges();
+        selection.addRange(range);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    };
+
+    var done = function () { say('Copied ✓', true); };
 
     copyBtn.addEventListener('click', function () {
       var value = copyBtn.getAttribute('data-copy') || '';
-      var resetTimer = null;
 
-      var say = function (text) {
-        if (!copyLabel) return;
-        if (resetTimer) window.clearTimeout(resetTimer);
-        copyLabel.textContent = text;
-        resetTimer = window.setTimeout(function () {
-          copyLabel.textContent = original;
-          copyBtn.classList.remove('is-copied');
-          resetTimer = null;
-        }, 2600);
-      };
-
-      var done = function () {
-        copyBtn.classList.add('is-copied');
-        say('Copied ✓');
-      };
       var fallback = function () {
+        var legacyOk = false;
         var temp = document.createElement('textarea');
         temp.value = value;
         temp.setAttribute('readonly', '');
+        temp.setAttribute('aria-hidden', 'true');
         temp.style.position = 'fixed';
+        temp.style.top = '0';
+        temp.style.left = '-9999px';
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        try {
-          if (document.execCommand('copy')) done();
-          else say('Select the email above');
-        } catch (err) {
-          say('Select the email above');
-        }
+        try { legacyOk = document.execCommand('copy'); } catch (err) { legacyOk = false; }
         document.body.removeChild(temp);
+
+        if (legacyOk) { done(); return; }
+
+        var selected = selectEmail();
+        if (selected) say('Copy failed — email selected', false);
+        else say('Copy failed — select the email', false);
         copyBtn.focus({ preventScroll: true });
       };
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done).catch(fallback);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          navigator.clipboard.writeText(value).then(done, fallback);
+        } catch (err) {
+          fallback();
+        }
       } else {
         fallback();
       }
