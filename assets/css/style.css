@@ -507,56 +507,9 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
   pointer-events: none;
 }
 
-/* Localized ambient atmosphere around the desktop pill. The ellipses are
-   sized around the pill's footprint (~610px wide) and fade to transparent
-   well before the viewport edges, so no full-width glow band can form.
-   The layer box reaches ~120px above and ~190px below the header so every
-   radial reaches zero inside it: nothing is clipped mid-gradient, which is
-   what previously left a straight horizontal edge below the glow. */
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: -120px 0 -190px;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    /* Soft shaded region above and below the pill, sized to the pill. The
-       pill sits close to the top edge, so the upper shade peaks just behind
-       its top border and holds density across the visible band above it. */
-    radial-gradient(min(380px, 46vw) 74px at 50% 32%,
-      rgba(1, 4, 12, .72) 0%,
-      rgba(1, 4, 12, .64) 44%,
-      rgba(1, 4, 12, .44) 68%,
-      rgba(1, 4, 12, .16) 86%,
-      rgba(1, 4, 12, 0) 100%),
-    radial-gradient(min(380px, 46vw) 86px at 50% 55%,
-      rgba(1, 4, 12, .58) 0%,
-      rgba(1, 4, 12, .4) 56%,
-      rgba(1, 4, 12, .14) 84%,
-      rgba(1, 4, 12, 0) 100%),
-    /* Blue atmospheric pool: kept low and snug to the pill, easing steadily
-       from the centre out (no flat shelf) so it tints the haze around the
-       pill instead of reading as a separate glowing shape. */
-    radial-gradient(min(300px, 42vw) 76px at 50% 42%,
-      rgba(47, 107, 255, .2) 0%,
-      rgba(47, 107, 255, .165) 28%,
-      rgba(47, 107, 255, .12) 50%,
-      rgba(47, 107, 255, .07) 70%,
-      rgba(47, 107, 255, .03) 85%,
-      rgba(47, 107, 255, .008) 94%,
-      rgba(47, 107, 255, 0) 100%),
-    /* Barely-there violet drift on the left shoulder. */
-    radial-gradient(150px 56px at 38% 40%,
-      rgba(124, 92, 255, .06) 0%,
-      rgba(124, 92, 255, .03) 45%,
-      rgba(124, 92, 255, .008) 78%,
-      rgba(124, 92, 255, 0) 100%),
-    /* Faint ice highlight near the pill's upper-left edge. */
-    radial-gradient(190px 48px at 42% 32%,
-      rgba(143, 180, 255, .055) 0%,
-      rgba(143, 180, 255, .018) 55%,
-      rgba(143, 180, 255, 0) 100%);
-}
+/* No external lighting layer: the ambient depth around the pill comes only
+   from the neutral shadows on .nav itself. Anything painted behind the header
+   (gradients, glows) showed up as a separate blue halo over the hero. */
 
 .nav {
   position: relative;
@@ -575,10 +528,13 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
   background: linear-gradient(180deg, rgba(22, 36, 66, .64) 0%, rgba(12, 21, 40, .72) 48%, rgba(6, 11, 24, .82) 100%);
   -webkit-backdrop-filter: blur(4px) saturate(112%);
   backdrop-filter: blur(4px) saturate(112%);
-  /* Contact shadow → soft cast shadow → upper and lower ambient depth →
-     blue-tinted reflection, with an inset top highlight for the glass edge.
-     The upper shadows are deliberately denser than the lower ones so the
-     region above the pill shades at least as deeply as the region below. */
+  /* Contact shadow, soft cast shadow, upper and lower ambient depth: all
+     neutral navy/black so the surroundings keep the cosmic background's own
+     colour. The upper shadows are deliberately denser than the lower ones so
+     the region above the pill shades at least as deeply as the region below.
+     One tight blue layer (12px blur, -5px spread) plus the blue-tinted border
+     and inset highlights carry the ORBIT accent as an edge reflection only:
+     it fades out within a few pixels and never reads as a halo. */
   box-shadow:
     0 1px 2px rgba(1, 4, 10, .68),
     0 8px 18px -6px rgba(2, 6, 15, .64),
@@ -586,8 +542,7 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
     0 -20px 40px -12px rgba(3, 10, 28, .58),
     0 10px 22px -12px rgba(1, 4, 12, .51),
     0 27px 50px -18px rgba(1, 4, 12, .69),
-    0 16px 36px -14px rgba(47, 107, 255, .56),
-    0 0 24px -6px rgba(47, 107, 255, .24),
+    0 0 12px -5px rgba(47, 107, 255, .32),
     inset 0 1px 0 rgba(205, 222, 255, .26),
     inset 0 -1px 0 rgba(120, 150, 220, .08),
     inset 0 0 0 1px rgba(180, 205, 255, .03);
@@ -634,8 +589,7 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
     0 -20px 40px -12px rgba(3, 10, 28, .6),
     0 10px 22px -12px rgba(1, 4, 12, .53),
     0 29px 54px -18px rgba(1, 4, 12, .72),
-    0 18px 40px -14px rgba(47, 107, 255, .58),
-    0 0 26px -6px rgba(47, 107, 255, .26),
+    0 0 12px -5px rgba(47, 107, 255, .36),
     inset 0 1px 0 rgba(205, 222, 255, .3),
     inset 0 -1px 0 rgba(120, 150, 220, .08),
     inset 0 0 0 1px rgba(180, 205, 255, .03);
@@ -4043,31 +3997,10 @@ html:not(.js) .nav__toggle { display: none; }
   /* ── Navigation: compact pill, glass menu, touch-sized active rows ── */
   .site-header { inset: 14px 0 auto; }
 
-  /* Mobile keeps the atmosphere compact and local to the bar: a small blue
-     reflection plus a faint dark halo, all fading to zero inside the box and
-     before the viewport side edges, so no desktop-width field or band appears.
-     Soft layered shadows + a defined top edge give an Android-style floating
-     glass bar without increasing its height or footprint. */
-  .site-header::before {
-    display: block;
-    inset: -36px 0 -54px;
-    background:
-      radial-gradient(min(170px, 46vw) 30px at 50% 30%,
-        rgba(1, 4, 12, .5) 0%,
-        rgba(1, 4, 12, .3) 52%,
-        rgba(1, 4, 12, 0) 100%),
-      radial-gradient(min(170px, 46vw) 40px at 50% 62%,
-        rgba(1, 4, 12, .4) 0%,
-        rgba(1, 4, 12, .22) 55%,
-        rgba(1, 4, 12, 0) 100%),
-      radial-gradient(min(150px, 42vw) 34px at 50% 48%,
-        rgba(47, 107, 255, .22) 0%,
-        rgba(47, 107, 255, .15) 32%,
-        rgba(47, 107, 255, .07) 64%,
-        rgba(47, 107, 255, .015) 86%,
-        rgba(47, 107, 255, 0) 100%);
-  }
-
+  /* Mobile elevation stays local to the bar: neutral navy/black shadows for
+     the Android-style floating glass, plus a tight blue edge reflection (the
+     same idea as the desktop pill, slightly smaller). No external lighting
+     layer, so nothing tints the content around the bar. */
   .nav {
     padding: 4px 6px 4px 12px;
     gap: 10px;
@@ -4082,7 +4015,7 @@ html:not(.js) .nav__toggle { display: none; }
       0 -20px 36px -10px rgba(3, 10, 28, .66),
       0 11px 26px -8px rgba(1, 4, 12, .66),
       0 0 18px -4px rgba(3, 9, 24, .52),
-      0 13px 26px -10px rgba(47, 107, 255, .47),
+      0 0 10px -4px rgba(47, 107, 255, .34),
       inset 0 1px 0 rgba(200, 220, 255, .24),
       inset 0 -1px 0 rgba(120, 150, 220, .07);
   }
@@ -4097,7 +4030,7 @@ html:not(.js) .nav__toggle { display: none; }
       0 -20px 36px -10px rgba(3, 10, 28, .68),
       0 11px 26px -8px rgba(1, 4, 12, .68),
       0 0 18px -4px rgba(3, 9, 24, .54),
-      0 13px 26px -10px rgba(47, 107, 255, .49),
+      0 0 10px -4px rgba(47, 107, 255, .36),
       inset 0 1px 0 rgba(200, 220, 255, .28),
       inset 0 -1px 0 rgba(120, 150, 220, .07);
   }
