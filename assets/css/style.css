@@ -1189,8 +1189,8 @@ img.is-broken { visibility: hidden; }
    portrait, while the near half and its travelling sphere pass in front of
    the torso. Both copies of a sphere share one animation, so only one is
    ever visible at a time.
-   Speed: 26s -> 23s (about 13% faster). The negative delays are scaled by the
-   same ratio so the phase relationship between both planets is unchanged. */
+   Speed: 23s -> 13.142857s (1.75x faster). The negative delays are divided by
+   the same factor so the phase relationship between both planets is unchanged. */
 .orbit {
   --persp: 940px;
   --planet-size: 10px;
@@ -1199,16 +1199,16 @@ img.is-broken { visibility: hidden; }
   --o1-dy: -10.5%;
   --o1-roll: -24deg;
   --o1-incl: 58deg;
-  --o1-dur: 23s;
-  --o1-delay: -3.54s;
+  --o1-dur: 13.142857s;
+  --o1-delay: -2.022857s;
   --o1-rest: 132deg;
   --o2-size: 105.6%;
   --o2-dx: 0%;
   --o2-dy: -8.8%;
   --o2-roll: 26deg;
   --o2-incl: 55deg;
-  --o2-dur: 23s;
-  --o2-delay: -2.43s;
+  --o2-dur: 13.142857s;
+  --o2-delay: -1.388571s;
   --o2-rest: 224deg;
   position: absolute;
   inset: -6% -16% -2%;
@@ -1427,8 +1427,11 @@ img.is-broken { visibility: hidden; }
   box-shadow:
     inset -.65px -.8px 1.1px #35465c66,
     inset .25px .3px .6px #f7faff59,
-    0 0 2px #e0e8f238,
-    0 0 4px #c2d3e51a;
+    /* Ambient halo: tight limb light, near bloom, then a faint wide falloff. */
+    0 0 2px #e6f0fda6,
+    0 0 5px #c2d8f580,
+    0 0 11px #9abbea66,
+    0 0 18px #7d9fdb3d;
 }
 
 .orbit__planet::before {
@@ -1447,8 +1450,10 @@ img.is-broken { visibility: hidden; }
   box-shadow:
     inset -.65px -.8px 1.1px #30415866,
     inset .25px .3px .6px #f4f8ff52,
-    0 0 2px #d9e5f233,
-    0 0 4px #b9cee51a;
+    0 0 2px #e2edfba1,
+    0 0 5px #bcd3f27a,
+    0 0 11px #92b4e561,
+    0 0 18px #789bd639;
 }
 
 .orbit__plane--two .orbit__planet::before {
@@ -3734,15 +3739,19 @@ html:not(.js) .nav__toggle { display: none; }
     box-shadow:
       inset -.55px -.65px .9px #35465c66,
       inset .2px .25px .5px #f7faff59,
-      0 0 1.5px #e0e8f233,
-      0 0 3px #c2d3e514;
+      0 0 1.8px #e6f0fd99,
+      0 0 4.5px #c2d8f573,
+      0 0 9px #9abbea59,
+      0 0 15px #7d9fdb33;
   }
   .orbit__plane--two .orbit__planet {
     box-shadow:
       inset -.55px -.65px .9px #30415866,
       inset .2px .25px .5px #f4f8ff52,
-      0 0 1.5px #d9e5f22e,
-      0 0 3px #b9cee514;
+      0 0 1.8px #e2edfb94,
+      0 0 4.5px #bcd3f26e,
+      0 0 9px #92b4e555,
+      0 0 15px #789bd630;
   }
   .hero__plate { inset: 6% -3% 0; }
   .hero__field { display: none; }
