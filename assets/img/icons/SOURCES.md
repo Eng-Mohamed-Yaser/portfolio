@@ -1,6 +1,6 @@
 # Local technology icons
 
-These 33 files are byte-for-byte copies of the artwork the portfolio previously loaded
+These 35 files are byte-for-byte copies of the artwork the portfolio previously loaded
 from public CDNs. `index.html` references every one with a relative path, so the page
 makes no third-party image requests.
 
@@ -39,6 +39,8 @@ makes no third-party image requests.
 | `powershell.svg` | `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/powershell/powershell-original.svg` |
 | `visualstudio.svg` | `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg` |
 | `vscode.svg` | `https://skillicons.dev/icons?i=vscode` |
+| `reactnative.svg` | `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactnative/reactnative-original.svg` |
+| `expo.svg` | `https://cdn.simpleicons.org/expo/FFFFFF` |
 
 The colour suffixes Simple Icons used in the URL (`/512BD4`, `/FFFFFF`, …) are baked into
 the saved SVG `fill` values, so each mark keeps the exact tone it had when it was fetched.
