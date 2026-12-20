@@ -507,6 +507,31 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
   pointer-events: none;
 }
 
+/* Localized ambient atmosphere around the desktop pill. The ellipses are
+   sized around the pill's footprint (~610px wide) and fade to transparent
+   well before the viewport edges, so no full-width glow band can form. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: -34px 0 -54px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(min(390px, 48vw) 92px at 50% 50%,
+      rgba(47, 107, 255, .34) 0%,
+      rgba(47, 107, 255, .26) 68%,
+      rgba(47, 107, 255, .13) 82%,
+      rgba(47, 107, 255, .05) 90%,
+      rgba(47, 107, 255, 0) 98%),
+    radial-gradient(190px 64px at 37% 40%,
+      rgba(124, 92, 255, .17) 0%,
+      rgba(124, 92, 255, .06) 55%,
+      rgba(124, 92, 255, 0) 100%),
+    radial-gradient(230px 44px at 42% 32%,
+      rgba(143, 180, 255, .12) 0%,
+      rgba(143, 180, 255, 0) 100%);
+}
+
 .nav {
   position: relative;
   isolation: isolate;
@@ -517,33 +542,67 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
   max-width: 100%;
   margin-inline: auto;
   padding: 5px 8px 5px 14px;
-  border: 1px solid #8fb4ff2b;
+  border: 1px solid rgba(151, 180, 255, .24);
   border-radius: 999px;
-  background: linear-gradient(180deg, #131f38f2, #070c19f5);
+  background: linear-gradient(180deg, rgba(22, 36, 66, .82) 0%, rgba(12, 21, 40, .86) 48%, rgba(6, 11, 24, .90) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  /* Contact shadow → soft cast shadow → ambient depth → blue-tinted
+     reflection, with an inset top highlight for the glass edge. */
   box-shadow:
-    0 20px 48px #02050c8c,
-    inset 0 1px 0 #b7caff17;
+    0 1px 2px rgba(1, 4, 10, .5),
+    0 8px 16px -6px rgba(2, 6, 15, .55),
+    0 22px 42px -16px rgba(1, 4, 12, .62),
+    0 14px 34px -15px rgba(47, 107, 255, .5),
+    0 0 22px -6px rgba(47, 107, 255, .2),
+    inset 0 1px 0 rgba(205, 222, 255, .26),
+    inset 0 -1px 0 rgba(120, 150, 220, .08),
+    inset 0 0 0 1px rgba(180, 205, 255, .03);
   pointer-events: auto;
   transition: background var(--t-base) var(--ease), border-color var(--t-base) var(--ease),
               box-shadow var(--t-base) var(--ease);
 }
 
+/* Surface reflection layered over the glass background, behind the content. */
 .nav::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(ellipse 60% 140% at 18% 0%, #8fb4ff1c, transparent 70%);
+  background:
+    linear-gradient(180deg, rgba(190, 212, 255, .15) 0%, rgba(160, 190, 255, .05) 26%, rgba(160, 190, 255, 0) 52%),
+    radial-gradient(ellipse 46% 150% at 14% 0%, rgba(143, 180, 255, .2), transparent 70%),
+    radial-gradient(ellipse 30% 120% at 88% 100%, rgba(124, 92, 255, .12), transparent 72%);
+  pointer-events: none;
+}
+
+/* Thin top-edge glint that tapers off toward the rounded ends. */
+.nav::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 12%;
+  right: 12%;
+  z-index: -1;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, rgba(205, 224, 255, .55) 30%, rgba(220, 233, 255, .65) 50%, rgba(205, 224, 255, .55) 70%, transparent);
   pointer-events: none;
 }
 
 .site-header.is-scrolled .nav {
-  border-color: #8fb4ff45;
-  background: linear-gradient(180deg, #172644fa, #070c19fc);
+  border-color: rgba(151, 180, 255, .3);
+  background: linear-gradient(180deg, rgba(26, 42, 74, .88) 0%, rgba(13, 23, 44, .91) 48%, rgba(7, 12, 26, .94) 100%);
   box-shadow:
-    0 22px 52px #02050ca6,
-    inset 0 1px 0 #b7caff24;
+    0 1px 2px rgba(1, 4, 10, .55),
+    0 8px 16px -6px rgba(2, 6, 15, .58),
+    0 24px 46px -16px rgba(1, 4, 12, .66),
+    0 16px 38px -15px rgba(47, 107, 255, .52),
+    0 0 24px -6px rgba(47, 107, 255, .22),
+    inset 0 1px 0 rgba(205, 222, 255, .3),
+    inset 0 -1px 0 rgba(120, 150, 220, .08),
+    inset 0 0 0 1px rgba(180, 205, 255, .03);
 }
 
 .nav__brand,
@@ -3947,7 +4006,53 @@ html:not(.js) .nav__toggle { display: none; }
 
   /* ── Navigation: compact pill, glass menu, touch-sized active rows ── */
   .site-header { inset: 14px 0 auto; }
-  .nav { padding: 4px 6px 4px 12px; gap: 10px; }
+
+  /* Mobile keeps the elevation local to its own surface: no desktop ambient
+     field. Soft layered shadows + a defined top edge give an Android-style
+     floating glass bar without increasing its height or footprint. */
+  .site-header::before { display: none; }
+
+  .nav {
+    padding: 4px 6px 4px 12px;
+    gap: 10px;
+    border-color: rgba(150, 180, 255, .2);
+    background: linear-gradient(180deg, rgba(19, 31, 58, .86) 0%, rgba(9, 16, 33, .90) 55%, rgba(6, 11, 24, .94) 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      0 1px 1.5px rgba(1, 4, 10, .55),
+      0 4px 8px -2px rgba(2, 6, 16, .45),
+      0 12px 24px -8px rgba(1, 4, 12, .55),
+      0 0 16px -4px rgba(3, 9, 24, .45),
+      0 10px 20px -10px rgba(47, 107, 255, .38),
+      inset 0 1px 0 rgba(200, 220, 255, .24),
+      inset 0 -1px 0 rgba(120, 150, 220, .07);
+  }
+
+  .site-header.is-scrolled .nav {
+    border-color: rgba(150, 180, 255, .26);
+    background: linear-gradient(180deg, rgba(23, 38, 68, .90) 0%, rgba(10, 18, 36, .94) 55%, rgba(6, 11, 24, .96) 100%);
+    box-shadow:
+      0 1px 1.5px rgba(1, 4, 10, .6),
+      0 4px 8px -2px rgba(2, 6, 16, .48),
+      0 12px 24px -8px rgba(1, 4, 12, .58),
+      0 0 16px -4px rgba(3, 9, 24, .48),
+      0 10px 20px -10px rgba(47, 107, 255, .4),
+      inset 0 1px 0 rgba(200, 220, 255, .28),
+      inset 0 -1px 0 rgba(120, 150, 220, .07);
+  }
+
+  .nav::before {
+    background:
+      linear-gradient(180deg, rgba(190, 212, 255, .14) 0%, rgba(160, 190, 255, .04) 30%, rgba(160, 190, 255, 0) 56%),
+      radial-gradient(ellipse 46% 150% at 14% 0%, rgba(143, 180, 255, .16), transparent 70%);
+  }
+
+  .nav::after {
+    left: 10%;
+    right: 10%;
+    background: linear-gradient(90deg, transparent, rgba(205, 224, 255, .5) 30%, rgba(220, 233, 255, .55) 50%, rgba(205, 224, 255, .5) 70%, transparent);
+  }
   .nav__brand { gap: 7px; }
   .nav__logo { height: 19px; }
   .nav__brand-text { font-size: 16px; }
