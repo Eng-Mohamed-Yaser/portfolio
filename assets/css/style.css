@@ -534,27 +534,27 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
       rgba(1, 4, 12, .4) 56%,
       rgba(1, 4, 12, .14) 84%,
       rgba(1, 4, 12, 0) 100%),
-    /* Blue atmospheric pool centered on the pill: narrower than before and
-       eased steadily from the centre out (no flat shelf), so it reads as
-       soft light around the pill instead of a wide horizontal strip. */
-    radial-gradient(min(380px, 46vw) 104px at 50% 40%,
-      rgba(47, 107, 255, .38) 0%,
-      rgba(47, 107, 255, .335) 24%,
-      rgba(47, 107, 255, .27) 46%,
-      rgba(47, 107, 255, .19) 66%,
-      rgba(47, 107, 255, .1) 82%,
-      rgba(47, 107, 255, .03) 93%,
+    /* Blue atmospheric pool: kept low and snug to the pill, easing steadily
+       from the centre out (no flat shelf) so it tints the haze around the
+       pill instead of reading as a separate glowing shape. */
+    radial-gradient(min(330px, 44vw) 86px at 50% 40%,
+      rgba(47, 107, 255, .24) 0%,
+      rgba(47, 107, 255, .2) 28%,
+      rgba(47, 107, 255, .15) 50%,
+      rgba(47, 107, 255, .09) 70%,
+      rgba(47, 107, 255, .04) 85%,
+      rgba(47, 107, 255, .01) 94%,
       rgba(47, 107, 255, 0) 100%),
-    /* Very subtle violet drift on the left shoulder. */
-    radial-gradient(180px 68px at 38% 40%,
-      rgba(124, 92, 255, .14) 0%,
-      rgba(124, 92, 255, .07) 40%,
-      rgba(124, 92, 255, .02) 74%,
+    /* Barely-there violet drift on the left shoulder. */
+    radial-gradient(160px 60px at 38% 40%,
+      rgba(124, 92, 255, .07) 0%,
+      rgba(124, 92, 255, .035) 45%,
+      rgba(124, 92, 255, .01) 78%,
       rgba(124, 92, 255, 0) 100%),
     /* Faint ice highlight near the pill's upper-left edge. */
-    radial-gradient(220px 56px at 42% 32%,
-      rgba(143, 180, 255, .1) 0%,
-      rgba(143, 180, 255, .04) 55%,
+    radial-gradient(200px 50px at 42% 32%,
+      rgba(143, 180, 255, .06) 0%,
+      rgba(143, 180, 255, .02) 55%,
       rgba(143, 180, 255, 0) 100%);
 }
 
