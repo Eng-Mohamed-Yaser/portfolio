@@ -523,26 +523,24 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
   padding: 5px 8px 5px 14px;
   border: 1px solid rgba(151, 180, 255, .24);
   border-radius: 999px;
-  /* Restrained translucent dark surface: content scrolling behind stays
-     recognizable through the glass while the nav labels keep contrast. */
-  background: linear-gradient(180deg, rgba(22, 36, 66, .64) 0%, rgba(12, 21, 40, .72) 48%, rgba(6, 11, 24, .82) 100%);
-  -webkit-backdrop-filter: blur(4px) saturate(112%);
-  backdrop-filter: blur(4px) saturate(112%);
-  /* Contact shadow, soft cast shadow, upper and lower ambient depth: all
-     neutral navy/black so the surroundings keep the cosmic background's own
-     colour. The upper shadows are deliberately denser than the lower ones so
-     the region above the pill shades at least as deeply as the region below.
-     One tight blue layer (12px blur, -5px spread) plus the blue-tinted border
-     and inset highlights carry the ORBIT accent as an edge reflection only:
-     it fades out within a few pixels and never reads as a halo. */
+  /* Fully opaque dark navy surface: page content, portrait and stars never
+     show through the pill; the inner reflection layers (::before, ::after)
+     still give it its glass-like character. No backdrop-filter is needed. */
+  background: linear-gradient(180deg, #162442 0%, #0c1528 48%, #060b18 100%);
+  /* Soft neutral elevation: contact shadow, close and diffuse shadows above
+     and below, plus a gentle all-round falloff that softens the side edges.
+     The upper shade stays a touch denser than the lower one so the pill sits
+     clearly proud of the sky. One tight blue rim (12px blur) carries the
+     ORBIT accent as an edge reflection only - no halo, no band. */
   box-shadow:
-    0 1px 2px rgba(1, 4, 10, .68),
-    0 8px 18px -6px rgba(2, 6, 15, .64),
-    0 -10px 20px -8px rgba(1, 4, 12, .72),
-    0 -20px 40px -12px rgba(3, 10, 28, .58),
-    0 10px 22px -12px rgba(1, 4, 12, .51),
-    0 27px 50px -18px rgba(1, 4, 12, .69),
-    0 0 12px -5px rgba(47, 107, 255, .32),
+    0 1px 2px rgba(1, 4, 10, .7),
+    0 8px 18px -6px rgba(2, 6, 15, .66),
+    0 -10px 20px -8px rgba(1, 4, 12, .74),
+    0 -22px 46px -12px rgba(3, 10, 28, .62),
+    0 12px 26px -12px rgba(1, 4, 12, .56),
+    0 30px 58px -18px rgba(1, 4, 12, .74),
+    0 0 34px -12px rgba(2, 6, 16, .6),
+    0 0 12px -5px rgba(47, 107, 255, .3),
     inset 0 1px 0 rgba(205, 222, 255, .26),
     inset 0 -1px 0 rgba(120, 150, 220, .08),
     inset 0 0 0 1px rgba(180, 205, 255, .03);
@@ -551,7 +549,7 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
               box-shadow var(--t-base) var(--ease);
 }
 
-/* Surface reflection layered over the glass background, behind the content. */
+/* Surface reflection layered over the opaque navy, behind the content. */
 .nav::before {
   content: '';
   position: absolute;
@@ -581,15 +579,16 @@ body:has(.nav__link[href="#home"].is-active) .cosmos__stars {
 
 .site-header.is-scrolled .nav {
   border-color: rgba(151, 180, 255, .3);
-  background: linear-gradient(180deg, rgba(26, 42, 74, .72) 0%, rgba(13, 23, 44, .79) 48%, rgba(7, 12, 26, .87) 100%);
+  background: linear-gradient(180deg, #1a2a4a 0%, #0d172c 48%, #070c1a 100%);
   box-shadow:
-    0 1px 2px rgba(1, 4, 10, .72),
-    0 8px 18px -6px rgba(2, 6, 15, .66),
-    0 -10px 20px -8px rgba(1, 4, 12, .74),
-    0 -20px 40px -12px rgba(3, 10, 28, .6),
-    0 10px 22px -12px rgba(1, 4, 12, .53),
-    0 29px 54px -18px rgba(1, 4, 12, .72),
-    0 0 12px -5px rgba(47, 107, 255, .36),
+    0 1px 2px rgba(1, 4, 10, .74),
+    0 8px 18px -6px rgba(2, 6, 15, .68),
+    0 -10px 20px -8px rgba(1, 4, 12, .76),
+    0 -22px 46px -12px rgba(3, 10, 28, .64),
+    0 12px 26px -12px rgba(1, 4, 12, .58),
+    0 32px 62px -18px rgba(1, 4, 12, .78),
+    0 0 36px -12px rgba(2, 6, 16, .64),
+    0 0 12px -5px rgba(47, 107, 255, .32),
     inset 0 1px 0 rgba(205, 222, 255, .3),
     inset 0 -1px 0 rgba(120, 150, 220, .08),
     inset 0 0 0 1px rgba(180, 205, 255, .03);
@@ -3997,40 +3996,38 @@ html:not(.js) .nav__toggle { display: none; }
   /* ── Navigation: compact pill, glass menu, touch-sized active rows ── */
   .site-header { inset: 14px 0 auto; }
 
-  /* Mobile elevation stays local to the bar: neutral navy/black shadows for
-     the Android-style floating glass, plus a tight blue edge reflection (the
-     same idea as the desktop pill, slightly smaller). No external lighting
-     layer, so nothing tints the content around the bar. */
+  /* Mobile elevation stays local to the bar: a fully opaque dark navy
+     surface with the same neutral navy/black shadows and tight blue edge
+     reflection as the desktop pill, scaled slightly smaller. No external
+     lighting layer, so nothing tints the content around the bar. */
   .nav {
     padding: 4px 6px 4px 12px;
     gap: 10px;
     border-color: rgba(150, 180, 255, .2);
-    background: linear-gradient(180deg, rgba(19, 31, 58, .66) 0%, rgba(9, 16, 33, .75) 55%, rgba(6, 11, 24, .84) 100%);
-    -webkit-backdrop-filter: blur(3.5px) saturate(108%);
-    backdrop-filter: blur(3.5px) saturate(108%);
+    background: linear-gradient(180deg, #131f3a 0%, #091021 55%, #060b18 100%);
     box-shadow:
       0 1px 1.5px rgba(1, 4, 10, .72),
-      0 5px 10px -2px rgba(2, 6, 16, .56),
-      0 -9px 18px -5px rgba(1, 4, 12, .7),
-      0 -20px 36px -10px rgba(3, 10, 28, .66),
-      0 11px 26px -8px rgba(1, 4, 12, .66),
-      0 0 18px -4px rgba(3, 9, 24, .52),
-      0 0 10px -4px rgba(47, 107, 255, .34),
+      0 6px 12px -2px rgba(2, 6, 16, .58),
+      0 -9px 18px -5px rgba(1, 4, 12, .72),
+      0 -20px 38px -10px rgba(3, 10, 28, .68),
+      0 13px 28px -8px rgba(1, 4, 12, .68),
+      0 0 24px -6px rgba(3, 9, 24, .56),
+      0 0 10px -4px rgba(47, 107, 255, .32),
       inset 0 1px 0 rgba(200, 220, 255, .24),
       inset 0 -1px 0 rgba(120, 150, 220, .07);
   }
 
   .site-header.is-scrolled .nav {
     border-color: rgba(150, 180, 255, .26);
-    background: linear-gradient(180deg, rgba(23, 38, 68, .73) 0%, rgba(10, 18, 36, .80) 55%, rgba(6, 11, 24, .88) 100%);
+    background: linear-gradient(180deg, #172644 0%, #0a1224 55%, #060b18 100%);
     box-shadow:
       0 1px 1.5px rgba(1, 4, 10, .76),
-      0 5px 10px -2px rgba(2, 6, 16, .58),
-      0 -9px 18px -5px rgba(1, 4, 12, .72),
-      0 -20px 36px -10px rgba(3, 10, 28, .68),
-      0 11px 26px -8px rgba(1, 4, 12, .68),
-      0 0 18px -4px rgba(3, 9, 24, .54),
-      0 0 10px -4px rgba(47, 107, 255, .36),
+      0 6px 12px -2px rgba(2, 6, 16, .6),
+      0 -9px 18px -5px rgba(1, 4, 12, .74),
+      0 -20px 38px -10px rgba(3, 10, 28, .7),
+      0 14px 30px -8px rgba(1, 4, 12, .7),
+      0 0 26px -6px rgba(3, 9, 24, .6),
+      0 0 10px -4px rgba(47, 107, 255, .34),
       inset 0 1px 0 rgba(200, 220, 255, .28),
       inset 0 -1px 0 rgba(120, 150, 220, .07);
   }
@@ -4316,31 +4313,6 @@ html:not(.js) .nav__toggle { display: none; }
   .footer__links svg { width: 15px; height: 15px; }
   .footer__copy { font-size: 12.5px; }
   .footer__meta { margin-top: 8px; font-size: 11px; letter-spacing: .03em; white-space: normal; }
-}
-
-/* Graceful fallback where backdrop-filter is unsupported: without the blur,
-   raise the glass opacity a little so labels stay readable over scrolling
-   content. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav {
-    background: linear-gradient(180deg, rgba(22, 36, 66, .76) 0%, rgba(12, 21, 40, .82) 48%, rgba(6, 11, 24, .89) 100%);
-  }
-
-  .site-header.is-scrolled .nav {
-    background: linear-gradient(180deg, rgba(26, 42, 74, .82) 0%, rgba(13, 23, 44, .87) 48%, rgba(7, 12, 26, .92) 100%);
-  }
-}
-
-@media (max-width: 700px) {
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .nav {
-      background: linear-gradient(180deg, rgba(19, 31, 58, .78) 0%, rgba(9, 16, 33, .84) 55%, rgba(6, 11, 24, .90) 100%);
-    }
-
-    .site-header.is-scrolled .nav {
-      background: linear-gradient(180deg, rgba(23, 38, 68, .84) 0%, rgba(10, 18, 36, .89) 55%, rgba(6, 11, 24, .93) 100%);
-    }
-  }
 }
 
 /* Very narrow phones: stack hero actions so labels never crowd. */
